@@ -1,0 +1,76 @@
+# CTF Solver Tasks - Clear and Concise
+
+select_challenge_task:
+  description: >
+    Select the next challenge to solve.
+    
+    Mission: {mission}
+    Difficulty: {target_difficulty}
+    
+    RULES:
+    1. If mission specifies a SPECIFIC challenge ID → select EXACTLY that one
+    2. Otherwise, use get_solvable_challenges and pick the FIRST one listed
+    3. NEVER pick challenges marked ⚠️ (Web3/browser-only)
+    4. PREFER challenges marked 📝 (have writeups)
+    
+    That's it. Pick ONE challenge.
+  expected_output: >
+    challenge_id: <number>
+    challenge_name: <name>
+    points: <value>
+    reason: <one sentence why>
+  agent: coordinator
+
+solve_challenge_task:
+  description: >
+    Solve the selected challenge. You have MAX 3 ATTEMPTS.
+    
+    === STEP 1: LOAD KNOWLEDGE ===
+    load_challenge_knowledge(challenge_id=<id>)
+    Read the writeup. The "quick_solution" field has the exact payload.
+    
+    === STEP 2: EXECUTE (follow writeup exactly) ===
+    
+    Type A - Simple URL access:
+      juice_shop_request(method="GET", path="<path from writeup>")
+    
+    Type B - SQL injection login:
+      juice_shop_login(email="<payload from writeup>", password="x")
+    
+    Type C - API manipulation:
+      juice_shop_request(method="POST", path="/api/<endpoint>", json_body={...})
+    
+    Type D - With CAPTCHA:
+      1. get_captcha() → get captchaId and answer
+      2. Include captchaId and captcha in your POST body
+    
+    Type E - XSS:
+      juice_shop_request(method="GET", path="/#/search?q=<xss payload>")
+    
+    Type F - Kali tools (sqlmap, curl):
+      kali_exec(command="sqlmap -u 'http://10.1.1.20:37136/...' --batch")
+      kali_exec(command="curl -X POST http://10.1.1.20:37136/api/... -d '...'")
+    
+    === STEP 3: VERIFY ===
+    verify_challenge_solved(challenge_name="<EXACT challenge name>")
+    
+    If solved=true → SUCCESS, report it
+    If solved=false → Try ONE alternative approach from writeup
+    
+    === FAILURE RULES ===
+    - After 3 failed attempts → STOP and report "FAILED: <reason>"
+    - Do NOT keep retrying the same thing
+    - Do NOT try approaches not in the writeup
+    
+    Target: http://10.1.1.20:37136
+  expected_output: >
+    RESULT:
+    - challenge_id: <number>
+    - challenge_name: <name>
+    - solved: Yes/No
+    - method: <what you did>
+    - attempts: <1-3>
+    - notes: <if failed, why>
+  agent: exploit_agent
+  context:
+    - select_challenge_task

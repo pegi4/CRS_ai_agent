@@ -27,7 +27,7 @@ from ctfd_client import CTFdClient
 
 # Configuration
 CTFD_URL = "http://10.1.1.20:8000"
-ACCESS_TOKEN = os.environ.get("CTFD_TOKEN", "ctfd_a0c025e7ad1af9f3b0ed5d3e3ce384a6ba04dbb1aa6bc5ae23722848d86f4c28")
+ACCESS_TOKEN = os.environ.get("CTFD_TOKEN")
 
 # Paths
 BASE_DIR = Path(__file__).parent.parent
