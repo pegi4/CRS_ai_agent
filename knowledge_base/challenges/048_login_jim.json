@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 48,
+  "name": "Login Jim",
+  "value": 450,
+  "category": "Injection",
+  "description": "Log in with Jim's user account. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 3,
+  "hints": {
+    "hint_1": {
+      "id": 48,
+      "cost": 0,
+      "content": "Try cracking Jim's password hash if you harvested it already. Alternatively, if you know Jim's email address, try SQL Injection."
+    },
+    "hint_2": {
+      "id": 10048,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_log_in_with_jims_user_account"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_log_in_with_jims_user_account",
+    "section_id": "_log_in_with_jims_user_account",
+    "content": "Log in with Jim’s user account\n\nJim is a regular customer. He prefers juice from fruits that no man has\never tasted before.\n\n\n\n\nThe challenge description probably gave away what form you should attack.\n\n\nYou need to know (or smart-guess) Jimâs email address so you can launch a targeted attack.\n\n\nIf you harvested Jimâs password hash, you can try to attack that instead of using SQL Injection."
+  },
+  "writeup": {
+    "file": "writeup/3-stars/login_jim.md",
+    "content": "# Juice-Shop Write-up: Login Jim\n\n## Challenge Overview\n\n**Title:** Login Jim\\\n**Category:** SQL Injection (SQLi)\\\n**Difficulty:** ⭐⭐⭐ (3/6)\n\nThe \"Login Jim\" challenge needs exploiting an SQL Injection vulnerability to bypass login mechanisms and gain unauthorized access to a user account, specifically Jim's. \n\n## Tools Used\n\n- **Web Browser**: For interacting with the login interface of the application.\n\n## Methodology and Solution\n\n### Identifying the Vulnerability\n\n1. **Initial Login Attempt**:\n   - Like the previous admin account challenge, the first step involves checking the login form for SQL Injection vulnerabilities. Input fields where user credentials are entered are common points of exploitation.\n\n### Executing the SQL Injection\n\n2. **Crafting the Injection Query**:\n   - Input a crafted SQL command into the username or password field that alters the backend SQL query to always return true. Common SQLi payloads involve using `' OR '1'='1' --` to manipulate the SQL query.\n   - For Jim, the payload would be entered in the username or password field: `' OR '1'='1' --`. This payload effectively makes the SQL query behind the authentication form return true, bypassing the need for a correct username and password.\n\n   <img src=\"image.png\" alt=\"sql injection\" width=\"500px\">\n\n### Gaining Access\n\n3. **Accessing Jim’s Account**:\n   - After submitting the SQLi payload through the login form, the application processes the altered SQL query, which incorrectly authenticates the session as Jim due to the query returning a true value.\n   - Successfully bypass the authentication, granting access to Jim’s account without knowing the actual credentials.\n\n### Solution Explanation\n\nThe challenge was completed by exploiting a SQL Injection vulnerability within the login process. This type of vulnerability arises when inputs are not properly sanitized, allowing an attacker to inject malicious SQL code. \n\n## Remediation\n\nTo prevent such vulnerabilities in real-world applications:\n\n- **Use Prepared Statements and Parameterized Queries**: These are much safer than constructing queries directly from user input, as they automatically handle the necessary escaping of inputs, thus preventing SQL injection.\n- **Regular Security Audits and Testing**: Conduct vulnerability assessments and security audits regularly. Use tools and techniques to detect SQL injection vulnerabilities before attackers do.\n- **Error Handling**: Do not display database error messages to users. Use generic error messages to avoid giving attackers hints about the database structure.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "sqli",
+    "payload": "' OR '1'='1' --",
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 40,
+  "name": "Imaginary Challenge",
+  "value": 1350,
+  "category": "Cryptographic Issues",
+  "description": "Solve challenge #999. Unfortunately, this challenge does not exist. (Difficulty Level: 6)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 40,
+      "cost": 0,
+      "content": "You need to trick the hacking progress persistence feature into thinking you solved challenge #999."
+    },
+    "hint_2": {
+      "id": 10040,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/cryptographic-issues.html#_solve_challenge_999"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/cryptographic-issues.html#_solve_challenge_999",
+    "section_id": "_solve_challenge_999",
+    "content": "Solve challenge #999\n\nThe OWASP Juice Shop is so broken that even its convenience features\n(which have nothing to do with the e-commerce use cases) are designed to\nbe vulnerable. One of these features is\nAutomatic saving and restoring hacking progress\nafter a server crash or a few days pause.\n\n\nIn order to not mess with the real challenges accidentally, the\nchallenge is to fake a signal to the application that you successfully\nsolved challenge #999 - which does not exist.\n\n\n\n\nYou need to trick the hacking progress persistence feature into thinking you solved challenge #999.\n\n\nFind out how saving and restoring progress is done behind the scenes.\n\n\nDeduce from all available information (e.g. the package.json.bak) how the application encrypts and decrypts your hacking progress.\n\n\nOther than the userâs passwords, the hacking progress involves an additional secret during its encryption.\n\n\nWhat would be a really stupid mistake a developer might make when choosing such a secret?"
+  },
+  "writeup": {
+    "file": "writeup/6-stars/imaginary_challenge.md",
+    "content": "# Juice-Shop Write-up: Imaginary Challenge\n\n## Challenge Overview\n\n**Title:** Imaginary Challenge  \n**Category:** Cryptographic Issues  \n**Difficulty:** ⭐⭐⭐⭐⭐⭐ (6/6)\n\nThe \"Imaginary Challenge\" is a metaphorical challenge within OWASP Juice Shop, designed to emphasize understanding the environment and using creative problem-solving skills.\n\n## IMPORTANT NOTE\n\n**_This challenge is not well documented, please feel free to open a pull request if you have find a way to complete it in a proper manner._**\n\n## Tools Used\n\n- **Web Browser:** To interact with the Juice Shop application.\n- **Code Review:** Analysis of the package.json and related scripts.\n\n## Methodology and Solution\n\n### Step 1: Initial Analysis\n\nGiven that the challenge hinted at its non-existence, I started by investigating the infrastructure of the Juice Shop, focusing on how challenges are typically resolved—specifically looking at the mechanics of \"ContinueCodes\" used to validate challenge completions.\n\n### Step 2: Investigating `package.json`\n\nUpon reviewing `package.json`, I discovered a dependency called `hashid`, which is used for encoding and decoding hash-like identifiers. This was a potential tool for generating or decoding `ContinueCodes`.\n\n### Step 3: Research and External Write-up Consultation\n\nSince no direct approach yielded results, I turned to existing community write-ups for insights. It was noted that the challenge initially depended on functionality provided by `hashid` which no longer existed in its original form. In fact, they have a website, and on this website, few years ago, they were displaying a link to a codepen that allow to test hashid. Actually, hashid was sell to another company, and the webpage was redesign, and the codepen removed. \n\n### Step 4: Theoretical Solution\n\nThe original solution would have been the following:\n- Using the `hashid` demonstration to encode the number 999 with the specific salt by default givent by the demonstration.\n- This would generate a `ContinueCode`.\n- Applying this `ContinueCode` via a PUT request to:\n  ```\n  http://localhost:3000/rest/continue-code/apply/{ContinueCode}\n  ```\n  where `{ContinueCode}` would be the output from the `hashid` encoding.\n\n\n## Solution Explanation\n\nThe challenges shows that it can be dangerous to keep default values of softwares, especially if they are use in a security context.\n\n## Remediation\n\n- **Default Values:** When using a tool, never use his defaults values."
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

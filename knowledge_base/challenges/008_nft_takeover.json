@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 8,
+  "name": "NFT Takeover",
+  "value": 250,
+  "category": "Sensitive Data Exposure",
+  "description": "Take over the wallet containing our official Soul Bound Token (NFT). (Difficulty Level: 2)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 8,
+      "cost": 0,
+      "content": "Find the seed phrase posted accidentally."
+    },
+    "hint_2": {
+      "id": 10008,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_take_over_the_wallet_containing_our_official_soul_bound_token"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_take_over_the_wallet_containing_our_official_soul_bound_token",
+    "section_id": "_take_over_the_wallet_containing_our_official_soul_bound_token",
+    "content": "Take over the wallet containing our official Soul Bound Token\n\nFind the seed phrase posted accidentally."
+  },
+  "writeup": {
+    "file": "writeup/2-stars/nft_takeover.md",
+    "content": "# Juice-Shop Write-up: NFT Takeover\n\n## Challenge Overview\n\n**Title:** NFT Takeover\\\n**Category:** Sensitive Data Exposure\\\n**Difficulty:** ⭐⭐ (2/6)\n\nThe \"NFT Takeover\" challenge involves gaining access to a digital wallet containing an official Soul Bound Token (NFT) by leveraging sensitive information exposed inadvertently through user feedback.\n\n## Tools Used\n\n- **Web Browser**: To navigate to the specific page and interact with the web application.\n- **Mnemonic Converter**: Used to convert seed phrases into private keys necessary for blockchain wallet access.\n\n## Methodology and Solution\n\n### Finding the NFT Access Point\n\n1. **Navigating to the NFT Page**:\n   - Explored the application's JavaScript files to find any references to \"NFT,\" leading to the discovery of the `/juicy-nft` path.\n\n   <img src=\"../assets/difficulty2/nft_takeover_1.png\" alt=\"path\" width=\"500px\">\n\n   - Accessed `http://127.0.0.1:3000/#/juicy-nft`, which prompted for a private key to access the NFT wallet.\n\n   <img src=\"../assets/difficulty2/nft_takeover_2.png\" alt=\"nft page\" width=\"500px\">\n\n### Utilizing Exposed Sensitive Information\n\n2. **Extracting the Seed Phrase from User Feedback**:\n   - Found a user feedback comment that inadvertently shared a seed phrase: \"purpose betray marriage blame crunch monitor spin slide donate sport lift clutch.\"\n\n   <img src=\"../assets/difficulty2/nft_takeover_3.png\" alt=\"admin panel\" width=\"500px\">\n\n   - Recognized that this seed phrase likely relates to the private key required by the `/juicy-nft` page.\n\n3. **Converting the Seed Phrase to a Private Key**:\n   - Used a Mnemonic converter tool to transform the seed phrase into a corresponding private key. \n   - Obtained the private key: `0x5bcc3e9d38baa06e7bfaab80ae5957bbe8ef059e640311d7d6d465e6bc948e3e`.\n\n### Accessing the NFT Wallet\n\n4. **Authenticating and Taking Over the NFT**:\n   - Entered the derived private key on the NFT page, which authenticated access to the wallet containing the Soul Bound Token.\n\n### Solution Explanation\n\nThe challenge was successfully completed by identifying and exploiting a security lapse where a user inadvertently disclosed a seed phrase in the feedback section. This seed phrase was converted into a private key, granting unauthorized access to an NFT wallet. \n\n## Remediation\n\nTo prevent such security vulnerabilities:\n\n- **Secure Information Handling**: Ensure that any form of sensitive information, such as cryptographic keys or seed phrases, is neither stored nor transmitted in clear text within user-accessible areas.\n- **Input Validation and Sanitization**: Implement stringent input validation and sanitization on all user-submitted content to prevent inadvertent exposure of sensitive data.\n- **Monitoring and Filtering**: Deploy monitoring tools to detect and alert on potential exposure of sensitive information, and employ automated filtering to obscure or block the display of such data.\n\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": "/#/juicy-nft",
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

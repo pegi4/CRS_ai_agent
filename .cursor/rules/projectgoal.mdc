@@ -1,0 +1,44 @@
+---
+alwaysApply: false
+---
+# Project Context: Autonomous OWASP Juice Shop CTF Swarm
+
+## 1. The Mission
+* **Objective:** Build an autonomous AI Agent Swarm using **CrewAI** to hack a specific instance of OWASP Juice Shop.
+* **Goal:** Accumulate 30,000 CTF points by January 25, 2026.
+* **Primary Targets:**
+    * **The Scoreboard:** `http://10.1.1.20:8000/` (Retrieves challenges, submits flags, dynamic target URL).
+    * **The Target:** User-specific Juice Shop instance http://10.1.1.20:37136
+
+## 2. Infrastructure & Constraints (CRITICAL)
+**Environment:** MacBook (MacOS) connected to a University VPN.
+**Networking Constraint:** Docker containers on MacOS struggle to route traffic through the Host VPN. Standard Docker networking usually fails here.
+
+### The "Remote Commander" Architecture
+* **Host Machine (Mac):** Runs the Python Agents (CrewAI).
+* **Container ("The Soldier"):**
+    * **Image:** `kalilinux/kali-rolling`
+    * **Name:** `kali_soldier`
+    * **Role:** Execution environment only (nmap, sqlmap, curl, strings).
+* **Interaction Method:**
+    * Agents run on the **Host**.
+    * Agents use the `docker` Python SDK to execute commands inside the running container (`container.exec_run`).
+    * **Do not** attempt to route Python requests through the container unless using `exec_run`.
+    * **Assumption:** The `kali_soldier` container is already running.
+
+## 3. Technology Stack
+* **Language:** Python 3.11
+* **Orchestration:** CrewAI (NOT AutoGen)
+* **Tooling:**
+    * LangChain (Community tools)
+    * Docker SDK (`docker` library)
+    * Playwright (Browser automation for Scoreboard/Angular apps)
+* **LLM:** OpenAI (GPT-4o) or Anthropic (Claude 3.5 Sonnet)
+
+## 4. Development Guidelines
+
+### Code Style & Structure
+* **Docker Integration:** Always use the Docker Python SDK to interface with `kali_soldier`. Do not hallucinate external network bridges.
+
+### Safety & Error Handling
+* **Safety:** Never execute `rm -rf` or destructive system commands on the Host or Container.

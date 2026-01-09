@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 60,
+  "name": "Payback Time",
+  "value": 450,
+  "category": "Improper Input Validation",
+  "description": "Place an order that makes you rich. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 60,
+      "cost": 0,
+      "content": "You literally need to make the shop owe you any amount of money."
+    },
+    "hint_2": {
+      "id": 10060,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_place_an_order_that_makes_you_rich"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_place_an_order_that_makes_you_rich",
+    "section_id": "_place_an_order_that_makes_you_rich",
+    "content": "Place an order that makes you rich\n\nIt is probably every web shop’s nightmare that customers might figure\nout away to receive money instead of paying for their purchase.\n\n\n\n\nYou literally need to make the shop owe you any amount of money.\n\n\nInvestigate the shopping basket closely to understand how it prevents you from creating orders that would fulfil the challenge."
+  },
+  "writeup": {
+    "file": "writeup/3-stars/payback_time.md",
+    "content": "# Juice-Shop Write-up: Payback Time Challenge\n\n## Challenge Overview\n\n**Title:** Payback Time\\\n**Category:** Business Logic Errors\\\n**Difficulty:** ⭐⭐⭐ (3/6)\n\nThis challenge involves exploiting a business logic flaw to achieve unauthorized financial gain through manipulating product pricing in an e-commerce application.\n\n## Tools Used\n\n- Web browser\n- Burp Suite or Developper Tool for requests \n\n## Methodology and Solution\n\n### Initial Steps and Discovery\n\n1. **Inspect Application Code**: Started by examining the `main.js` file, which often contains paths and client-side logic. Discovered a path `/accounting` which seemed promising for administrative actions.\n\n2. **Attempt to Access Accounting Page**: Accessed `http://127.0.0.1:3000/#/accounting` directly in the browser, leading to an authorization error page.\n\n<img src=\"../assets/difficulty3/payback_time_1.png\" alt=\"403\" width=\"500px\">\n\n3. **Identify Account with Necessary Permissions**:\n\n   - Found the email of a user likely to have necessary permissions (`accountant@juice-sh.op`) from product comments.\n\n   <img src=\"../assets/difficulty3/payback_time_2.png\" alt=\"email of accountant\" width=\"500px\">\n\n   - Used an SQL injection vulnerability previously identified to gain access to this account. The correct syntax involved using `AND` instead of `OR` in the SQL injection to specifically target the accountant's account.\n\n   <img src=\"../assets/difficulty3/payback_time_3.png\" alt=\"SQL Injection\" width=\"500px\">\n\n### Exploiting the Business Logic\n\n1. **Access Accounting Page as the Accountant**:\n   - Logged in as the accountant, re-accessed the accounting page which now displayed product pricing and allowed modifications.\n\n   <img src=\"../assets/difficulty3/payback_time_4.png\" alt=\"accoutant panel\" width=\"500px\">\n\n2. **Attempt to Modify Product Prices**:\n   - Tried to set a negative price directly through the user interface, which the system corrected to zero.\n   - Intercepted the price update request using Burp Proxy.\n\n   <img src=\"../assets/difficulty3/payback_time_5.png\" alt=\"update price request\" width=\"500px\">\n\n3. **Manipulate Product Pricing**:\n   - Modified the intercepted request, setting the price parameter to a negative value.\n   - The server accepted this modified request, updating the product price to the negative value.\n\n   <img src=\"../assets/difficulty3/payback_time_6.png\" alt=\"updated product\" width=\"500px\">\n\n4. **Exploit Negative Pricing**:\n   - Purchased the product with the negative price.\n   - As the system processed the negative amount, it resulted in a credit to the account rather than a charge, effectively leading to a payout.\n\n   <img src=\"../assets/difficulty3/payback_time_7.png\" alt=\"purchase\" width=\"500px\">\n\n## Solution Explanation\n\nThis challenge exploited a series of vulnerabilities and misconfigurations:\n- **Authorization Flaw**: Improper access controls allowed for unauthorized access via SQL injection.\n- **Business Logic Error**: The system failed to adequately handle improper inputs for product pricing, allowing for negative values to be submitted through backend manipulation.\n\n## Remediation\n\nTo prevent such vulnerabilities in real applications:\n- **Proper Input Validation**: Ensure that all inputs, especially those related to financial transactions, are validated both client-side and server-side to prevent manipulation.\n- **Use Prepared Statements for SQL**: Avoid SQL injection by using prepared statements with parameterized queries.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "sqli",
+    "payload": "OR",
+    "target_url": "/#/accounting",
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

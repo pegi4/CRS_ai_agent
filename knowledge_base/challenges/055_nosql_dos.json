@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 55,
+  "name": "NoSQL DoS",
+  "value": 700,
+  "category": "Injection",
+  "description": "Let the server sleep for some time. (It has done more than enough hard work for you) <em>(This challenge is <strong>potentially harmful</strong> on Heroku!)</em> (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 55,
+      "cost": 0,
+      "content": "This challenge is essentially a stripped-down Denial of Service (DoS) attack."
+    },
+    "hint_2": {
+      "id": 10055,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_let_the_server_sleep_for_some_time"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_let_the_server_sleep_for_some_time",
+    "section_id": "_let_the_server_sleep_for_some_time",
+    "content": "Let the server sleep for some time\n\nNoSQL databases provide looser consistency restrictions than\ntraditional SQL databases. By requiring fewer relational constraints\nand consistency checks, NoSQL databases often offer performance and\nscaling benefits. Yet these databases are still potentially vulnerable\nto injection attacks, even if they aren’t using the traditional SQL\nsyntax. Because these NoSQL injection attacks may execute within a\nprocedural language, rather than in the declarative SQL language, the\npotential impacts are greater than traditional SQL injection.\n\n\nNoSQL database calls are written in the application’s programming\nlanguage, a custom API call, or formatted according to a common\nconvention (such as XML, JSON, LINQ, etc). Malicious input targeting\nthose specifications may not trigger the primarily application\nsanitization checks. For example, filtering out common HTML special\ncharacters such as < > & ; will not prevent attacks against a JSON\nAPI, where special characters include `/ { } : `.\n\n\nThere are now over 150 NoSQL databases available for use within an\napplication, providing APIs in a variety of languages and relationship\nmodels. Each offers different features and restrictions. Because there\nis not a common language between them, example injection code will not\napply across all NoSQL databases. For this reason, anyone testing for\nNoSQL injection attacks will need to familiarize themselves with the\nsyntax, data model, and underlying programming language in order to\ncraft specific tests.\n\n\nNoSQL injection attacks may execute in different areas of an\napplication than traditional SQL injection. Where SQL injection would\nexecute within the database engine, NoSQL variants may execute during\nwithin the application layer or the database layer, depending on the\nNoSQL API used and data model. Typically NoSQL injection attacks will\nexecute where the attack string is parsed, evaluated, or concatenated\ninto a NoSQL API call.[3]\n\n\n\n\nThis challenge is about giving the server the chance to catch a breath\nby putting it to sleep for a while, making it essentially a\nstripped-down denial-of-service attack challenge.\n\n\n\n\nIn a denial-of-service (DoS) attack, an attacker attempts to prevent\nlegitimate users from accessing information or services. By targeting\nyour computer and its network connection, or the computers and network\nof the sites you are trying to use, an attacker may be able to prevent\nyou from accessing email, websites, online accounts (banking, etc.),\nor other services that rely on the affected computer.[4]\n\n\n\n\n\n\nThis challenge is essentially a stripped-down Denial of Service (DoS) attack.\n\n\nAs stated in the Architecture overview, OWASP Juice Shop uses a MongoDB derivate as its NoSQL database.\n\n\nThe categorization into the NoSQL Injection category totally gives away the expected attack vector for this challenge. Trying any others will not solve the challenge, even if they might yield the same result.\n\n\nIn particular, flooding the application with requests will not solve this challenge. That would probably just kill your server instance."
+  },
+  "writeup": {
+    "file": "writeup/4-stars/nosql_dos.md",
+    "content": "# Juice-Shop Write-up: NoSQL DoS\n\n## Challenge Overview\n**Title:** NoSQL DoS  \n**Category:** Denial of Service (DoS)  \n**Difficulty:** ⭐⭐⭐⭐ (4/6)  \n\nThe objective of this challenge is to exploit a NoSQL injection vulnerability in the Juice Shop application to perform a Denial of Service (DoS) attack by making the server sleep.\n\n## Tools Used\n- **Web Browser:** For navigating the Juice Shop application and accessing developer tools.\n- **Burp Suite:** For intercepting and modifying HTTP requests to test for injection points.\n\n## Methodology and Solution\n\n### Step 1: Identifying the Vulnerable Endpoint\nIn a previous challenge, we identified an endpoint that allows modifying comments, which is potentially vulnerable to NoSQL injection:\n- **Endpoint:** `/rest/products/[productId]/reviews`\n\n### Step 2: Intercepting the Request\n1. **Navigate to the Review Section:** Go to a product page on Juice Shop and submit a review.\n2. **Intercept the Request:** Use Burp Suite to intercept the request when submitting or modifying a review.\n\n### Step 3: Analyzing the Request\nThe intercepted request for modifying a comment looks like this:\n```http\nPUT /rest/products/1/reviews HTTP/1.1\nHost: localhost:3000\nContent-Length: 60\nContent-Type: application/json\n...\n\n{\n  \"id\": \"oBNfC3Xcj4wpYT587\",\n  \"message\": \"test modify\"\n}\n```\n\n### Step 4: Crafting the DoS Payload\nTo exploit the NoSQL injection vulnerability, we need to craft a payload that will make the server sleep for a specified duration:\n- **Payload Attempt 1:** Injecting `sleep` function in the ID parameter:\n  ```json\n  {\"id\":\"sleep(10000)\", \"message\": \"test modify\"}\n  ```\n  - **Result:** This payload did not work as expected.\n\n- **Payload Attempt 2:** Injecting the payload directly into the URL:\n  ```http\n  PUT /rest/products/sleep(20000)/reviews HTTP/1.1\n  Host: localhost:3000\n  ```\n\n### Step 5: Executing the Payload\n1. **Access URL Directly:** The direct injection via Burp Suite did not yield results, so we accessed the URL directly:\n   ```http\n   http://localhost:3000/rest/products/sleep(20000)/reviews\n   ```\n2. **Verify DoS:** The server should become unresponsive for the specified duration, indicating a successful DoS attack.\n\n### Step 6: Observing the Results\nAfter injecting the payload, the server becomes unresponsive for the duration specified in the sleep function, confirming the successful DoS attack.\n\n## Solution Explanation\nThe challenge was solved by identifying a NoSQL injection vulnerability in the `/rest/products/[productId]/reviews` endpoint. By crafting a payload that exploits the NoSQL injection, we made the server sleep for a specified duration, resulting in a Denial of Service (DoS) condition.\n\n## Remediation\n- **Input Validation and Sanitization:** Ensure all user inputs are properly validated and sanitized to prevent injection attacks.\n- **Use Parameterized Queries:** Implement parameterized queries to prevent NoSQL injection by separating code and data.\n- **Rate Limiting and Timeouts:** Implement rate limiting and request timeouts to mitigate the impact of potential DoS attacks.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

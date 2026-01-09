@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 57,
+  "name": "NoSQL Manipulation",
+  "value": 700,
+  "category": "Injection",
+  "description": "Update multiple product reviews at the same time. (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 57,
+      "cost": 0,
+      "content": "Take a close look on how the equivalent of UPDATE-statements in MongoDB work."
+    },
+    "hint_2": {
+      "id": 10057,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_update_multiple_product_reviews_at_the_same_time"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_update_multiple_product_reviews_at_the_same_time",
+    "section_id": "_update_multiple_product_reviews_at_the_same_time",
+    "content": "Update multiple product reviews at the same time\n\nThe UI and API only offer ways to update individual product reviews.\nThis challenge is about manipulating an update so that it will affect\nmultiple reviews are the same time.\n\n\n\n\nTake a close look on how the equivalent of UPDATE-statements in MongoDB work.\n\n\nThis challenge requires another classic Injection attack.\n\n\nIt is also worth looking into how Query Operators work in MongoDB."
+  },
+  "writeup": {
+    "file": "writeup/4-stars/nosql_manipulation.md",
+    "content": "# Juice-Shop Write-up: NoSQL Manipulation\n\n## Challenge Overview\n\n**Title:** NoSQL Manipulation  \n**Category:** Injection  \n**Difficulty:** ⭐⭐⭐⭐ (4/6)\n\nThis challenge involves exploiting a NoSQL injection vulnerability to update multiple product reviews simultaneously in a NoSQL database.\n\n## Tools Used\n\n- **Interception Proxy (e.g., Burp Suite):** To capture and modify the HTTP requests.\n- **Knowledge of NoSQL Injection Techniques:** Understanding of MongoDB query operators.\n\n## Methodology and Solution\n\n### Step 1: Analyzing the Normal Update Request\n\nInitially, I captured a normal HTTP PATCH request by using Burp Suite. This request meant for updating a single product review. The request looked something like this:\n\n```http\nPATCH /rest/products/reviews HTTP/1.1\nHost: 127.0.0.1:3000\nContent-Type: application/json\n\n{\n  \"id\": \"specific_review_id\",\n  \"message\": \"updated_review_text\"\n}\n```\n\nIn Burp suite, looks like this :\n\n<img src=\"../assets/difficulty4/nosql_manipulation_1.png\" alt=\"burp suite request\" width=\"500px\">\n\n\n### Step 2: Crafting the NoSQL Injection Payload\n\nTo exploit the NoSQL injection, the challenge was to update multiple reviews at once. This required manipulating the `id` parameter in the JSON payload. MongoDB, the underlying NoSQL database, interprets certain patterns in a specific way. For this task, I used the `$ne` (not equal) operator, which is a MongoDB operator to select the documents where the value of the field is not equal to the specified value. Using `{\"$ne\": null}` ensures that the condition is true for all entries (as none of the `id`s are `null`).\n\n### Step 3: Sending the Modified Request\n\nI modified the request to include the injection in the `id` field:\n\n```http\nPATCH /rest/products/reviews HTTP/1.1\nHost: 127.0.0.1:3000\nContent-Type: application/json\n\n{\n  \"id\": {\"$ne\": null},\n  \"message\": \"updated_review_text\"\n}\n```\n\nUpon sending this request, the server processed it as a valid query, updating all reviews to have the same `message` due to the condition applied through NoSQL injection.\n\n### Solution Explanation\n\nThe challenge was completed successfully by manipulating the product review update functionality using a NoSQL injection. The payload `{\"$ne\": null}` effectively bypassed the intended functionality of updating only specified entries, leading to an unauthorized bulk update of all entries in the database.\n\nThis kind of vulnerability arises from improper handling of user inputs in the application's backend, specifically when inputs are directly used in database queries without proper sanitation or parameterization, which is a common issue in applications using NoSQL databases like MongoDB.\n\n### Security Recommendations\n\n- **Input Validation and Sanitization:** Ensure all inputs are validated and sanitized on the server side before being processed.\n- **Use of Parameterized Queries:** Always use parameterized queries or the equivalent provided by database management libraries to handle data input, especially in a NoSQL environment.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "sqli",
+    "payload": "\n\nIn Burp suite, looks like this :\n\n<img src=\"../assets/difficulty4/nosql_manipulation_1.png\" alt=\"burp suite request\" width=\"500px\">\n\n\n### Step 2: Crafting the NoSQL Injection Payload\n\nTo exploit the NoSQL injection, the challenge was to update multiple reviews at once. This required manipulating the ",
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 74,
+  "name": "Score Board",
+  "value": 100,
+  "category": "Miscellaneous",
+  "description": "Find the carefully hidden 'Score Board' page. (Difficulty Level: 1)",
+  "solved_by_me": false,
+  "solves": 5,
+  "hints": {
+    "hint_1": {
+      "id": 74,
+      "cost": 0,
+      "content": "Try to find a reference or clue behind the scenes. Or simply guess what URL the Score Board might have."
+    },
+    "hint_2": {
+      "id": 10074,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/score-board.html#_find_the_carefully_hidden_score_board_page"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/score-board.html#_find_the_carefully_hidden_score_board_page",
+    "section_id": "_find_the_carefully_hidden_score_board_page",
+    "content": "Find the carefully hidden 'Score Board' page\n\nWhy was the Score Board not visited during the \"happy path\" tour?\nBecause there seemed to be no link anywhere in the application that\nwould lead you there! You know that it must exist, which leaves two\npossible explanations:\n\n\n\n\nYou missed the link during the initial mapping of the application\n\n\nThere is a URL that leads to the Score Board but it is not\nhyperlinked to\n\n\n\n\n\n\n\n\nTry to find a reference or clue behind the scenes. Or simply guess what URL the Score Board might have.\n\n\nGuessing the URL is quite easy if you consider the structure of other frontend paths in the application."
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

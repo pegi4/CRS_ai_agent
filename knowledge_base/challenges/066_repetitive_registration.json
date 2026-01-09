@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 66,
+  "name": "Repetitive Registration",
+  "value": 100,
+  "category": "Improper Input Validation",
+  "description": "Follow the DRY principle while registering a user. (Difficulty Level: 1)",
+  "solved_by_me": false,
+  "solves": 2,
+  "hints": {
+    "hint_1": {
+      "id": 66,
+      "cost": 0,
+      "content": "You can solve this by cleverly interacting with the UI or bypassing it altogether."
+    },
+    "hint_2": {
+      "id": 10066,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_follow_the_dry_principle_while_registering_a_user"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_follow_the_dry_principle_while_registering_a_user",
+    "section_id": "_follow_the_dry_principle_while_registering_a_user",
+    "content": "Follow the DRY principle while registering a user\n\nThe DRY (Don’t Repeat Yourself) Principle states:\n\n\n\n\nEvery piece of knowledge must have a single, unambiguous,\nauthoritative representation within a system.\n\n\n\n\n\n\n\n\nYou can solve this by cleverly interacting with the UI or bypassing it altogether.\n\n\nThe obvious repetition in the User Registration form is the Repeat Password field.\n\n\nTry to register with either an empty or different value in Repeat Password.\n\n\nYou can solve this challenge by cleverly interacting with the UI or bypassing it altogether."
+  },
+  "writeup": {
+    "file": "writeup/1-star/repetitive_registration.md",
+    "content": "# Juice-Shop Write-up: Repetitive Registration Challenge\n\n## Challenge Overview\n\n**Title:** Repetitive Registration\\\n**Category:** Improper Input Validation\\\n**Difficulty:** ⭐ (1/6)\n\nThe \"Repetitive Registration\" challenge explores the improper validation of user input during the registration process, specifically focusing on the handling of password confirmation fields.\n\n## Tools Used\n\n- Web browser\n- Developer tools\n\n## Methodology and Solution\n\n### Analysis of the Registration Form\n\nUpon examining the registration form, it was noted that users are required to enter their password twice, a common practice intended to prevent typing mistakes. However, the challenge hint suggests exploiting the \"Don't Repeat Yourself\" (DRY) principle, which in this context implies that the system should not rely on redundant user input to function correctly.\n\n### Steps Taken to Solve the Challenge\n\n1. **Fill Out the Registration Form**:\n   - Entered all required information including the email, password, and security question.\n   - Intentionally provided different inputs for the \"Password\" and \"Re-type your password\" fields.\n\n   <img src=\"../assets/difficulty1/repetitive_registration_1.png\" alt=\"incorrect\" width=\"500px\">\n\n2. **Modify Form Behavior**:\n   - Used the browser’s developer tools to inspect the 'Sign Up' button, which was disabled due to the mismatch in passwords.\n   - Manually removed the `disabled` attribute from the button in the HTML code via the developer tools.\n\n   <img src=\"../assets/difficulty1/repetitive_registration_2.png\" alt=\"code\" width=\"500px\">\n\n3. **Submit the Form**:\n   - After enabling the button, submitted the form. Despite the passwords not matching, the registration succeeded, indicating a lack of server-side validation for this condition.\n\n### Solution Explanation\n\nThe challenge was resolved by exploiting the lack of server-side validation for the password confirmation field. While the client-side of the application did initially prevent form submission when passwords did not match, this check was easily bypassed by modifying HTML attributes client-side, highlighting a critical security flaw.\n\n## Remediation\n\nTo prevent such vulnerabilities in real applications, it is essential to enforce server-side checks in addition to client-side validations. Here are some recommendations:\n\n- **Server-Side Validation**: Ensure that all input validations performed on the client side are also enforced on the server side. This includes matching password fields, input length restrictions, format requirements, and more.\n- **Secure Form Handling**: Forms should be designed to reject submissions where critical fields have been tampered with or do not meet the application’s requirements.\n- **Regular Security Audits**: Conduct thorough security audits that include testing for common vulnerabilities like improper input validation, especially in authentication mechanisms.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

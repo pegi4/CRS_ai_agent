@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 75,
+  "name": "Security Policy",
+  "value": 250,
+  "category": "Miscellaneous",
+  "description": "Behave like any \"white-hat\" should before getting into the action. (Difficulty Level: 2)",
+  "solved_by_me": false,
+  "solves": 1,
+  "hints": {
+    "hint_1": {
+      "id": 75,
+      "cost": 0,
+      "content": "Undoubtedly you want to read our security policy before conducting any research on our application."
+    },
+    "hint_2": {
+      "id": 10075,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/miscellaneous.html#_behave_like_any_white_hat_should_before_getting_into_the_action"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/miscellaneous.html#_behave_like_any_white_hat_should_before_getting_into_the_action",
+    "section_id": "_behave_like_any_white_hat_should_before_getting_into_the_action",
+    "content": "Behave like any \"white hat\" should before getting into the action\n\nThe term \"white hat\" in Internet slang refers to an ethical computer\nhacker, or a computer security expert, who specializes in penetration\ntesting and in other testing methodologies to ensure the security of\nan organization’s information systems. Ethical hacking is a term meant\nto imply a broader category than just penetration testing. Contrasted\nwith black hat, a malicious hacker, the name comes from Western films,\nwhere heroic and antagonistic cowboys might traditionally wear a white\nand a black hat respectively.[2]\n\n\n\n\n\n\nThis challenge asks you to act like an ethical hacker.\n\n\nUndoubtedly you want to read our security policy before conducting any research on our application.\n\n\nAs one of the good guys, would you just start attacking an application without consent of the owner?\n\n\nYou also might want to read the security policy or any bug bounty program that is in place."
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

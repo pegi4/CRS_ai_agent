@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 23,
+  "name": "Email Leak",
+  "value": 1000,
+  "category": "Sensitive Data Exposure",
+  "description": "Perform an unwanted information disclosure by accessing data cross-domain. (Difficulty Level: 5)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 23,
+      "cost": 0,
+      "content": "Try to find and attack an endpoint that responds with user information. SQL Injection is not the solution here."
+    },
+    "hint_2": {
+      "id": 10023,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_perform_an_unwanted_information_disclosure_by_accessing_data_cross_domain"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_perform_an_unwanted_information_disclosure_by_accessing_data_cross_domain",
+    "section_id": "_perform_an_unwanted_information_disclosure_by_accessing_data_cross_domain",
+    "content": "Perform an unwanted information disclosure by accessing data cross-domain\n\nSomewhere in the application there is an API endpoint which will allow\ndata to be accessed cross domain. Usually the same-origin policy would\nprevent this but this endpoint has a special feature enabled which will\nallow cross domain access under certain circumstances.\n\n\n\n\nTry to find and attack an endpoint that responds with user information. SQL Injection is not the solution here.\n\n\nWhat ways are there to access data from a web application cross-domain?\n\n\nThis challenge uses an old way which is no longer recommended."
+  },
+  "writeup": {
+    "file": "writeup/5-stars/email_leak.md",
+    "content": "# Juice-Shop Write-up: Email Leak\n\n## Challenge Overview\n\n**Title:** Email Leak  \n**Category:** Security Misconfiguration  \n**Difficulty:** ⭐⭐⭐⭐⭐ (5/6)\n\nThe objective of this challenge is to exploit improper access control in the Juice Shop application to retrieve sensitive user information without proper authorization.\n\n## Tools Used\n\n- **Web Browser:** Used to interact with the application and observe HTTP requests.\n- **Network Sniffer (e.g., Burp Suite):** To capture and manipulate HTTP requests.\n\n## Methodology and Solution\n\n### Step 1: Exploring the `/rest/user/whoami` Endpoint\n\nInitially, by analyzing the network traffic during various interactions with the application since the start of this walkthrough, the `/rest/user/whoami` endpoint was identified as potentially interesting because it provides user data in response to requests.\n\n<img src=\"../assets/difficulty5/email_leak_1.png\" alt=\"screenshot of the endpoint\" width=\"500px\">\n\n### Step 2: Unauthorized Data Access\n\nTo test the endpoint for security flaws, the following steps were taken:\n\n1. **Request without Authentication:** The token from a legitimate request to `/rest/user/whoami` was removed to see if the endpoint enforced authentication. Surprisingly, the endpoint responded with user data even without an authentication token, which is a significant security vulnerability.\n\n2. **Data Returned:** The response included sensitive user details such as email address, indicating that sensitive data could be accessed without proper user authentication.\n\n### Step 3: Testing for JSONP Exploitation\n\nGiven the nature of the data leak and the lack of proper access controls, the potential for a JSONP (JSON with Padding) exploit was considered. JSONP is often used to bypass cross-domain policies by wrapping JSON data in a callback function:\n\n- **Callback Injection:** By modifying the request to include a `callback` parameter (`/rest/user/whoami?callback=test`), it was observed whether the application improperly wrapped JSON data in a JavaScript function, potentially leading to Cross-Site Scripting (XSS) or data exfiltration scenarios.\n\n<img src=\"../assets/difficulty5/email_leak_2.png\" alt=\"url\" width=\"500px\">\n\n### Step 4: Exploitation\n\nThe application indeed responded by wrapping the JSON data in the specified callback function, confirming that the endpoint was vulnerable to JSONP exploitation. This could allow an attacker to inject a script to exfiltrate data by forcing the application to execute the callback function with sensitive data as parameters.\n\n## Solution Explanation\n\nThe vulnerability was successfully exploited by proving that the endpoint improperly handled JSONP requests, allowing data to be accessed and potentially exfiltrated through a malicious website or script.\n\n## Security Implications and Recommendations\n\n- **Enforce Authentication Checks:** Ensure that all endpoints, especially those returning sensitive data, properly enforce authentication checks.\n- **Securely Handle JSONP:** If JSONP is necessary, securely implement it to avoid common pitfalls that lead to security vulnerabilities, such as unvalidated callback functions.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "xss",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

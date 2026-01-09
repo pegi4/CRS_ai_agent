@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 13,
+  "name": "CAPTCHA Bypass",
+  "value": 450,
+  "category": "Broken Anti Automation",
+  "description": "Submit 10 or more customer feedbacks within 20 seconds. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 1,
+  "hints": {
+    "hint_1": {
+      "id": 13,
+      "cost": 0,
+      "content": "After finding a CAPTCHA bypass, write a script that automates feedback submission. Or open many browser tabs and be really quick."
+    },
+    "hint_2": {
+      "id": 10013,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-anti-automation.html#_submit_10_or_more_customer_feedbacks_within_20_seconds"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-anti-automation.html#_submit_10_or_more_customer_feedbacks_within_20_seconds",
+    "section_id": "_submit_10_or_more_customer_feedbacks_within_20_seconds",
+    "content": "Submit 10 or more customer feedbacks within 20 seconds\n\nThe Contact Us form for customer feedback contains a CAPTCHA to\nprotect it from being abused through scripting. This challenge is about\nbeating this automation protection.\n\n\n\n\nA completely automated public Turing test to tell computers and humans\napart, or CAPTCHA, is a program that allows you to distinguish between\nhumans and computers. First widely used by Alta Vista to prevent\nautomated search submissions, CAPTCHAs are particularly effective in\nstopping any kind of automated abuse, including brute-force attacks.\nThey work by presenting some test that is easy for humans to pass but\ndifficult for computers to pass; therefore, they can conclude with\nsome certainty whether there is a human on the other end.\n\n\nFor a CAPTCHA to be effective, humans must be able to answer the test\ncorrectly as close to 100 percent of the time as possible. Computers\nmust fail as close to 100 percent of the time as possible.[2]\n\n\n\n\n\n\nAfter finding a CAPTCHA bypass, write a script that automates feedback submission. Or open many browser tabs and be really quick.\n\n\nYou could prepare 10 browser tabs, solving every CAPTCHA and filling out the each feedback form. Then youâd need to very quickly switch through the tabs and submit the forms in under 20 seconds total.\n\n\nShould the Juice Shop ever decide to change the challenge into \"Submit 100 or more customer feedbacks within 60 seconds\" or worse, youâd probably have a hard time keeping up with any tab-switching approach.\n\n\nInvestigate closely how the CAPTCHA mechanism works and try to find either a bypass or some automated way of solving it dynamically.\n\n\nWrap this into a script (in whatever programming language you prefer) that repeats this 10 times."
+  },
+  "writeup": {
+    "file": "writeup/3-stars/captcha_bypass.md",
+    "content": "# Juice-Shop Write-up: CAPTCHA Bypass\n\n## Challenge Overview\n\n**Title:** CAPTCHA Bypass\\\n**Category:** Broken Anti-Automation\\\n**Difficulty:** ⭐⭐⭐ (3/6)\n\nThe \"CAPTCHA Bypass\" challenge requires to circumvent CAPTCHA protections to submit multiple customer feedback entries within a short period.\n\n## Tools Used\n\n- **Web Browser**: To interact with the feedback submission form.\n- **HTTP Interception Tool** (e.g., Burp Suite): To capture and manipulate HTTP requests.\n\n## Methodology and Solution\n\n### Initial Feedback Submission\n\n1. **Submitting a Feedback**:\n   - Navigate to the feedback submission form and enter a comment, rating, and solve the CAPTCHA challenge as normal. Click submit to send the feedback.\n\n   <img src=\"../assets/difficulty3/captcha_bypass_1.png\" alt=\"dummy feedback\" width=\"500px\">\n\n### Interception and Analysis\n\n2. **Capturing the Submission Request**:\n   - Use Burp Suite to intercept the HTTP POST request made when submitting feedback. Analyze the request payload and headers.\n\n### Identifying CAPTCHA Mechanism Flaws\n\n3. **Analyzing CAPTCHA Implementation**:\n   - Notice that the CAPTCHA validation in the request relies solely on the `captchaId` and the provided `captcha` answer. \n   - Determine that the CAPTCHA system might not track or validate previous submissions effectively, possibly allowing the reuse of a single CAPTCHA solution multiple times.\n\n   <img src=\"../assets/difficulty3/captcha_bypass_2.png\" alt=\"request for captcha\" width=\"500px\">\n\n### Automating CAPTCHA Reuse\n\n4. **Replaying Requests**:\n   - Modify the intercepted POST request to reuse the same `captchaId` and `captcha` answer. Change other fields like `comment` to simulate different feedback entries.\n   - Rapidly replay the modified request multiple times (more than 10 times) within 20 seconds to challenge the anti-automation controls.\n\n   <img src=\"../assets/difficulty3/captcha_bypass_3.png\" alt=\"modified request\" width=\"500px\">\n\n### Verifying Challenge Completion\n\n5. **Confirming Multiple Submissions**:\n   - After submitting multiple feedback entries quickly, check the application’s response or dashboard to confirm that all entries were accepted without requiring new CAPTCHA solutions.\n\n### Solution Explanation\n\nThe challenge was successfully completed by exploiting a weakness in the CAPTCHA mechanism, where a single validated CAPTCHA solution could be reused multiple times. This indicates a failure in the application’s anti-automation logic, as it should ideally track and validate each CAPTCHA attempt individually to prevent abuse.\n\n## Remediation\n\nTo prevent such vulnerabilities in real-world applications:\n\n- **CAPTCHA Robustness**: Implement CAPTCHA systems that track attempts and ensure each CAPTCHA challenge is only valid for one submission.\n- **Enhance CAPTCHA Logic**: Consider using more sophisticated CAPTCHA solutions like reCAPTCHA, which includes advanced risk analysis.\n- **Rate Limiting**: Introduce rate limiting for form submissions to reduce the risk of automated attacks.\n- **Session-Based Validation**: Ensure that CAPTCHA validations are tied to user sessions and that each session can only use a CAPTCHA solution once.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

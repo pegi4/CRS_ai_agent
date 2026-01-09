@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 4,
+  "name": "Admin Section",
+  "value": 250,
+  "category": "Broken Access Control",
+  "description": "Access the administration section of the store. (Difficulty Level: 2)",
+  "solved_by_me": false,
+  "solves": 4,
+  "hints": {
+    "hint_1": {
+      "id": 4,
+      "cost": 0,
+      "content": "It is just slightly harder to find than the score board link."
+    },
+    "hint_2": {
+      "id": 10004,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-access-control.html#_access_the_administration_section_of_the_store"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-access-control.html#_access_the_administration_section_of_the_store",
+    "section_id": "_access_the_administration_section_of_the_store",
+    "content": "Access the administration section of the store\n\nJust like the score board, the admin section was not part of your \"happy\npath\" tour because there seems to be no link to that section either. In\ncase you were already\nlogged in with the administrator account\nyou might have noticed that not even for him there is a corresponding\noption available in the main menu.\n\n\n\n\nIt is just slightly harder to find than the score board link.\n\n\nKnowing it exists, you can simply guess what URL the admin section might have.\n\n\nAlternatively, you can try to find a reference or clue within the parts of the application that are not usually visible in the browser.\n\n\nIt is probably just slightly harder to find and gain access to than the score board link.\n\n\nThere is some access control in place, but there are at least three ways to bypass it."
+  },
+  "writeup": {
+    "file": "writeup/2-stars/admin_section.md",
+    "content": "# Juice-Shop Write-up: Admin Section\n\n## Challenge Overview\n\n**Title:** Admin Section\\\n**Category:** Broken Access Control\\\n**Difficulty:** ⭐⭐ (2/6)\n\nThe \"Admin Section\" challenge involves accessing a restricted administrative area of a web application. \n\n## Tools Used\n\n- **Web Browser**: For accessing the application and utilizing developer tools to inspect source files.\n- **Developer Tools**: Specifically the source code viewer to examine the JavaScript files for route definitions.\n\n## Methodology and Solution\n\n### Exploring Application Routes\n\n1. **Source Code Analysis**:\n   - Using the browser's developer tools, the `main.js` file was examined. This file contained definitions for various application routes (paths and components), including a path for an \"administration\" section.\n   - The route setup indicated that the administration area could be accessed directly if the correct path was known.\n\n   <img src=\"../assets/difficulty2/admin_section_1.png\" alt=\"routes\" width=\"500px\">\n\n2. **Direct Path Access**:\n   - Accessed the path `127.0.0.1:3000/#/administration` directly by entering it in the browser's address bar.\n   - Initially, this approach led to an access-denied page due to insufficient permissions.\n\n   <img src=\"../assets/difficulty2/admin_section_2.png\" alt=\"permissions\" width=\"500px\">\n\n### Gaining Administrative Access\n\n3. **Role Elevation**:\n   - Logged in with an administrator account credentials.\n   - Revisited the `/administration` path which now successfully displayed the administrative dashboard, demonstrating improper access control that relies solely on the obscurity of the path.\n\n   <img src=\"../assets/difficulty2/admin_section_3.png\" alt=\"page access\" width=\"500px\">\n\n\n### Solution Explanation\n\nThe challenge was resolved by uncovering the hidden administrative path from the JavaScript source files and then accessing it with an administrator's credentials. This shows a vulnerability in the application where sensitive areas are not adequately secured but merely hidden, assuming unauthorized users will not discover the path.\n\n## Remediation\n\nTo secure the admin section effectively, consider implementing the following:\n\n- **Proper Access Control**: Ensure robust access control measures are in place that authenticate and authorize users before granting access to sensitive parts of the application. Use server-side checks to confirm permissions.\n- **Separation of Concerns**: As suggested, separate the administrative functions from the main application. Ideally, host the admin panel on a different server or as a separate service that is not accessible from the public internet.\n- **Use of Web Application Firewalls (WAF)**: Deploy a WAF to monitor and block unauthorized attempts to access restricted areas.\n\n"
+  },
+  "quick_solution": {
+    "exploit_type": "access_control",
+    "payload": null,
+    "target_url": "/#/administration",
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

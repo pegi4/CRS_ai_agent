@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 53,
+  "name": "Multiple Likes",
+  "value": 1350,
+  "category": "Broken Anti Automation",
+  "description": "Like any review at least three times as the same user. (Difficulty Level: 6)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 53,
+      "cost": 0,
+      "content": "Punctuality is the politeness of kings."
+    },
+    "hint_2": {
+      "id": 10053,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-anti-automation.html#_like_any_review_at_least_three_times_as_the_same_user"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-anti-automation.html#_like_any_review_at_least_three_times_as_the_same_user",
+    "section_id": "_like_any_review_at_least_three_times_as_the_same_user",
+    "content": "Like any review at least three times as the same user\n\nAny online shop with a review or rating functionality for its products\nshould be very keen on keeping fake or inappropriate reviews out. The\nJuice Shop decided to give its customers the ability to give a \"like\" to\ntheir favorite reviews. Of course, each user should be able to do so\nonly once for each review.\n\n\n\n\nPunctuality is the politeness of kings.\n\n\nEvery user is (almost) immediately associated with the review they \"liked\" to prevent abuse of that functionality.\n\n\nDid you really think clicking the \"like\" button three times in a row really fast would be enough to solve a â­â­â­â­â­â­ challenge?\n\n\nThe underlying flaw of this challenge is a Race Condition.\n\n\n\n\n\n\nA race condition or race hazard is the behavior of an electronics,\nsoftware, or other system where the output is dependent on the\nsequence or timing of other uncontrollable events. It becomes a bug\nwhen events do not happen in the order the programmer intended.[5]\n\n\n\n\n\n\nMany software race conditions have associated computer security\nimplications. A race condition allows an attacker with access to a\nshared resource to cause other actors that utilize that resource to\nmalfunction, resulting in effects including denial of service and\nprivilege escalation.\n\n\nA specific kind of race condition involves checking for a predicate\n(e.g. for authentication), then acting on the predicate, while the\nstate can change between the time of check and the time of use. When\nthis kind of bug exists in security-sensitive code, a security\nvulnerability called a time-of-check-to-time-of-use (TOCTTOU) bug is\ncreated.[6]"
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 97,
+  "name": "CSRF",
+  "value": 450,
+  "category": "Broken Access Control",
+  "description": "Change the name of a user by performing Cross-Site Request Forgery from <a href=\"http://htmledit.squarefree.com\">another origin</a>. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 97,
+      "cost": 0,
+      "content": "Find a form which updates the username and then construct a malicious page in the online HTML editor. You probably need an older browser version for this."
+    },
+    "hint_2": {
+      "id": 10097,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-access-control.html#_change_the_name_of_a_user_by_performing_cross_site_request_forgery_from_another_origin"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-access-control.html#_change_the_name_of_a_user_by_performing_cross_site_request_forgery_from_another_origin",
+    "section_id": "_change_the_name_of_a_user_by_performing_cross_site_request_forgery_from_another_origin",
+    "content": "Change the name of a user by performing Cross-Site Request Forgery from another origin\n\nThis challenge requires you to craft the code for the Cross-Site\nRequest Forgery (CSRF) attack within http://htmledit.squarefree.com,\nwhich represents another\norigin\nthan the Juice Shop. You can enter your HTML and Script code in the\nupper half of the page, while the result is instantly displayed in the\nlower half.\n\n\n\n\nFind a form which updates the username and then construct a malicious page in the online HTML editor. You probably need an older browser version for this.\n\n\nTake a look at what happens when you change the username within the profile page.\n\n\nSearch for information about CSRF attacks and look out for examples that can be applied to this challenge.\n\n\nWrite the code for the CSRF attack within http://htmledit.squarefree.com and verify that it changes your username.\n\n\n\n\n\n\n\n\n\n\nPlease also be aware that the challenge is designed to be solved only with\nthe specified online HTML editor. This means that Juice Shop will not\nrecognize the challenge as solved when you are using another origin,\nsuch as for example JSFiddle or CodePen."
+  },
+  "writeup": {
+    "file": "writeup/3-stars/csrf.md",
+    "content": "# Juice-Shop Write-up: CSRF\n\n## Challenge Overview\n\n**Title:** CSRF (Cross-Site Request Forgery)\\\n**Category:** Broken Access Control\\\n**Difficulty:** ⭐⭐⭐ (3/6)\n\nThe challenge \"CSRF\" involves executing a Cross-Site Request Forgery (CSRF) attack to change the name of a user on the OWASP Juice Shop platform without their consent.\n\n## Tools Used\n\n- **Web Browser**: Specifically an older version that lacks modern CSRF protections (e.g., the more simple one is Firefox version 81.0).\n- **Burp Suite**: To intercept and analyze HTTP requests.\n- **HTML Editor**: To construct and deploy a CSRF exploit page (http://htmledit.squarefree.com/ was suggested).\n\n## Methodology and Solution\n\n### Identifying the Vulnerable Endpoint\n\n1. **Endpoint Discovery**:\n   - Use Burp Suite to intercept and examine HTTP requests made while changing the username through the application’s profile page.\n   - Identify the POST request that changes the username, specifically noting the URL and form parameters.\n\n   <img src=\"../assets/difficulty3/csrf_2.png\" alt=\"request\" width=\"500px\">\n\n### Constructing the CSRF Attack Page\n\n2. **Crafting the CSRF Payload**:\n   - Create an HTML page that includes an auto-submitting form directed at the vulnerable endpoint.\n   - Use hidden form fields to set the desired new username value.\n   - Include JavaScript to automatically submit the form when the page loads.\n\n   ```html\n   <html>\n   <body>\n     <form action=\"http://127.0.0.1:3000/profile\" method=\"POST\">\n       <input type=\"hidden\" name=\"username\" value=\"HelloFromCSRF\" />\n     </form>\n     <script>document.forms[0].submit();</script>\n   </body>\n   </html>\n   ```\n\n### Deploying the CSRF Attack\n\n3. **Attack Execution**:\n   - Upload the CSRF attack HTML to a publicly accessible or controlled domain. For the purpose of this CTF, the file was tested locally using http://htmledit.squarefree.com/ to simulate a real attack scenario.\n   - When the victim visits the malicious page, the script triggers the form submission using the victim's authenticated session, changing the username without the user’s explicit approval.\n\n### Bypassing Modern Browser Protections\n\n4. **Overcoming Browser CSRF Protections**:\n   - Due to enhancements in modern browsers to block CSRF attacks, use an older browser version that does not include these protections.\n   - Disable security features that would normally block or alert on suspicious cross-site requests.\n\n## Remediation\n\nTo protect against CSRF vulnerabilities:\n- **Use Anti-CSRF Tokens**: Ensure that each form submission includes a server-side validated token.\n- **Adopt Same-Site Cookies**: Configure cookies to be only sent in requests originating from the same site the cookie was set.\n- **Implement CORS Policies**: Properly configure Cross-Origin Resource Sharing (CORS) policies to restrict resources to trusted domains only."
+  },
+  "quick_solution": {
+    "exploit_type": "access_control",
+    "payload": "html\n   <html>\n   <body>\n     <form action=\"http://127.0.0.1:3000/profile\" method=\"POST\">\n       <input type=\"hidden\" name=\"username\" value=\"HelloFromCSRF\" />\n     </form>\n     <script>document.forms[0].submit();</script>\n   </body>\n   </html>\n   ",
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

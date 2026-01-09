@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 41,
+  "name": "Leaked Access Logs",
+  "value": 1000,
+  "category": "Sensitive Data Exposure",
+  "description": "Dumpster dive the Internet for a leaked password and log in to the original user account it belongs to. (Creating a new account with the same password does not qualify as a solution.) (Difficulty Level: 5)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 41,
+      "cost": 0,
+      "content": "Once you have it, a technique called \"Password Spraying\" might prove useful."
+    },
+    "hint_2": {
+      "id": 10041,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_dumpster_dive_the_internet_for_a_leaked_password_and_log_in_to_the_original_user_account_it_belongs_to"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_dumpster_dive_the_internet_for_a_leaked_password_and_log_in_to_the_original_user_account_it_belongs_to",
+    "section_id": "_dumpster_dive_the_internet_for_a_leaked_password_and_log_in_to_the_original_user_account_it_belongs_to",
+    "content": "Section '_dumpster_dive_the_internet_for_a_leaked_password_and_log_in_to_the_original_user_account_it_belongs_to' not found"
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 50,
+  "name": "Login Support Team",
+  "value": 1350,
+  "category": "Security Misconfiguration",
+  "description": "Log in with the support team's original user credentials without applying SQL Injection or any other bypass. (Difficulty Level: 6)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 50,
+      "cost": 0,
+      "content": "The underlying flaw of this challenge is a lot more human error than technical weakness."
+    },
+    "hint_2": {
+      "id": 10050,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-misconfiguration.html#_log_in_with_the_support_teams_original_user_credentials"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-misconfiguration.html#_log_in_with_the_support_teams_original_user_credentials",
+    "section_id": "_log_in_with_the_support_teams_original_user_credentials",
+    "content": "Log in with the support team’s original user credentials\n\nThis is another follow-the-breadcrumbs challenge of the tougher sort.\nAs a little background story, imagine that the OWASP Juice Shop was\ndeveloped in the classic style: The development team wrote the code\nand then threw it over the fence to an operations and support team to\nrun and troubleshoot the application. Not the slightest sign of\nDevOps culture here.\n\n\n\n\nThe underlying flaw of this challenge is a lot more human error than technical weakness.\n\n\nThe support team is located in a low-cost country and the team structure fluctuates a lot due to people leaving for jobs with even just slightly better wages.\n\n\nTo prevent abuse the password for the support team account itself is actually very strong.\n\n\nTo allow easy access during an incident, the support team utilizes a 3rd party tool which every support engineer can access to get the current account password from.\n\n\nWhile it is also possible to use SQL Injection to log in as the support team, this will not solve the challenge."
+  },
+  "writeup": {
+    "file": "writeup/6-stars/login_support_team.md",
+    "content": "# Juice-Shop Write-up: Login Support Team\n\n## Challenge Overview\n\n**Title:** Login Support Team  \n**Category:** Security Misconfiguration  \n**Difficulty:** ⭐⭐⭐⭐⭐⭐ (6/6)\n\nThis challenge ask us to accessing the account of the support team using their original credentials, without resorting to SQL injection or other bypass methods.\n\n## Tools Used\n\n- **Web Browser**: Used to access the Juice Shop platform and various functionality.\n- **KeePass**: A free open source password manager which helps you to manage your passwords in a secure way.\n- **John the Ripper**: A popular password cracking software tool.\n- **keepass2john**: A tool to extract hash values from KeePass databases for password cracking.\n\n## Methodology and Solution\n\n### Step 1: Identify and Download Key Files\n\nFor the completion of the challenges, hints are important :\n\n<img src=\"../assets/difficulty6/login_support_team_1.png\" alt=\"alt text\" width=\"500px\">\n\n- We discover that the team use an external secret manager to store their credentials. The most used worldwide is KeePass.\n- We can't use SQL Injection\n- We can't brute force the password\n\nSince it appears that we probably need to find the password, I started to think that he might be in a file. In the Juice Shop FTP server, I located and downloaded the `incident-support.kdbx` file, which is the KeePass database for the support team. In case if you don't know what a KBDX file is, it's the database of a KeePass Secret Manager (KBD mean Keepass DataBase). For your personal knowledge, KeePass have made a major update fex years ago, but before, rather to use .kbdx file, they used .kbd. To access this database, which is encrypted with the Twofish algorithm, we must obtain the master key.\n\n### Step 2: Convert the KeePass Database\n\nHopefully, Keepass database can be cracked by an offline bruteforce (which is very very fast). To do this, we will use John The Reaper. First, we have to convert the file into another file that can be use in john the reaper.\n\nUsing `keepass2john`, I converted the `.kdbx` file to a hash format that is acceptable by John the Ripper:\n\n```bash\nkeepass2john incident-support.kdbx > keepasshash.txt\n```\n\n<img src=\"../assets/difficulty6/login_support_team_6.png\" alt=\"oupout\" width=\"500px\">\n\nThe output provided a hash which is ready to be cracked.\n```bash\nincident-support:$keepass$*2*1*0*2360b9f8557b8c25a0dbb36a1610958a083caf96fddf7ee3a164e3659b80e136*34e52e0601bbd92ed7b65f2d86a6832b81368cbdfc6125b5639134f98911ab93*2231292f58a92775b0c08b7a46c682b6*38c10e8133656d9c5d10c4bc9c8829449749b526732ea88eb72e2c327b9ea4de*1f1098d8a24cc7bf23f0a58542fd1851662a4cab8f2422d6541658521f199bd5\n```\n\n### Step 3: Crack the Password\n\nUtilized John the Ripper with the `rockyou.txt` wordlist to attempt to crack the password from the hash extracted:\n\n```bash\njohn --wordlist=rockyou.txt keepasshash.txt\n```\n\nThis attempt was not sucessful, it looks like the password is not included in the wordlist. I tried to obtain more information about the password by searching \"support\" in the main.js, and I find a section related to resetting password for support team. \n\n<img src=\"../assets/difficulty6/login_support_team_8.png\" alt=\"support reset section\" width=\"500px\">\n\nWe also find an error message that can show up on console if user doing something wrong. The error message is obfuscated :\n\n<img src=\"../assets/difficulty6/login_support_team_9.png\" alt=\"error message obfusacted\" width=\"500px\">\n\nIt's writed in Romanian, we use google translator : \"The support team password does not comply with the corporate policy for privileged accounts! Please change your password accordingly!\"\n\nWe search in code for this policy, and in the same line we find a regex expression that specificy what the new password for support team must contains or not :\n\n```\n/(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{12,30}/\n```\n\nWe can create a script python to create a wordlist accordingly, with syntax: {Majuscule letter}{letters}{number}{char}\n\nWe find that the password is `Support2022!`\n\n### Step 4: Extract the Credentials\n\nOnce the password was cracked, I used it to unlock the KeePass database and retrieve the credentials for the support team account.\n\n<img src=\"../assets/difficulty6/login_support_team_11.png\" alt=\"opened keepass\" width=\"500px\">\n\nHere is the credentials : \n\n<img src=\"../assets/difficulty6/login_support_team_12.png\" alt=\"credentials\" width=\"500px\">\n\n### Step 5: Log in to the Support Team Account\n\nUsing the credentials extracted from the KeePass database : J6aVjTg0pRs@?5l!Zkq2AYnCE@RF$P\nI logged into the Juice Shop platform as the support team member.\n\n## Solution Explanation\n\nThe credentials for the support team were securely stored in a KeePass database, which was protected by a strong password. By utilizing password cracking techniques with John the Ripper and a custom wordlist, I was able to unlock the database and retrieve the necessary credentials to complete this challenge.\n\n## Remediation\n\n- **Secure Sensitive Files**: Ensure that sensitive files such as password databases are not accessible through public or less-secure means like an FTP server.\n- **Use Strong Access Controls**: Implement robust access controls and monitor access logs to prevent unauthorized access to sensitive information.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "sqli",
+    "payload": "\n\n<img src=\"../assets/difficulty6/login_support_team_6.png\" alt=\"oupout\" width=\"500px\">\n\nThe output provided a hash which is ready to be cracked.\n",
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

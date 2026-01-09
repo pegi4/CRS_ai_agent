@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 21,
+  "name": "Deprecated Interface",
+  "value": 250,
+  "category": "Security Misconfiguration",
+  "description": "Use a deprecated B2B interface that was not properly shut down. (Difficulty Level: 2)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 21,
+      "cost": 0,
+      "content": "The developers who disabled the interface think they could go invisible by just closing their eyes."
+    },
+    "hint_2": {
+      "id": 10021,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-misconfiguration.html#_use_a_deprecated_b2b_interface_that_was_not_properly_shut_down"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-misconfiguration.html#_use_a_deprecated_b2b_interface_that_was_not_properly_shut_down",
+    "section_id": "_use_a_deprecated_b2b_interface_that_was_not_properly_shut_down",
+    "content": "Use a deprecated B2B interface that was not properly shut down\n\nThe Juice Shop represents a classic Business-to-Consumer (B2C)\napplication, but it also has some enterprise customers for which it\nwould be inconvenient to order large quantities of juice through the\nwebshop UI. For those customers there is a dedicated B2B interface.\n\n\n\n\nThe developers who disabled the interface think they could go invisible by just closing their eyes.\n\n\nThe old B2B interface was replaced with a more modern version recently.\n\n\nWhen deprecating the old interface, not all of its parts were cleanly removed from the code base.\n\n\nSimply using the deprecated interface suffices to solve this challenge. No attack or exploit is necessary."
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

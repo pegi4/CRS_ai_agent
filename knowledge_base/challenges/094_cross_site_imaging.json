@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 94,
+  "name": "Cross-Site Imaging",
+  "value": 1000,
+  "category": "Security Misconfiguration",
+  "description": "Stick <a href=\"http://placekitten.com/\" target=\"_blank\">cute cross-domain kittens</a> all over our delivery boxes. (Difficulty Level: 5)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 94,
+      "cost": 0,
+      "content": "This challenge would formally have to be in several categories as the developers made multiple gaffes for this to be possible."
+    },
+    "hint_2": {
+      "id": 10094,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-misconfiguration.html#_stick_cute_cross_domain_kittens_all_over_our_delivery_boxes"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-misconfiguration.html#_stick_cute_cross_domain_kittens_all_over_our_delivery_boxes",
+    "section_id": "_stick_cute_cross_domain_kittens_all_over_our_delivery_boxes",
+    "content": "Stick cute cross-domain kittens all over our delivery boxes\n\nThe Juice Shop offers a Deluxe Membership that comes with reduced\ndelivery fees and other perks. On the page advertising it, a heap of\ndelivery boxes can be seen - all with the Juice Shop logo on them.\n\n\n\n\n\n\n\n\n\nThis challenge would formally have to be in several categories as the developers made multiple gaffes for this to be possible.\n\n\nLoading this page with an empty browser cache and on a slow (or throttled) connection will give you an idea on what the delivery box image is made of. Of course inspecting the page source will tell you just as much.\n\n\nYou need to dive deep into the actual Angular code to understand this one.\n\n\nThis challenge requires the exploitation of another vulnerability which even has its own two challenges in its very own category\n\n\nThis challenge can only be solved by strictly using the mentioned \"cross-domain kittens\". No other kittens from anywhere else can solve this challenge."
+  },
+  "writeup": {
+    "file": "writeup/5-stars/cross_site_imaging.md",
+    "content": "# Juice-Shop Write-up: Cross-Site Imaging\n\n## Challenge Overview\n\n**Title:** Cross-Site Imaging  \n**Category:** Cross-Site Request Forgery (CSRF)  \n**Difficulty:** ⭐⭐⭐⭐⭐ (5/6)\n\nThe objective of this challenge is to manipulate the source URL for images used in the deluxe membership package display on the Juice Shop website to inject an external image.\n\n## Tools Used\n\n- **Web Browser:** For navigating to the Juice Shop application and modifying URLs.\n- **Developer Tools:** Used to inspect and manipulate HTML and JavaScript code running in the Juice Shop.\n\n## Methodology and Solution\n\n### Step 1: Analyzing the Page\n\nAccessed the Deluxe Membership page at `http://127.0.0.1:3000/#/deluxe-membership` and observed that it displayed several images of deluxe boxes which are styled with various decals.\n\n<img src=\"../assets/difficulty5/cross_site_imaging_1.png\" alt=\"Deluxe Membership Boxes\" width=\"500px\">\n\n\n### Step 2: Identifying Image Source Manipulation\n\nInspected the source code of the page to understand how images are loaded and displayed. Discovered that images are dynamically loaded based on the `logoSrc` attribute, which can be manipulated through URL parameters.\n\n<img src=\"../assets/difficulty5/cross_site_imaging_5.png\" alt=\"reference of all images\" width=\"500px\">\n\nWe can find the default source in the main.js also : \n\n<img src=\"../assets/difficulty5/cross_site_imaging_6.png\" alt=\"sources of main image\" width=\"500px\">\n\n<img src=\"../assets/difficulty5/cross_site_imaging_7.png\" alt=\"sources of stickers images\" width=\"500px\">\n\n\n### Step 3: Code Review\n\nThe JavaScript responsible for this functionality was analyzed:\n- Initial `logoSrc` is set to the default image path in the constructor.\n- According to my reading of the JS code, if a `testDecal` URL parameter is provided, it overrides the default image path. If not, default path is used.\n\n### Step 4: Exploiting with Redirect\n\nAttempted to exploit this by specifying external images via the `testDecal` parameter : \n\nConstructed the payload to use a relative path escape sequence combined with a redirection to an external image:\n```plaintext\nhttp://127.0.0.1:3000/#/deluxe-membership?testDecal=../../../../redirect?to=https://dummyimage.com/600x400/000/fff&x=https://github.com/bkimminich/juice-shop\n```\n\n1. This payload uses directory traversal (`../../../../`) to reach the server root and then utilizes the internal redirect functionality to point to an external dummy image.\n2. This payload use `&x=https://github.com/bkimminich/juice-shop` to bypass the allowlist. If you don't undestand this step, refer to the allowlist bypass challenge.\n\n### Step 5: Final Exploit\n\nSubmitted the URL with the crafted `testDecal` parameter, effectively displaying an external image, confirming the vulnerability in handling the image source path.\n\n<img src=\"../assets/difficulty5/cross_site_imaging_8.png\" alt=\"test of changing sources of stickers images\" width=\"500px\">\n\n\n## Solution Explanation\n\nThe challenge was solved by exploiting the relative path handling in the image source attribute combined with an internal redirect to an allowed URL, which included an external image URL as a parameter.\n\n## Remediation\n\n- **Validate and Sanitize Input:** Ensure that all parameters affecting file paths or URLs are strictly validated and sanitized to prevent directory traversal and other injection attacks.\n- **Restrict URL Redirection:** Implement strict whitelisting for redirect targets to ensure only intended destinations are permissible.\n- **Use Absolute Paths:** Modify the application to use absolute paths for internal resources to prevent misuse of relative paths."
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": "/#/deluxe-membership",
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

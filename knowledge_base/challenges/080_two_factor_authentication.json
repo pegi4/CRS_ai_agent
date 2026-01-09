@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 80,
+  "name": "Two Factor Authentication",
+  "value": 1000,
+  "category": "Broken Authentication",
+  "description": "Solve the 2FA challenge for user \"wurstbrot\". (Disabling, bypassing or overwriting his 2FA settings does not count as a solution) (Difficulty Level: 5)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 80,
+      "cost": 0,
+      "content": "The 2FA implementation requires to store a secret for every user. You will need to find a way to access this secret in order to solve this challenge."
+    },
+    "hint_2": {
+      "id": 10080,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-authentication.html#_solve_the_2fa_challenge_for_user_wurstbrot"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-authentication.html#_solve_the_2fa_challenge_for_user_wurstbrot",
+    "section_id": "_solve_the_2fa_challenge_for_user_wurstbrot",
+    "content": "Solve the 2FA challenge for user \"wurstbrot\"\n\nMulti-factor authentication (MFA) is an authentication method in\nwhich a computer user is granted access only after successfully\npresenting two or more pieces of evidence (or factors) to an\nauthentication mechanism: knowledge (something the user and only the\nuser knows), possession (something the user and only the user has),\nand inherence (something the user and only the user is).\n\n\nTwo-factor authentication (also known as 2FA) is a type, or\nsubset, of multi-factor authentication. It is a method of confirming\nusers' claimed identities by using a combination of two different\nfactors: 1) something they know, 2) something they have, or 3)\nsomething they are.\n\n\nA good example of two-factor authentication is the withdrawing of\nmoney from an ATM; only the correct combination of a bank card\n(something the user possesses) and a PIN (something the user knows)\nallows the transaction to be carried out.\n\n\nTwo other examples are to supplement a user-controlled password with a\none-time password (OTP) or code generated or received by an\nauthenticator (e.g. a security token or smartphone) that only the user\npossesses.[4]\n\n\n\n\nIn the Juice Shop one customer was very security-aware and set up 2FA\nfor his account. He goes by the hilarious username wurstbrot.[5]\n\n\n\n\nThe 2FA implementation requires to store a secret for every user. You will need to find a way to access this secret in order to solve this challenge.\n\n\nAs always, first learn how the feature under attack is used and behaves under normal conditions.\n\n\nMake sure you understand how 2FA with TOTP (time-based one-time password) works and which part of it is the critically sensitive one.\n\n\nSolving the challenge \"Retrieve a list of all user credentials via SQL Injection\" before tackling this one will definitely help. But it will not carry you all the way."
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

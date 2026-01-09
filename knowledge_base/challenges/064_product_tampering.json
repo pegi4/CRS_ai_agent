@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 64,
+  "name": "Product Tampering",
+  "value": 450,
+  "category": "Broken Access Control",
+  "description": "Change the <code>href</code> of the link within the <a href=\"/#/search?q=OWASP SSL Advanced Forensic Tool (O-Saft)\">OWASP SSL Advanced Forensic Tool (O-Saft)</a> product description into <i>https://owasp.slack.com</i>. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 64,
+      "cost": 0,
+      "content": "Look for one of the following: a) broken admin functionality, b) holes in RESTful API or c) possibility for SQL Injection."
+    },
+    "hint_2": {
+      "id": 10064,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-access-control.html#_change_the_href_of_the_link_within_the_o_saft_product_description"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-access-control.html#_change_the_href_of_the_link_within_the_o_saft_product_description",
+    "section_id": "_change_the_href_of_the_link_within_the_o_saft_product_description",
+    "content": "Change the href of the link within the O-Saft product description\n\nThe OWASP SSL Advanced Forensic Tool (O-Saft) product has a link in\nits description that leads to that projects wiki page. In this challenge\nyou are supposed to change that link so that it will send you to\nhttp://kimminich.de instead. It is important to exactly follow the\nchallenge instruction to make it light up green on the score board:\n\n\n\n\nTheoretically there are three possible ways to beat this challenge: a) broken admin functionality, b) holes in RESTful API or c) possibility for SQL Injection.\n\n\nIn practice two of these three ways should turn out to be dead ends."
+  },
+  "writeup": {
+    "file": "writeup/3-stars/product_tampering.md",
+    "content": "# Juice-Shop Write-up: Product Tempering\n\n## Challenge Overview\n\n**Title:** Product Tempering\\\n**Category:** Broken Access Control\\\n**Difficulty:** ⭐⭐⭐ (3/6)\n\nThe challenge, \"Product Tempering,\" involves changing the href attribute of a hyperlink within the product description of the \"OWASP SSL Advanced Forensic Tool (O-Saft)\" to point to a new URL: `https://owasp.slack.com`.\n\n## Tools Used\n\n- **Web Browser**: To navigate the application and interact with product management features.\n- **Burp Suite** : To modify and resend HTTP requests to the server.\n\n## Methodology and Solution\n\n### Identifying the Injection Point\n\n1. **Access Control Check**:\n   - Navigate to the accounting section where products can be updated, indicating a possible lack of strict access controls on who can modify product details.\n\n   <img src=\"../assets/difficulty3/product_tampering_1.png\" alt=\"admin panel\" width=\"500px\">\n\n### Attempting the Update\n\n2. **Capture and Analyze HTTP Requests**:\n   - Capture the request sent when updating a product description using developer tools or Burp Suite.\n   - Initial attempts to modify the description by overiding it did not reflect changes, suggesting backend validation or filtering of input.\n\n   <img src=\"../assets/difficulty3/product_tampering_2.png\" alt=\"override\" width=\"500px\">\n    \n### Exploring API Endpoints\n\n3. **API Endpoint Discovery**:\n   - Use the browser or a tool to list all product details by accessing the `/api/Products` endpoint.\n   - Identify the specific product ID for the \"OWASP SSL Advanced Forensic Tool (O-Saft)\" from the JSON response.\n   - Identify that this endpoint is vulnerable to description override :\n\n   <img src=\"../assets/difficulty3/product_tampering_3.png\" alt=\"descritpion override\" width=\"500px\">\n\n### Successful Payload Delivery\n\n4. **Constructing the Successful Payload**:\n   - Construct a JSON payload with the `description` field altered to include the new hyperlink: `<a href=\"https://owasp.slack.com\" target=\"_blank\">More...</a>`.\n   - Submit the modified payload to the API endpoint responsible for updating product details, e.g., `/api/Products/[ID]`, using the correct product ID.\n\n   <img src=\"../assets/difficulty3/product_tampering_4.png\" alt=\"modified request\" width=\"500px\">\n\n### Verifying the Result\n\n5. **Verification**:\n   - Check the product description in the application to ensure that the hyperlink has been changed as intended.\n   - Confirm that the link points to the new target URL, `https://owasp.slack.com`.\n\n## Conclusion\n\nSuccessfully changing the product link indicates a critical flaw in how user input is handled and validated on the server side, allowing unauthorized modifications to product details. This type of vulnerability can lead to misinformation, phishing attacks, or other malicious outcomes if exploited by an attacker.\n\n## Remediation\n\nTo prevent such vulnerabilities:\n\n- **Implement Strict Role-Based Access Controls (RBAC)**: Ensure that only authorized personnel can modify product details.\n- **Sanitize and Validate All Inputs**: Properly sanitize and validate all user inputs, especially in product descriptions that allow HTML content.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "access_control",
+    "payload": "<a href=\"https://owasp.slack.com\" target=\"_blank\">More...</a>",
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

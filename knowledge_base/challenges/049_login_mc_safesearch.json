@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 49,
+  "name": "Login MC SafeSearch",
+  "value": 250,
+  "category": "Sensitive Data Exposure",
+  "description": "Log in with MC SafeSearch's original user credentials without applying SQL Injection or any other bypass. (Difficulty Level: 2)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 49,
+      "cost": 0,
+      "content": "You should listen to MC's hit song \"Protect Ya Passwordz\"."
+    },
+    "hint_2": {
+      "id": 10049,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_log_in_with_mc_safesearchs_original_user_credentials"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_log_in_with_mc_safesearchs_original_user_credentials",
+    "section_id": "_log_in_with_mc_safesearchs_original_user_credentials",
+    "content": "Log in with MC SafeSearch’s original user credentials\n\nAnother user login challenge where only the original password is\naccepted as a solution. Employing SQL Injection or other attacks does\nnot count.\n\n\n\n\nAfter watching the music video of this song, you should agree that even â­â­ is a slightly exaggerated difficulty rating for this challenge."
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

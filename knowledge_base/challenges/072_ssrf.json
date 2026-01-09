@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 72,
+  "name": "SSRF",
+  "value": 1350,
+  "category": "Broken Access Control",
+  "description": "Request a hidden resource on server through server. (Difficulty Level: 6)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 72,
+      "cost": 0,
+      "content": "Reverse engineering something bad can make good things happen."
+    },
+    "hint_2": {
+      "id": 10072,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-access-control.html#_request_a_hidden_resource_on_server_through_server"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-access-control.html#_request_a_hidden_resource_on_server_through_server",
+    "section_id": "_request_a_hidden_resource_on_server_through_server",
+    "content": "Request a hidden resource on server through server\n\nThis Server-side Request Forgery challenge will come back to the malware\nyou used in\nInfect the server with juicy malware by abusing arbitrary command execution.\n\n\n\n\nReverse engineering something bad can make good things happen.\n\n\nUsing whatever you find inside the malware directly will not do you any good.\n\n\nFor this to count as an SSRF attack you need to make the Juice Shop server attack itself.\n\n\nDo not try to find the source code for the malware on GitHub. Take it apart with classic reverse-engineering techniques instead.\n\n\n\n\n\n\nIn a Server-Side Request Forgery (SSRF) attack, the attacker can abuse\nfunctionality on the server to read or update internal resources. The\nattacker can supply or a modify a URL which the code running on the\nserver will read or submit data to, and by carefully selecting the\nURLs, the attacker may be able to read server configuration such as\nAWS metadata, connect to internal services like http enabled databases\nor perform post requests towards internal services which are not\nintended to be exposed. [3]"
+  },
+  "writeup": {
+    "file": "writeup/6-stars/ssrf.md",
+    "content": "# Juice-Shop Write-up: SSRF (Server-Side Request Forgery)\n\n## Challenge Overview\n\n**Title:** SSRF  \n**Category:** Broken Access Control  \n**Difficulty:** ⭐⭐⭐⭐⭐⭐ (6/6)\n\nThis challenge involves exploiting a Server-Side Request Forgery (SSRF) vulnerability to request a hidden resource on the server via the server itself.\n\n## Tools Used\n\n- **Web Browser**: For interacting with the Juice Shop application and modifying profile image URLs.\n- **Burp Suite**: Used to intercept and modify HTTP requests sent to the server.\n\n## Methodology and Solution\n\n### Step 1: Identify Potential SSRF Points\n\nKnowing the challenge involves SSRF, I looked for places within the Juice Shop application where external URLs are fetched by the server. The user profile section, where users can set their profile image via a URL, seemed a likely candidate.\n\n<img src=\"../assets/difficulty6/ssrf_3.png\" alt=\"profile image\" width=\"500px\">\n\n### Step 2: Testing the Theory\n\nUsing Burp Suite, I intercepted the request made when changing the profile image and observed that it accepts an external URL for the image. This behavior suggests that the server fetches the image from the URL provided by the user, which is a classic setup for SSRF vulnerabilities.\n\n<img src=\"../assets/difficulty6/ssrf_4.png\" alt=\"url\" width=\"500px\">\n\nIn fact, using Burp I found that my URL was directly injected in imageURL parameter of the request, which means that URL will be fetched server-side.\n\n### Step 3: Exploring the Quarantine Directory\n\nHere is the hints of the challenges : \n\n<img src=\"../assets/difficulty6/ssrf_1.png\" alt=\"hints\" width=\"500px\">\n\nFollowing hints provided in the challenge description, I explored URLs contained in malware files hosted under the `/ftp/quarantine/` directory on the server. \n\n<img src=\"../assets/difficulty6/ssrf_2.png\" alt=\"ftp quarantine\" width=\"500px\">\n\nEach of these URLs was a potential trigger for the SSRF.\n\n### Step 4: Manipulating the Image URL\n\nInitially, I attempted to use the URLs directly from the malware files as the image source in the user profile to trigger the SSRF. However, these attempts did not succeed.\n\n### Step 5: Finding the Trigger\n\nMalwares files were the only ones that I didn't opened. So I took the decision to uncompile them to understand how they work.\n\nWithin the malware files, I noticed a specific URL:\n```\nhttp://localhost:3000/solve/challenges/server-side?key=tRy_H4rd3r_n0thIng_iS_Imp0ssibl3\n```\n\nThis URL appeared to be designed specifically for this challenge, likely a trigger for the SSRF. In fact, nothing happened when I tried to only visit the URL.\n\n### Step 6: Exploiting the SSRF\n\nChanging the profile image URL to the one discovered in the malware file and applying the changes caused the server to make a request to the internal URL. This internal request solved the challenge.\n\n## Solution Explanation\n\nThe server was improperly configured to fetch URLs provided by users without proper validation or restriction. By manipulating the profile image URL to an internal link, I was able to make the server request a hidden reource, demonstrating the SSRF vulnerability.\n\n## Remediation\n\n- **Validate and Sanitize Input**: Ensure all user-provided URLs are properly validated and sanitized to prevent the server from making unintended requests.\n- **Restrict URL Fetching**: Restrict the fetching of URLs to only allow known safe domains or paths.\n- **Pre-fetch client-side**: If possible, pre-fetch image client-side, and only send to server the resulting image."
+  },
+  "quick_solution": {
+    "exploit_type": "access_control",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

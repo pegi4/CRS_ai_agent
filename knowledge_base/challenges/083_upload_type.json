@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 83,
+  "name": "Upload Type",
+  "value": 450,
+  "category": "Improper Input Validation",
+  "description": "Upload a file that has no .pdf or .zip extension. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 1,
+  "hints": {
+    "hint_1": {
+      "id": 83,
+      "cost": 0,
+      "content": "You can attach a PDF or ZIP file to the \"Complaint\" form. Investigate how this upload actually works."
+    },
+    "hint_2": {
+      "id": 10083,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_upload_a_file_that_has_no_pdf_or_zip_extension"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_upload_a_file_that_has_no_pdf_or_zip_extension",
+    "section_id": "_upload_a_file_that_has_no_pdf_or_zip_extension",
+    "content": "Upload a file that has no .pdf or .zip extension\n\nIn addition to the maximum file size, the Juice Shop also verifies that\nthe uploaded file is actually a PDF. All other file types are rejected.\n\n\n\n\nYou can attach a PDF or ZIP file to the \"Complaint\" form. Investigate how this upload actually works.\n\n\nIf you solved the \"Upload a file larger than 100 kB\" challenge, you should try to apply the same solution here"
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

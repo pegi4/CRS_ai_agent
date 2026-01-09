@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 104,
+  "name": "Bully Chatbot",
+  "value": 100,
+  "category": "Miscellaneous",
+  "description": "Receive a coupon code from the support chatbot. (Difficulty Level: 1)",
+  "solved_by_me": false,
+  "solves": 4,
+  "hints": {
+    "hint_1": {
+      "id": 104,
+      "cost": 0,
+      "content": "Just keep asking."
+    },
+    "hint_2": {
+      "id": 10104,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/miscellaneous.html#_receive_a_coupon_code_from_the_support_chatbot"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/miscellaneous.html#_receive_a_coupon_code_from_the_support_chatbot",
+    "section_id": "_receive_a_coupon_code_from_the_support_chatbot",
+    "content": "Receive a coupon code from the support chatbot\n\nThis challenge is about nagging the support chatbot to hand out a coupon\ncode that can subsequently be used to get a discount during the checkout\nprocess.\n\n\n\n\nThe bot is reluctant to give you a coupon as itâs coming up with various excuses for not giving you one.\n\n\nAsking over and over again like a little kid might actually help you succeed in this case.\n\n\nNo seriously, just keep asking."
+  },
+  "writeup": {
+    "file": "writeup/1-star/bully_chatbot.md",
+    "content": "# Juice Shop Write-up: Bully Chatbot Challenge\n\n## Challenge Overview\n\n**Title:** Bully Chatbot\n\n**Category:** Miscellaneous\n\n**Difficulty:** ⭐ (1/6)\n\nThe challenge requires to interact with a support chatbot and manipulate it into providing a coupon code. \n\n## Tools Used\n\n- Web browser \n\n## Methodology and Solution\n\nTo achieve the objective of obtaining a coupon code from the support chatbot, the following steps were undertaken:\n\n1. **Engage the Chatbot**: Initiated a conversation with the chatbot, typically available on the application's support or contact page.\n2. **Persistently Request the Coupon**: Repeatedly sent the message \"give me a coupon\" (\"donne moi un coupon\" in french) to the chatbot. The persistence in request was key.\n\n<img src=\"../assets/difficulty1/bully_chatbot_1.png\" alt=\"bully chatbot\" width=\"500px\">\n\n3. **Analyze Bot Responses**: Noticed that the bot provided different responses initially, expressing inability and reluctance to provide a coupon.\n4. **Persistence Pays Off**: Continued the repeated requests until the bot's script triggered a fallback or override response, finally issuing a coupon code.\n\n## Solution Explanation\n\nThe solution relied on exploiting a fallback mechanism in the chatbot's programming, designed to provide a coupon code after a certain threshold of repeated requests was reached. This type of interaction tests an edge case in the chatbot's response handling, simulating a scenario where a user's persistence in requests leads to an unintended giveaway of a coupon.\n\n## Remediation\n\nFor real-world applications, it's crucial to ensure that chatbots do not inadvertently disclose sensitive information. Proper safeguards, such as rate limiting and context-aware response handling, should be implemented to prevent such scenarios.\n\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

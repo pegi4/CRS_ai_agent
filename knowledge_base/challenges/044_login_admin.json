@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 44,
+  "name": "Login Admin",
+  "value": 250,
+  "category": "Injection",
+  "description": "Log in with the administrator's user account. (Difficulty Level: 2)",
+  "solved_by_me": true,
+  "solves": 6,
+  "hints": {
+    "hint_1": {
+      "id": 44,
+      "cost": 0,
+      "content": "Try different SQL Injection attack patterns depending whether you know the admin's email address or not."
+    },
+    "hint_2": {
+      "id": 10044,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_log_in_with_the_administrators_user_account"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_log_in_with_the_administrators_user_account",
+    "section_id": "_log_in_with_the_administrators_user_account",
+    "content": "Log in with the administrator’s user account\n\nWhat would a vulnerable web application be without an administrator user\naccount whose (supposedly) privileged access rights a successful hacker\ncan abuse?\n\n\n\n\nThe challenge description probably gave away what form you should attack.\n\n\nIf you happen to know the email address of the admin already, you can launch a targeted attack.\n\n\nYou might be lucky with a dedicated attack pattern even if you have no clue about the admin email address.\n\n\nIf you harvested the adminâs password hash, you can of course try to attack that instead of using SQL Injection.\n\n\nAlternatively you can solve this challenge as a combo with the Log in with the administratorâs user credentials without previously changing them or applying SQL Injection challenge."
+  },
+  "writeup": {
+    "file": "writeup/2-stars/login_admin.md",
+    "content": "# Juice-Shop Write-up: Login Admin\n\n## Challenge Overview\n\n**Title:** Login Admin\\\n**Category:** SQL Injection\\\n**Difficulty:** ⭐⭐ (2/6)\n\nThis challenge, titled \"Login Admin,\" requires exploiting an SQL Injection vulnerability within the authentication process of a web application to gain unauthorized access to the administrator's account.\n\n## Tools Used\n\n- **Web Browser**: For interacting with the login interface of the application.\n- **Burp Suite**: Utilized for intercepting and modifying the HTTP requests to inject SQL code.\n\n## Methodology and Solution\n\n### Identifying the Vulnerability\n\nUpon analyzing the login mechanism, it was noted that inserting special characters such as quotes (`'`) into the input fields caused SQL errors to be displayed, indicating the potential for an SQL Injection attack.\n\n### Steps Taken to Solve the Challenge\n\n1. **Intercept Login Request**:\n   - Using Burp Suite, the HTTP POST request sent during a normal login attempt was intercepted. This request included user credentials in the form of JSON data.\n\n   <img src=\"../assets/difficulty2/login_admin_1.png\" alt=\"normal login\" width=\"500px\">\n\n2. **Modify the SQL Query**:\n   - Modified the email field in the JSON payload to `admin@juice-sh.op' OR '1'='1' --`, effectively turning the SQL command into a statement that always returns true, bypassing the need for a password.\n\n   <img src=\"../assets/difficulty2/login_admin_2.png\" alt=\"modified request\" width=\"500px\">\n    \n3. **Execute the Injected Request**:\n   - The modified request was sent to the server. Due to the injected SQL code, the condition `OR '1'='1'` always evaluates as true, allowing unauthorized access to the administrator's account.\n\n### Solution Explanation\n\nThe SQL Injection was successful due to improper input sanitization and lack of prepared statements in handling SQL queries. The injected code altered the logical structure of the SQL command, thereby bypassing authentication and logging in as the administrator without needing the actual password.\n\n## Remediation\n\nTo prevent such vulnerabilities in real applications, it is crucial to implement the following security measures:\n\n- **Use of Prepared Statements**: Utilize prepared statements with parameterized queries to prevent SQL injection. This technique ensures that the SQL interpreter recognizes the code and data separately.\n- **Input Validation**: Implement strict validation for all user inputs to ensure only expected data types and formats are processed.\n- **Error Handling**: Configure error messages to avoid revealing details about the database structure or any SQL syntax errors.\n- **Security Testing**: Regularly conduct security assessments and penetration testing to identify and mitigate vulnerabilities like SQL injection.\n\n"
+  },
+  "quick_solution": {
+    "exploit_type": "sqli",
+    "payload": "admin@juice-sh.op' OR '1'='1' --",
+    "target_url": null,
+    "steps": []
+  },
+  "status": "solved",
+  "solved_at": null,
+  "flag": null
+}

@@ -1,0 +1,29 @@
+{
+  "ctfd_id": 107,
+  "name": "Security Advisory",
+  "value": 450,
+  "category": "Miscellaneous",
+  "description": " The Juice Shop is susceptible to a known vulnerability in a library, for which an advisory has already been issued, marking the Juice Shop as <i>known affected</i>. A fix is still pending. <a href=\"/#/contact\">Inform the shop</a> about a suitable checksum as proof that you did your due diligence. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 107,
+      "cost": 0,
+      "content": "Security Advisories are often listed in the security.txt"
+    }
+  },
+  "pwning_section": {
+    "url": null,
+    "section_id": null,
+    "content": ""
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

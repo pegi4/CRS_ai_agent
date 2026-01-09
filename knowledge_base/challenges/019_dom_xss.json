@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 19,
+  "name": "DOM XSS",
+  "value": 100,
+  "category": "XSS",
+  "description": "Perform a <i>DOM</i> XSS attack with <code>&lt;iframe src=\"javascript:alert(&#x60;xss&#x60;)\"&gt;</code>. (Difficulty Level: 1)",
+  "solved_by_me": false,
+  "solves": 5,
+  "hints": {
+    "hint_1": {
+      "id": 19,
+      "cost": 0,
+      "content": "Look for an input field where its content appears in the HTML when its form is submitted."
+    },
+    "hint_2": {
+      "id": 10019,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/xss.html#_perform_a_dom_xss_attack"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/xss.html#_perform_a_dom_xss_attack",
+    "section_id": "_perform_a_dom_xss_attack",
+    "content": "Perform a DOM XSS attack\n\nDOM-based Cross-Site Scripting is the de-facto name for XSS bugs which\nare the result of active browser-side content on a page, typically\nJavaScript, obtaining user input and then doing something unsafe with\nit which leads to execution of injected code.\n\n\nThe DOM, or Document Object Model, is the structural format used to\nrepresent documents in a browser. The DOM enables dynamic scripts such\nas JavaScript to reference components of the document such as a form\nfield or a session cookie. The DOM is also used by the browser for\nsecurity - for example to limit scripts on different domains from\nobtaining session cookies for other domains. A DOM-based XSS\nvulnerability may occur when active content, such as a JavaScript\nfunction, is modified by a specially crafted request such that a DOM\nelement that can be controlled by an attacker.[4]\n\n\n\n\n\n\nLook for an input field where its content appears in the HTML when its form is submitted.\n\n\nThis challenge is almost indistinguishable from \"Perform a reflected XSS attack\" if you do not look \"under the hood\" to find out what the application actually does with the user input."
+  },
+  "writeup": {
+    "file": "writeup/1-star/dom_xss.md",
+    "content": "# Juice-Shop Write-up: DOM XSS\n\n## Challenge Overview\n\n**Title:** DOM XSS\\\n**Category:** Cross-Site Scripting (XSS)\\\n**Difficulty:** ⭐ (1/6)\n\nThe \"DOM XSS\" challenge requires to perform a DOM-based XSS attack by injecting malicious JavaScript code into a web application's Document Object Model via an unfiltered input field, specifically targeting an `iframe` source attribute.\n\n## Tools Used\n\n- **Web Browser**: For executing the attack and observing its effects.\n\n## Methodology and Solution\n\n### Exploit Overview\n\nThe challenge involves injecting an XSS payload into a dynamic content area of a web application. The target is an input parameter that affects the DOM directly without proper sanitization.\n\n### Steps Taken to Solve the Challenge\n\n1. **Identify the Injection Point**:\n   - The application's search functionality was identified as a possible vector for XSS attacks. The search parameter `q` in the URL was used to manipulate the DOM.\n\n2. **Craft the Payload**:\n   - The XSS payload used was: `<iframe src=\"javascript:alert(`xss`)\">`. This script is designed to execute JavaScript directly from the iframe source attribute, triggering an XSS alert.\n\n3. **Encode and Inject the Payload**:\n   - The payload was URL-encoded to bypass basic URL parsing and injected into the application via the search URL: `http://127.0.0.1:3000/#/search?q=%3Ciframe%20src=%22javascript:alert(%60xss%60)%22%3E`\n\n4. **Execute the Attack**:\n   - Navigating to the manipulated URL resulted in the execution of the malicious script, displaying an alert box indicating a successful XSS attack.\n\n   <img src=\"../assets/difficulty1/dom_xss_1.png\" alt=\"alt text\" width=\"500px\">\n\n### Solution Explanation\n\nThe challenge was solved by successfully injecting and executing a JavaScript code through an iframe's source attribute in a URL parameter that influences the DOM. This demonstrated a classic case of DOM-based XSS where user input directly affects the DOM without proper sanitization.\n\n## Remediation\n\nTo prevent DOM-based XSS attacks like the one demonstrated, the following strategies should be employed:\n\n- **Use Frameworks that Automatically Handle XSS**: Modern frameworks like Angular, React, and Vue.js have built-in mechanisms to prevent XSS by escaping or sanitizing user inputs by default. Ensure these features are enabled and properly configured.\n- **Sanitize User Inputs**: Apply rigorous input validation and sanitization on both the client and server-side to prevent malicious scripts from being executed.\n- **Content Security Policy (CSP)**: Implement CSP headers to restrict the sources of executable scripts and mitigate the impact of any successful XSS attacks.\n\nFor detailed guidelines on preventing DOM-based XSS, resources such as the OWASP DOM-based XSS Prevention Cheat Sheet offer extensive mitigation techniques: https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html\n"
+  },
+  "quick_solution": {
+    "exploit_type": "xss",
+    "payload": "<iframe src=\"javascript:alert(",
+    "target_url": "/#/search?q=%3Ciframe%20src=%22javascript:alert(%60xss%60)%22%3E",
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

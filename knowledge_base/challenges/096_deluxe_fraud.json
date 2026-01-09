@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 96,
+  "name": "Deluxe Fraud",
+  "value": 450,
+  "category": "Improper Input Validation",
+  "description": "Obtain a Deluxe Membership without paying for it. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 96,
+      "cost": 0,
+      "content": "Look closely at what happens when you attempt to upgrade your account."
+    },
+    "hint_2": {
+      "id": 10096,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_obtain_a_deluxe_membership_without_paying_for_it"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_obtain_a_deluxe_membership_without_paying_for_it",
+    "section_id": "_obtain_a_deluxe_membership_without_paying_for_it",
+    "content": "Obtain a Deluxe Membership without paying for it\n\nThe perks that come with a deluxe membership are reserved for paying\ncustomers only. There sure seem to be a lot of ways for a potential\npower user to give their money to juice shop. Perhaps, one of these\npayment methods could have some unforseen loopholes\n\n\n\n\nLook closely at what happens when you attempt to upgrade your account.\n\n\nGo to the payment page for a deluxe membership and try paying through different methods.\n\n\nTry inspecting the requests that go out for each of these methods, using the browserâs developer tools.\n\n\nMaybe playing around with the parameters in these requests could reveal something interesting."
+  },
+  "writeup": {
+    "file": "writeup/3-stars/deluxe_fraud.md",
+    "content": "# Juice-Shop Write-up: Deluxe Fraud\n\n## Challenge Overview\n\n**Title:** Deluxe Fraud\n\n**Category:** Improper Input Validation\n\n**Difficulty:** ⭐⭐⭐ (3/6)\n\nThe \"Deluxe Fraud\" challenge involves manipulating the web application to obtain a Deluxe Membership without proper payment. This challenge tests skills in identifying and exploiting vulnerabilities related to payment and authorization mechanisms.\n\n## Tools Used\n\n- **Web Browser**: For navigating to the membership and payment pages and interacting with the application.\n- **HTTP Interception Tool** (e.g., Burp Suite): To capture and modify HTTP requests sent from the browser to the server.\n\n## Methodology and Solution\n\n### Initial Access Attempt\n\n1. **Navigating to Deluxe Membership Page**:\n   - Accessed the Deluxe Membership page at `http://127.0.0.1:3000/#/deluxe-membership` and was presented with an error message stating the user is not eligible for the membership.\n\n   <img src=\"../assets/difficulty3/deluxe_fraud_1.png\" alt=\"error message\" width=\"500px\">\n\n\n### Analyzing the Membership Eligibility Request\n\n2. **Intercepting API Requests**:\n   - Used Burp Suite to capture and analyze the HTTP request sent when trying to access the Deluxe Membership. Noticed the response was a \"Bad Request\" indicating missing or incorrect request parameters.\n\n### Manipulating Payment Process\n\n3. **Exploring Payment Gateway**:\n   - Proceeded to the payment page at `http://127.0.0.1:3000/#/payment/deluxe`.\n   - Tried to initiate a payment which resulted in another error due to improper or incomplete payment details.\n\n4. **Modifying Payment Details**:\n   - Analyzed the request parameters required for the payment which included `paymentMode` and `paymentId`.\n   - Experimented with various modifications to `paymentMode` and `paymentId` to bypass the actual payment verification process.\n\n### Successfully Bypassing Payment\n\n5. **Bypassing Payment Verification**:\n   - Set `paymentMode` to \"none\" and `paymentId` to a random or non-existent value to test if the application logic improperly validates these inputs.\n   - Successfully bypassed the payment process, simulating the completion of a Deluxe Membership purchase without actual payment.\n\n### Solution Explanation\n\nThe challenge was completed by identifying weaknesses in the payment and membership verification processes of the web application. By manipulating request parameters during the payment process, it was possible to simulate a successful transaction without fulfilling the usual payment requirements.\n\n## Remediation\n\nTo prevent such vulnerabilities in real-world applications:\n\n- **Enhance Input Validation**: Ensure that all inputs, especially those related to payment operations, are rigorously validated both on the client-side and server-side.\n- **Secure Payment Logic**: Implement robust checks on the server-side to verify that payment details are correct and complete before processing transactions.\n- **Use Secure Payment Gateways**: Integrate with reputable payment gateways that provide additional security checks and validations.\n- **Regular Security Audits**: Conduct periodic security audits and penetration tests to identify and mitigate vulnerabilities related to financial transactions and user access controls.\n\nThis challenge underscores the importance of robust input validation and secure payment processing mechanisms to prevent fraudulent activities and ensure the integrity of financial transactions within web applications."
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": "/#/deluxe-membership",
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

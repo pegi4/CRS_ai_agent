@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 42,
+  "name": "Leaked Unsafe Product",
+  "value": 700,
+  "category": "Sensitive Data Exposure",
+  "description": "Identify an unsafe product that was removed from the shop and <a href=\"/#/contact\">inform the shop</a> which ingredients are dangerous. (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 42,
+      "cost": 0,
+      "content": "Your own SQLi and someone else's Ctrl-V will be your accomplices in this challenge!"
+    },
+    "hint_2": {
+      "id": 10042,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_identify_an_unsafe_product_that_was_removed_from_the_shop_and_inform_the_shop_which_ingredients_are_dangerous"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_identify_an_unsafe_product_that_was_removed_from_the_shop_and_inform_the_shop_which_ingredients_are_dangerous",
+    "section_id": "_identify_an_unsafe_product_that_was_removed_from_the_shop_and_inform_the_shop_which_ingredients_are_dangerous",
+    "content": "Identify an unsafe product that was removed from the shop and inform the shop which ingredients are dangerous\n\nSimilar to\nDumpster dive the Internet for a leaked password and log in to the original user account it belongs to\nthis challenge further highlights the risks from a lack of data loss\nprevention.\n\n\n\n\nYou must first identify the \"unsafe product\" which ist not available any more in the shop.\n\n\nSolving the \"Order the Christmas special offer of 2014\" challenge might give it to you as by-catch.\n\n\nThe actual data you need to solve this challenge was leaked on the same platform that was involved in the \"Dumpster dive the Internet for a leaked password and log in to the original user account it belongs to\" challenge.\n\n\nGoogle is a particularly good accomplice in this challenge."
+  },
+  "writeup": {
+    "file": "writeup/4-stars/leaked_unsafe_product.md",
+    "content": "# Juice-Shop Write-up: Leaked Unsafe Product\n\n## Challenge Overview\n\n**Title:** Leaked Unsafe Product  \n**Category:** Injection  \n**Difficulty:** ⭐⭐⭐⭐ (4/6)\n\nThis challenge involved finding information about a potentially hazardous product that had been marked as deleted within the Juice Shop's product database.\n\n## Tools Used\n\n- **Web Browser**: To navigate the Juice Shop and interact with its API.\n- **Developer Tools**: To analyze and modify network requests.\n\n## Methodology and Solution\n\n### Step 1: Identifying the Injection Point\n\n1. **Product Search API**:\n   - The injection point was located at `127.0.0.1:3000/rest/products/search?q=payload`, which returns products based on the search query parameter. We already use this trick in user credentials challenge.\n\n### Step 2: Crafting the SQL Injection Query\n\n2. **SQL Injection to Uncover Hidden Products**:\n   - Utilized the query `test')) UNION SELECT * FROM PRODUCTS WHERE deletedAt IS NOT NULL--` to fetch products that were hidden from the standard listings, assumed to have been removed due to safety concerns or other reasons.\n\n   <img src=\"../assets/difficulty4/leaked_unsafe_product_4.png\" alt=\"removed product\" width=\"500px\">\n\n### Step 3: Analyzing the Output\n\n3. **Reviewing Deleted Products**:\n   - Among the retrieved products, the \"Rippertuer Special Juice\" was identified based on its unique description and suspect ingredients listed.\n\n   <img src=\"../assets/difficulty4/leaked_unsafe_product_1.png\" alt=\"dangerous product\" width=\"500px\">\n\n### Step 4: Investigating Unsafe Ingredients\n\n4. **Ingredient Analysis**:\n   - Investigated the potential dangers of each ingredient using external sources but I didn't find something interesting.\n   - I searched on Google the name of the beverage and I find a Pastebin link which detailed the composition of the \"Rippertuer Special Juice\".\n   - Inside the composition I find this line : \n\n   <img src=\"../assets/difficulty4/leaked_unsafe_product_2.png\" alt=\"unsafe\" width=\"500px\">\n\n### Step 5: Reporting the Hazardous Ingredient\n\n5. **Finding the Problematic Ingredient**:\n   - Discovered that the juice contained Hueteroneel (Manchineel fruit), which is extremely toxic and unsafe for consumption, especially when combined with Eurogium Edule. So I reported it to complain section : \n    \n   <img src=\"../assets/difficulty4/leaked_unsafe_product_3.png\" alt=\"complain\" width=\"500px\">\n\n\n## Solution Explanation\n\nThe resolution involved a combination of SQL injection and external research. By accessing hidden product data through a crafted SQL query, and then validating ingredient safety via online research, it was determined that the product contained a dangerous combination of ingredients. The discovery was reported through the Juice Shop's complaint system, leading to the successful completion of the challenge.\n\n### Security Recommendations\n\nTo prevent similar vulnerabilities:\n- **Implementing Proper Input Sanitization**: This would protect against SQL Injection.\n- **Ensuring Comprehensive Product Review Processes**: Especially for products intended for consumption, rigorous checks should be in place.\n- **Use of Secure and Transparent Ingredient Disclosure**: To maintain consumer trust and comply with safety regulations.\n\nThis challenge highlighted the importance of backend security measures to protect against unauthorized data retrieval and emphasized the need for accurate and safe product listings."
+  },
+  "quick_solution": {
+    "exploit_type": "sqli",
+    "payload": "test')) UNION SELECT * FROM PRODUCTS WHERE deletedAt IS NOT NULL--",
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

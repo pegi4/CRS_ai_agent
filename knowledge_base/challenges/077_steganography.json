@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 77,
+  "name": "Steganography",
+  "value": 700,
+  "category": "Security through Obscurity",
+  "description": "<a href=\"/#/contact\">Rat out</a> a notorious character hiding in plain sight in the shop. (Mention the exact name of the character) (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 77,
+      "cost": 0,
+      "content": "No matter how good your eyes are, you will need tool assistance for this challenge."
+    },
+    "hint_2": {
+      "id": 10077,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-through-obscurity.html#_rat_out_a_notorious_character_hiding_in_plain_sight_in_the_shop"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-through-obscurity.html#_rat_out_a_notorious_character_hiding_in_plain_sight_in_the_shop",
+    "section_id": "_rat_out_a_notorious_character_hiding_in_plain_sight_in_the_shop",
+    "content": "Rat out a notorious character hiding in plain sight in the shop\n\nSteganography is the practice of concealing a file, message, image, or\nvideo within another file, message, image, or video. The word\nsteganography combines the Greek words steganos (ÏÏÎµÎ³Î±Î½ÏÏ), meaning\n\"covered, concealed, or protected\", and graphein (Î³ÏÎ¬ÏÎµÎ¹Î½) meaning\n\"writing\".\n\n\nThe first recorded use of the term was in 1499 by Johannes Trithemius\nin his Steganographia, a treatise on cryptography and steganography,\ndisguised as a book on magic. Generally, the hidden messages appear to\nbe (or to be part of) something else: images, articles, shopping\nlists, or some other cover text. For example, the hidden message may\nbe in invisible ink between the visible lines of a private letter.\nSome implementations of steganography that lack a shared secret are\nforms of security through obscurity, and key-dependent steganographic\nschemes adhere to Kerckhoffs’s principle.\n\n\nThe advantage of steganography over cryptography alone is that the\nintended secret message does not attract attention to itself as an\nobject of scrutiny. Plainly visible encrypted messages, no matter how\nunbreakable they are, arouse interest and may in themselves be\nincriminating in countries in which encryption is illegal.\n\n\nWhereas cryptography is the practice of protecting the contents of a\nmessage alone, steganography is concerned with concealing the fact\nthat a secret message is being sent as well as concealing the contents\nof the message.\n\n\nSteganography includes the concealment of information within computer\nfiles. In digital steganography, electronic communications may include\nsteganographic coding inside of a transport layer, such as a document\nfile, image file, program or protocol. Media files are ideal for\nsteganographic transmission because of their large size. For example,\na sender might start with an innocuous image file and adjust the color\nof every hundredth pixel to correspond to a letter in the alphabet.\nThe change is so subtle that someone who is not specifically looking\nfor it is unlikely to notice the change.[3]\n\n\n\n\n\n\nThere is not the slightest chance that you can spot the hidden character with the naked eye.\n\n\nYou will need very specialized tool assistance for this challenge.\n\n\nThe effective difficulty of this challenge depends a lot on what tools you pick to tackle it.\n\n\nThis challenge cannot be solved by just reading our \"Lorem Ipsum\"-texts carefully."
+  },
+  "writeup": {
+    "file": "writeup/4-stars/steganography.md",
+    "content": "# Juice-Shop Write-up: Steganography Challenge\n\n## Challenge Overview\n\n**Title:** Steganography\\\n**Category:** Security through Obscurity\\\n**Difficulty:** ⭐⭐⭐⭐ (4/6)\n\nThis challenge tests ability to uncover hidden data within files, specifically images. The task was to discover a notable character hidden within an image on the website, utilizing various steganography detection tools.\n\n## Tools Used\n\n- Web browser\n- OpenStego\n- Aperisolve\n- Google Lens (or any other image recognition tool)\n\n## Methodology and Solution\n\nThe process to solve the Steganography challenge involved multiple steps focusing on analysis and extraction:\n\n1. **Identify Potential Sources**: Based on the hint provided in the challenge description, focused on the images from the 'About' page (`http://127.0.0.1:3000/#/about`) where a gallery of images was located.\n\n2. **Download Images**:\n   - Accessed the photo wall and downloaded all images available at `127.0.0.1:3000/assets/public/images/carousel/[n]` where `n` ranged from 1 to 7.\n   - Noted that only the fifth image was in PNG format, which often supports higher quality and more complex steganography techniques compared to JPG.\n\n3. **Initial Analysis with Aperisolve**:\n   - Used Aperisolve, a web-based tool for analyzing and uncovering hidden data within images. Checked each image for common steganography signs such as LSB (Least Significant Bit) changes or hidden ZIP files.\n   - Found no significant hidden data with this approach.\n\n4. **Deeper Analysis with OpenStego**:\n   - Employed OpenStego specifically on the PNG image to check for embedded data. OpenStego is known for its effectiveness with PNG files due to their lossless nature.\n   - Successfully extracted hidden data from the fifth image.\n\n   <img src=\"../assets/difficulty4/steganography.png\" alt=\"open stego\" width=\"500px\">\n\n5. **Identify the Character**:\n   - Used Google Lens to identify the extracted image, which was found to be Pickle Rick from the animated show \"Rick and Morty\".\n\n6. **Submit the Character for Challenge Completion**:\n   - Entered the character name \"Pickle Rick\" in the required field on the website to complete the challenge.\n\n## Solution Explanation\n\nThis challenge utilized steganography to hide information within an image file. The correct approach required not only the right tools but also selecting the appropriate image format for analysis. OpenStego was crucial for extracting the hidden data due to its robust handling of PNG files, which can contain more complex forms of hidden data compared to other image formats.\n\n## Remediation\n\nWhile this challenge was designed for educational purposes, it highlights important considerations in real-world scenarios:\n- **Monitoring and Filtering**: Implement monitoring to detect unusual uploads or access to sensitive areas, and filter out potentially harmful content.\n- **Education and Policies**: Establish clear policies regarding data handling and educate staff about data security risks, including steganography.\n\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": "/#/about",
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

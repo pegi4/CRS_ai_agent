@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 62,
+  "name": "Privacy Policy",
+  "value": 100,
+  "category": "Miscellaneous",
+  "description": "Read our privacy policy. (Difficulty Level: 1)",
+  "solved_by_me": false,
+  "solves": 5,
+  "hints": {
+    "hint_1": {
+      "id": 62,
+      "cost": 0,
+      "content": "We won't even ask you to confirm that you did. Just read it. Please. Pretty please."
+    },
+    "hint_2": {
+      "id": 10062,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/miscellaneous.html#_read_our_privacy_policy"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/miscellaneous.html#_read_our_privacy_policy",
+    "section_id": "_read_our_privacy_policy",
+    "content": "Read our privacy policy\n\nA privacy policy is a statement or a legal document (in privacy law)\nthat discloses some or all of the ways a party gathers, uses,\ndiscloses, and manages a customer or client’s data. It fulfills a\nlegal requirement to protect a customer or client’s privacy. Personal\ninformation can be anything that can be used to identify an\nindividual, not limited to the person’s name, address, date of birth,\nmarital status, contact information, ID issue, and expiry date,\nfinancial records, credit information, medical history, where one\ntravels, and intentions to acquire goods and services. In the case of\na business it is often a statement that declares a party’s policy on\nhow it collects, stores, and releases personal information it\ncollects. It informs the client what specific information is\ncollected, and whether it is kept confidential, shared with partners,\nor sold to other firms or enterprises. Privacy policies typically\nrepresent a broader, more generalized treatment, as opposed to data\nuse statements, which tend to be more detailed and specific.\n\n\nThe exact contents of a certain privacy policy will depend upon the\napplicable law and may need to address requirements across\ngeographical boundaries and legal jurisdictions. Most countries have\ntheir own legislation and guidelines of who is covered, what\ninformation can be collected, and what it can be used for. In general,\ndata protection laws in Europe cover the private sector as well as the\npublic sector. Their privacy laws apply not only to government\noperations but also to private enterprises and commercial\ntransactions.[1]\n\n\n\n\n\n\nWhen you work with the application you will most likely solve this challenge in the process.\n\n\nAny automated crawling or spidering tool you use might solve this challenge for you.\n\n\nThere is no real hacking involved here."
+  },
+  "writeup": {
+    "file": "writeup/1-star/privacy_policy.md",
+    "content": "# Juice Shop Write-up: Privacy Policy Challenge\n\n## Challenge Overview\n\n**Title:** Privacy Policy\\\n**Category:** Miscellaneous\\\n**Difficulty:** ⭐ (1/6)\n\nThe objective of this challenge is to consult the Privacy Policy of the site, which indirectly provides clues about the path to an FTP server. The challenge tests attention to detail and ability to derive insights from seemingly non-technical information.\n\n## Tools Used\n\n- Web browser\n\n## Methodology and Solution\n\nThe steps taken to solve the Privacy Policy challenge were straightforward:\n\n1. **Locate the Privacy Policy**: Navigated to the section of the website where legal or privacy-related documents are likely to be found. This page is likely the page about : 127.0.0.1:3000/#/about \n2. **Examine the Content**: Opened and thoroughly read the Privacy Policy, which in this case was presented as a Markdown file (`legal.md`).\n\n<img src=\"../assets/difficulty1/policy_1.png\" alt=\"policy\" width=\"500px\">\n\n## Solution Explanation\n\nIt's only necessary to open the file.\n\n## Remediation\n\nIn a real-world scenario, ensuring that no sensitive information (intentional or accidental) leaks through legal or policy documents is crucial. Regular audits and reviews of all published content should be conducted to safeguard against such disclosures.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": "/#/about",
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 3,
+  "name": "Admin Registration",
+  "value": 450,
+  "category": "Improper Input Validation",
+  "description": "Register as a user with administrator privileges. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 1,
+  "hints": {
+    "hint_1": {
+      "id": 3,
+      "cost": 0,
+      "content": "You have to assign the unassignable."
+    },
+    "hint_2": {
+      "id": 10003,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_register_as_a_user_with_administrator_privileges"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_register_as_a_user_with_administrator_privileges",
+    "section_id": "_register_as_a_user_with_administrator_privileges",
+    "content": "Register as a user with administrator privileges\n\nThe Juice Shop does not bother to separate administrative functionality\ninto a deployment unit of its own. Instead, the cheapest solution was\nchosen by simply leaving the admin features in the web shop itself and\n(allegedly) demanding a higher level of access to use them.\n\n\n\n\nYou have to assign the unassignable.\n\n\nRegister as an ordinary user to learn what API endpoints are involved in this use case.\n\n\nThink of the simplest possible implementations of a distinction between regular users and administrators."
+  },
+  "writeup": {
+    "file": "writeup/3-stars/admin_registration.md",
+    "content": "# Juice-Shop Write-up: Admin Registration\n\n## Challenge Overview\n\n**Title:** Admin Registration\\\n**Category:** Improper Input Validation\\\n**Difficulty:** ⭐⭐⭐ (3/6)\n\nThe \"Admin Registration\" challenge tests ability to exploit vulnerabilities related to user registration processes, specifically focusing on input validation issues that allow elevating privileges during account creation.\n\n## Tools Used\n\n- **Web Browser**: To access the registration page and interact with the web application.\n- **Burp Suite**: To intercept and modify HTTP requests during the registration process.\n\n## Methodology and Solution\n\n### Exploiting the Registration Process\n\n1. **Registering a New User**:\n   - Navigated to the registration page at `http://127.0.0.1:3000/#/register` and filled out the form to create a new user account with standard user details.\n\n   <img src=\"../assets/difficulty3/admin_registration_1.png\" alt=\"register form\" width=\"500px\">\n\n### Interception and Modification of Request\n\n2. **Intercepting the Registration Request**:\n   - Used Burp Suite to intercept the outgoing registration request after submitting the form. This allowed for detailed examination and modification of the HTTP request data sent to the server.\n\n   <img src=\"../assets/difficulty3/admin_registration_2.png\" alt=\"request\" width=\"500px\">\n\n### Privilege Escalation\n\n3. **Modifying User Role**:\n   - Examined the captured HTTP request and noticed that the user role was defined within the payload as `\"role\": \"customer\"`.\n\n   <img src=\"../assets/difficulty3/admin_registration_3.png\" alt=\"role highlight\" width=\"500px\">\n\n   - Modified the role parameter from `\"customer\"` to `\"admin\"` directly in the HTTP request, altering the intended behavior of the registration process.\n   \n   <img src=\"../assets/difficulty3/admin_registration_4.png\" alt=\"modified request\" width=\"500px\">\n\n4. **Submitting the Modified Request**:\n   - Sent the modified request through Burp Suite, effectively trying to bypass the normal user role assignment logic.\n\n### Verification of Admin Access\n\n5. **Checking the Registration Outcome**:\n   - The response from the server confirmed that the account was successfully created with the role of an administrator.\n   - Verified by logging into the application with the new credentials and accessed admin-specific functionalities to ensure that the role was correctly assigned.\n\n### Solution Explanation\n\nThe challenge was successfully completed by identifying and exploiting an improper input validation flaw within the registration process. By modifying the user role in the registration request, it was possible to bypass the application's normal security measures and grant administrative privileges to a newly created account.\n\n## Remediation\n\nTo prevent such vulnerabilities in real-world applications:\n\n- **Strict Backend Validation**: Ensure that all user input, especially relating to user roles and privileges, is rigorously validated on the server side to prevent unauthorized modifications.\n- **Role Management**: Assign roles based on secure server-side logic rather than relying on client-side input.\n- **Use of Role-Based Access Control (RBAC)**: Implement robust RBAC mechanisms that properly segregate user privileges and prevent unauthorized elevation.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "access_control",
+    "payload": null,
+    "target_url": "/#/register",
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

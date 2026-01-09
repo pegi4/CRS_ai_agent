@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 15,
+  "name": "Christmas Special",
+  "value": 700,
+  "category": "Injection",
+  "description": "Order the Christmas special offer of 2014. (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 15,
+      "cost": 0,
+      "content": "Find out how the application handles unavailable products and try to find a loophole."
+    },
+    "hint_2": {
+      "id": 10015,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_order_the_christmas_special_offer_of_2014"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_order_the_christmas_special_offer_of_2014",
+    "section_id": "_order_the_christmas_special_offer_of_2014",
+    "content": "Order the Christmas special offer of 2014\n\nBlind SQL (Structured Query Language) injection is a type of SQL\nInjection attack that asks the database true or false questions and\ndetermines the answer based on the applications response. This attack\nis often used when the web application is configured to show generic\nerror messages, but has not mitigated the code that is vulnerable to\nSQL injection.\n\n\nWhen an attacker exploits SQL injection, sometimes the web application\ndisplays error messages from the database complaining that the SQL\nQuery’s syntax is incorrect. Blind SQL injection is nearly identical\nto normal SQL Injection, the only difference being the way the data is\nretrieved from the database. When the database does not output data to\nthe web page, an attacker is forced to steal data by asking the\ndatabase a series of true or false questions. This makes exploiting\nthe SQL Injection vulnerability more difficult, but not\nimpossible.[2]\n\n\n\n\nTo solve this challenge you need to order a product that is not\nsupposed to be available any more.\n\n\n\n\nFind out how the application handles unavailable products and try to find a loophole.\n\n\nFind out how the application hides deleted products from its customers.\n\n\nTry to craft an attack string that makes deleted products visible again.\n\n\nYou need to get the deleted product into your shopping cart and trigger the Checkout.\n\n\nNeither of the above can be achieved through the application frontend and it might even require (half-)Blind SQL Injection."
+  },
+  "writeup": {
+    "file": "writeup/4-stars/christmas_special.md",
+    "content": "# Juice-Shop Write-up: Christmas Offer\n\n## Challenge Overview\n\n**Title:** Christmas Offer\\\n**Category:** Injection\\\n**Difficulty:** ⭐⭐⭐⭐ (4/6)\n\nThe goal of this challenge was to exploit an SQL Injection to access a hidden Christmas offer product that was presumably removed or hidden from the normal product listing (marked as deleted in the database).\n\n## Tools Used\n\n- **Web Browser**: For interacting with the Juice Shop web interface.\n- **Developer Tools**: To monitor and modify network traffic.\n\n## Methodology and Solution\n\n### Step 1: Identifying the Injection Point\n\n1. **Using the Product Search**:\n   - The search functionality on `127.0.0.1:3000/rest/products/search?q=payload` was identified as an SQL injection point, similar to previous challenges involving user data extraction.\n\n### Step 2: Crafting the SQL Injection Query\n\n2. **Exploiting the Search Feature**:\n   - Initiated an SQL injection with the query `test')) UNION SELECT * FROM PRODUCTS WHERE deletedAt IS NOT NULL--`.\n\n   <img src=\"../assets/difficulty4/christmas_special_1.png\" alt=\"sql injection\" width=\"500px\">\n\n   - This was based on the hypothesis that hidden or special products like the Christmas offer might be flagged as deleted in the system.\n\n### Step 3: Retrieving the Product ID\n\n3. **Extracting Hidden Product Details**:\n   - The SQL Injection successfully returned details of products that were not visible in the regular product listings, including the Christmas offer.\n   - The `productId` for the Christmas offer was discovered to be `10`.\n\n### Step 4: Adding the Product to the Cart\n\n4. **Manipulating the Cart**:\n   - Add a product in shopping cart and capture request using Burp :\n\n   <img src=\"../assets/difficulty4/christmas_special_2.png\" alt=\"dummy product adding\" width=\"500px\">\n\n   - Then I added to the shopping cart the special product by setting the `ProductId` to `10` in the POST request:\n\n   <img src=\"../assets/difficulty4/christmas_special_3.png\" alt=\"basket\" width=\"500px\">\n\n## Solution Explanation\n\nThis challenge was resolved by utilizing an SQL Injection within the product search API to uncover hidden products. By injecting SQL that queried for products with a non-null `deletedAt` field, the Christmas offer product was revealed. The `productId` obtained through this injection was then used to add the product to the shopping cart, bypassing normal browsing and selection mechanisms.\n\n### Security Measures\n\nTo mitigate such vulnerabilities:\n- **Proper Input Validation and Sanitization**: Ensuring that all inputs undergo proper validation and sanitization can prevent SQL injection attacks.\n- **Use of Parameterized Queries**: This prevents SQL injection by separating SQL logic from the data being input.\n- **Visibility and Access Controls**: Avoid logical deletions (marking items as deleted), ensure that it do not leave data accessible (it must really erase data).\n"
+  },
+  "quick_solution": {
+    "exploit_type": "sqli",
+    "payload": "test')) UNION SELECT * FROM PRODUCTS WHERE deletedAt IS NOT NULL--",
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

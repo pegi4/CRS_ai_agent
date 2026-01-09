@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 16,
+  "name": "CSP Bypass",
+  "value": 700,
+  "category": "XSS",
+  "description": "Bypass the Content Security Policy and perform an XSS attack with <code>&lt;script&gt;alert(&#x60;xss&#x60;)&lt;/script&gt;</code> on a legacy page within the application. <em>(This challenge is <strong>potentially harmful</strong> on Heroku!)</em> (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 16,
+      "cost": 0,
+      "content": "What is even \"better\" than a legacy page with a homegrown RegEx sanitizer? Having CSP injection issues on the exact same page as well!"
+    },
+    "hint_2": {
+      "id": 10016,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/xss.html#_bypass_the_content_security_policy_and_perform_an_xss_attack_on_a_legacy_page"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/xss.html#_bypass_the_content_security_policy_and_perform_an_xss_attack_on_a_legacy_page",
+    "section_id": "_bypass_the_content_security_policy_and_perform_an_xss_attack_on_a_legacy_page",
+    "content": "Bypass the Content Security Policy and perform an XSS attack on a legacy page\n\nIn the Architecture overview you were\ntold that the Juice Shop uses a modern Single Page Application\nfrontend. That was not entirely true.\n\n\n\n\nWhat is even \"better\" than a legacy page with a homegrown RegEx sanitizer? Having CSP injection issues on the exact same page as well!\n\n\nFind a screen in the application that looks subtly odd and dated compared with all other screens.\n\n\nBefore trying any XSS attacks, you should understand how the page is setting its Content Security Policy.\n\n\nFor the subsequent XSS, make good use of the flaws in the homegrown sanitization based on a RegEx!\n\n\n\n\n\n\nContent Security Policy (CSP) is an added layer of security that helps\nto detect and mitigate certain types of attacks, including Cross Site\nScripting (XSS) and data injection attacks. These attacks are used for\neverything from data theft to site defacement to distribution of\nmalware.\n\n\nCSP is designed to be fully backward compatible ([…​]). Browsers\nthat don’t support it still work with servers that implement it, and\nvice-versa: browsers that don’t support CSP simply ignore it,\nfunctioning as usual, defaulting to the standard same-origin policy\nfor web content. If the site doesn’t offer the CSP header, browsers\nlikewise use the standard same-origin policy.\n\n\nTo enable CSP, you need to configure your web server to return the\nContent-Security-Policy HTTP header ([…​]).[2]"
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

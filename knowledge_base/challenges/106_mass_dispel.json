@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 106,
+  "name": "Mass Dispel",
+  "value": 100,
+  "category": "Miscellaneous",
+  "description": "Close multiple \"Challenge solved\"-notifications in one go. (Difficulty Level: 1)",
+  "solved_by_me": false,
+  "solves": 3,
+  "hints": {
+    "hint_1": {
+      "id": 106,
+      "cost": 0,
+      "content": "Either check the official documentation or inspect a notification UI element directly."
+    },
+    "hint_2": {
+      "id": 10106,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/score-board.html#_close_multiple_challenge_solved_notifications_in_one_go"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/score-board.html#_close_multiple_challenge_solved_notifications_in_one_go",
+    "section_id": "_close_multiple_challenge_solved_notifications_in_one_go",
+    "content": "Section '_close_multiple_challenge_solved_notifications_in_one_go' not found"
+  },
+  "writeup": {
+    "file": "writeup/1-star/mass_dispel.md",
+    "content": "# Juice Shop Write-up: Mass Dispel Challenge\n\n## Challenge Overview\n\n**Title:** Mass Dispel\\\n**Category:** Miscellaneous\\\n**Difficulty:** ⭐ (1/6)\n\nThe \"Mass Dispel\" challenge requires participants to close multiple \"Challenge solved\" notifications in a single action. This challenge tests the ability to navigate and utilize application features efficiently, based on the documentation provided.\n\n## Tools Used\n\n- Web browser\n- OWASP Juice Shop Companion Guide (Documentation)\n\n## Methodology and Solution\n\nTo solve this challenge, the following steps were taken:\n\n1. **Access the Companion Guide**: Visited the official OWASP Juice Shop companion guide available at the provided URL (https://pwning.owasp-juice.shop/companion-guide/latest/part1/challenges.html). This guide contains extensive documentation on the application, including how to interact with various features.\n\n  \n2. **Review the Documentation**: Located the section in the guide that describes handling multiple notifications. The documentation indicated that multiple notifications could be closed simultaneously by holding the `Shift` key and clicking the close button on one of the notifications.\n\n\n3. **Apply the Technique**: Opened the OWASP Juice Shop web interface, completed several challenges to generate multiple \"Challenge solved\" notifications, then used the `Shift` click method to close all notifications at once as described in the guide.\n\n## Solution Explanation\n\nThe solution leverages a documented feature of the OWASP Juice Shop application that allows users to manage their interface more efficiently. By using the `Shift` key while closing a notification, the application is programmed to close all visible notifications simultaneously. \n\n## Remediation\n\nNo remediation is necessary as this challenge is designed to teach the user about specific features of the Juice Shop application rather than expose a security vulnerability. However, understanding and utilizing documentation effectively is a critical skill in both CTF contexts and real-world application usage.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

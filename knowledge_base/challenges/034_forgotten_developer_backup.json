@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 34,
+  "name": "Forgotten Developer Backup",
+  "value": 700,
+  "category": "Sensitive Data Exposure",
+  "description": "Access a developer's forgotten backup file. (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 1,
+  "hints": {
+    "hint_1": {
+      "id": 34,
+      "cost": 0,
+      "content": "You need to trick a security mechanism into thinking that the file you want has a valid file type."
+    },
+    "hint_2": {
+      "id": 10034,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_access_a_developers_forgotten_backup_file"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_access_a_developers_forgotten_backup_file",
+    "section_id": "_access_a_developers_forgotten_backup_file",
+    "content": "Access a developer’s forgotten backup file\n\nDuring an emergency incident and the hotfix that followed, a developer\naccidentally pasted an application configuration file into the wrong\nplace. Downloading this file will not only solve the Access a\ndeveloper’s forgotten backup file challenge but might also prove\ncrucial in several other challenges later on.\n\n\n\n\nYou need to trick a security mechanism into thinking that the file you want has a valid file type.\n\n\nAnalyze and tamper with links in the application that deliver a file directly.\n\n\nThe file is not directly accessible because a security mechanism prevents access to it.\n\n\nYou need to trick the security mechanism into thinking that the file has a valid file type.\n\n\nFor this challenge there is only one approach to pull this trick."
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

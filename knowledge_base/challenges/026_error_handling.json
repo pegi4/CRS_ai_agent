@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 26,
+  "name": "Error Handling",
+  "value": 100,
+  "category": "Security Misconfiguration",
+  "description": "Provoke an error that is neither very gracefully nor consistently handled. (Difficulty Level: 1)",
+  "solved_by_me": false,
+  "solves": 5,
+  "hints": {
+    "hint_1": {
+      "id": 26,
+      "cost": 0,
+      "content": "Try to submit bad input to forms. Alternatively tamper with URL paths or parameters."
+    },
+    "hint_2": {
+      "id": 10026,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-misconfiguration.html#_provoke_an_error_that_is_neither_very_gracefully_nor_consistently_handled"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-misconfiguration.html#_provoke_an_error_that_is_neither_very_gracefully_nor_consistently_handled",
+    "section_id": "_provoke_an_error_that_is_neither_very_gracefully_nor_consistently_handled",
+    "content": "Provoke an error that is neither very gracefully nor consistently handled\n\nThe OWASP Juice Shop is quite forgiving when it comes to bad input,\nbroken requests or other failure situations. It is just not very\nsophisticated at handling errors properly. You can harvest a lot of\ninteresting information from error messages that contain too much\ninformation. Sometimes you will even see error messages that should not\nbe visible at all.\n\n\n\n\nApplications can unintentionally leak information about their\nconfiguration, internal workings, or violate privacy through a variety\nof application problems. Applications can also leak internal state via\nhow long they take to process certain operations or via different\nresponses to differing inputs, such as displaying the same error text\nwith different error numbers. Web applications will often leak\ninformation about their internal state through detailed or debug error\nmessages. Often, this information can be leveraged to launch or even\nautomate more powerful attacks.[1]\n\n\n\n\n\n\nTry to submit bad input to forms. Alternatively tamper with URL paths or parameters.\n\n\nThis challenge actually triggers from various possible error conditions.\n\n\nYou can try to submit bad input to forms to provoke an improper error handling.\n\n\nTampering with URL paths or parameters might also trigger an unforeseen error.\n\n\n\n\nIf you see the success notification for this challenge but no error\nmessage on screen, the error was probably logged on the JavaScript\nconsole of the browser. You were supposed to have it open all the time\nanyway, remember?"
+  },
+  "writeup": {
+    "file": "writeup/1-star/error_handling.md",
+    "content": "# Juice Shop Write-up: Error Handling Challenge\n\n## Challenge Overview\n\n**Title:** Error Handling\\\n**Category:** Security Misconfiguration\\\n**Difficulty:** ⭐ (1/6)\n\nThis challenge involves provoking an error that reveals backend details due to improper or non-systematic error handling. The task tests understanding of how server misconfigurations can expose sensitive information and system details that could be exploited.\n\n## Tools Used\n\n- Web browser\n- Knowledge of common web server configurations and error handling\n\n## Methodology and Solution\n\nTo successfully complete the challenge, I followed these steps:\n\n1. **Experiment with URL Paths**: Accessed various non-existent or restricted URL paths on the application's server to trigger error responses.\n2. **Analyze Error Messages**: Carefully examined the error messages for any signs of verbose or detailed information leakage.\n3. **Provoke Specific Errors**: Tried accessing file types that might not be supported or allowed by the server configuration, based on the hint provided.\n\n## Solution Explanation\n\nThe error was provoked by attempting to access an invalid URL on the server, which was intended to load unsupported file types or directories. The server responded with a detailed error message indicating:\n\n<img src=\"../assets/difficulty1/error_handling_1.png\" alt=\"error\" width=\"500px\">\n\n- **403 Error**: The server explicitly rejected the request due to the attempted access of a restricted or unsupported file type.\n- **Verbose Error Message**: The error message displayed detailed information about the server's configuration, specifically revealing that the server is running \"Express JS version 4.17.1.\"\n\nThis information is valuable as it exposes the backend technology and its version, which could help an attacker identify specific vulnerabilities associated with this version of Express JS.\n\n## Remediation\n\nTo prevent such information leakage, consider the following steps:\n\n- **Implement Generic Error Messages**: Customize error pages to provide less information about the server's backend or software versions.\n- **Error Handling Best Practices**: Review and apply best practices for error handling that avoid revealing details about the server's architecture, software stack, or directory structure.\n- **Regular Updates and Patching**: Keep server software updated to mitigate known vulnerabilities, especially when version details might be disclosed inadvertently.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

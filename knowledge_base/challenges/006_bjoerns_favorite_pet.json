@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 6,
+  "name": "Bjoern's Favorite Pet",
+  "value": 450,
+  "category": "Broken Authentication",
+  "description": "Reset the password of Bjoern's OWASP account via the <a href=\"/#/forgot-password\">Forgot Password</a> mechanism with <i>the original answer</i> to his security question. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 1,
+  "hints": {
+    "hint_1": {
+      "id": 6,
+      "cost": 0,
+      "content": "He might have trumpeted it on at least one occasion where a camera was running. Maybe elsewhere as well."
+    },
+    "hint_2": {
+      "id": 10006,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-authentication.html#_reset_the_password_of_bjoerns_owasp_account_via_the_forgot_password_mechanism"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-authentication.html#_reset_the_password_of_bjoerns_owasp_account_via_the_forgot_password_mechanism",
+    "section_id": "_reset_the_password_of_bjoerns_owasp_account_via_the_forgot_password_mechanism",
+    "content": "Reset the password of Bjoern’s OWASP account via the Forgot Password mechanism\n\nThis challenge is not about any technical vulnerability. Instead it is\nabout finding out the answer to user Bjoern’s chosen security question\nand use it to reset the password of his OWASP account.\n\n\n\n\nMany website registrations use security questions for both password\nretrieval/reset and sign-in verification. Some also ask the same\nsecurity questions when users call on the phone. Security questions\nare one method to verify the user and stop unauthorized access. But\nthere are problems with security questions. Websites may use poor\nsecurity questions that may have negative results:\n\n\nThe user can’t accurately remember the answer or the answer changed,\nThe question doesn’t work for the user, The question is not safe and\ncould be discovered or guessed by others. It is essential that we use\ngood questions. Good security questions meet five criteria. The answer\nto a good security question is:\n\n\n\n\nSafe: cannot be guessed or researched\n\n\nStable: does not change over time\n\n\nMemorable: can remember\n\n\nSimple: is precise, easy, consistent\n\n\nMany: has many possible answers\n\n\n\n\nIt is difficult to find questions that meet all five criteria which\nmeans that some questions are good, some fair, and most are poor. In\nreality, there are few if any GOOD security questions. People share\nso much personal information on social media, blogs, and websites,\nthat it is hard to find questions that meet the criteria above. In\naddition, many questions are not applicable to some people; for\nexample, what is your oldest child’s nickname — but you don’t have a\nchild.[1]\n\n\n\n\n\n\nHints to the answer to Bjoernâs question can be found by looking him up on the Internet.\n\n\nMore precisely, Bjoern might have accidentally (?) doxxed himself by mentioning his security answer on at least one occasion where a camera was running.\n\n\nBrute forcing the answer might be very well possible with a sufficiently extensive list of common pet names.\n\n\n\n\n\n\nDoxing (from dox, abbreviation of documents) or doxxing is the\nInternet-based practice of researching and broadcasting private or\nidentifiable information (especially personally identifiable\ninformation) about an individual or organization.\n\n\nThe methods employed to acquire this information include searching\npublicly available databases and social media websites (like\nFacebook), hacking, and social engineering. It is closely related to\nInternet vigilantism and hacktivism.\n\n\nDoxing may be carried out for various reasons, including to aid law\nenforcement, business analysis, risk analytics, extortion, coercion,\ninflicting harm, harassment, online shaming, and vigilante\njustice.[2]"
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 63,
+  "name": "Privacy Policy Inspection",
+  "value": 450,
+  "category": "Security through Obscurity",
+  "description": "Prove that you actually read our privacy policy. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 63,
+      "cost": 0,
+      "content": "Only by visiting a special URL you can confirm that you read it carefully."
+    },
+    "hint_2": {
+      "id": 10063,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-through-obscurity.html#_prove_that_you_actually_read_our_privacy_policy"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/security-through-obscurity.html#_prove_that_you_actually_read_our_privacy_policy",
+    "section_id": "_prove_that_you_actually_read_our_privacy_policy",
+    "content": "Prove that you actually read our privacy policy\n\nUser agreements and privacy policies are too often simply dismissed or\nblindly accepted. This challenge kind of forces you to reconsider that\napproach.\n\n\n\n\nOnly by visiting a special URL you can confirm that you read it carefully.\n\n\nFirst you should obviously solve the \"Read our privacy policy\" challenge.\n\n\nIt is fine to use the mouse cursor to not lose sight of the paragraph you are currently reading.\n\n\nIf you find some particularly hot sections in the policy you might want to melt them together similar to what you might have already uncovered in Apply some advanced cryptanalysis to find the real easter egg."
+  },
+  "writeup": {
+    "file": "writeup/3-stars/privacy_policy_inspection.md",
+    "content": "# Juice-Shop Write-up: Privacy Policy Inspection\n\n## Challenge Overview\n\n**Title:** Privacy Policy Inspection\\\n**Category:** Security through Obscurity\\\n**Difficulty:** ⭐⭐⭐ (3/6)\n\nThe \"Privacy Policy Inspection\" challenge requires to demonstrate their familiarity with the privacy policy by uncovering hidden elements or messages within the policy document.\n\n## Tools Used\n\n- **Web Browser**: To access the privacy policy page and navigate hidden links.\n- **Analytical Skills**: For detailed reading and identifying obscured information within the text.\n\n## Methodology and Solution\n\n### Locating the Privacy Policy\n\n1. **Accessing the Policy**:\n   - Use a crawler and a website to map it.\n   - The crawler (for example BurpSuite) will find this URL : `http://127.0.0.1:3000/#/privacy-security/privacy-policy` \n   - Use it to access the Privacy Policy of the application.\n\n   <img src=\"../assets/difficulty3/privacy_policy_inspection_1.png\" alt=\"privacy policy\" width=\"500px\">\n\n### Examining the Document\n\n2. **Detailed Inspection of the Policy**:\n   - Thoroughly read through the privacy policy, paying close attention to any out-of-place or unusual wording, formatting, or embedded hyperlinks.\n\n### Discovering Hidden Elements\n\n3. **Identifying Hidden Triggers**:\n   - During the examination, notice that hovering over certain sections or words in the policy triggers overlay pop-ups or reveals hidden messages.\n\n   <img src=\"../assets/difficulty3/privacy_policy_inspection_2.png\" alt=\"example 1\" width=\"500px\">\n\n   <img src=\"../assets/difficulty3/privacy_policy_inspection_3.png\" alt=\"example 2\" width=\"500px\">\n\n   - Piece together these words or phrases to form a path or message that might indicate a hidden URL or document.\n\n   <img src=\"../assets/difficulty3/privacy_policy_inspection_4.png\" alt=\"error page\" width=\"500px\">\n\n### Accessing Hidden Content\n\n4. **Following Clues**:\n   - Previous URL will give you an error message, but the message include another path.\n   - Specifically, navigate to `/juice-shop/frontend/dist/frontend/assets/private/thank-you.jpg` as hinted by the error message or document overlay.\n\n### Verifying Challenge Completion\n\n5. **Confirming Access to Hidden Content**:\n   - Successfully accessing the hidden content or page confirms that the privacy policy was thoroughly inspected, fulfilling the challenge criteria.\n\n### Solution Explanation\n\nThe challenge was completed by meticulously reading the privacy policy and identifying embedded clues that led to a hidden resource.\n\n## Remediation\n\nNot applicable to any real-world applications.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": "/#/privacy-security/privacy-policy",
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

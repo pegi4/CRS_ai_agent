@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 91,
+  "name": "XXE DoS",
+  "value": 1000,
+  "category": "XXE",
+  "description": "Give the server something to chew on for quite a while. <em>(This challenge is <strong>potentially harmful</strong> on Heroku!)</em> (Difficulty Level: 5)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 91,
+      "cost": 0,
+      "content": "It is not as easy as sending a large amount of data directly to the deprecated B2B interface."
+    },
+    "hint_2": {
+      "id": 10091,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/xxe.html#_give_the_server_something_to_chew_on_for_quite_a_while"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/xxe.html#_give_the_server_something_to_chew_on_for_quite_a_while",
+    "section_id": "_give_the_server_something_to_chew_on_for_quite_a_while",
+    "content": "Give the server something to chew on for quite a while\n\nSimilar to\nLet the server sleep for some time\nthis challenge is about performing a stripped-down denial-of-service\nattack. But this one is going against an entirely different leverage\npoint.\n\n\n\n\nIt is not as easy as sending a large amount of data directly to the deprecated B2B interface.\n\n\nThe leverage point for this is obviously the same as for the XXE Data Access challenge.\n\n\nYou can only solve this challenge by keeping the server busy for >2sec with your attack.\n\n\nThe effectiveness of attack payloads for this challenge might depend on the operating system the Juice Shop is running on."
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

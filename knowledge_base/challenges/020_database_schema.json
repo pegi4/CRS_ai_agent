@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 20,
+  "name": "Database Schema",
+  "value": 450,
+  "category": "Injection",
+  "description": "Exfiltrate the entire DB schema definition via SQL Injection. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 1,
+  "hints": {
+    "hint_1": {
+      "id": 20,
+      "cost": 0,
+      "content": "Find out where this information could come from. Then craft a UNION SELECT attack string against an endpoint that offers an unnecessary way to filter data."
+    },
+    "hint_2": {
+      "id": 10020,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_exfiltrate_the_entire_db_schema_definition_via_sql_injection"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_exfiltrate_the_entire_db_schema_definition_via_sql_injection",
+    "section_id": "_exfiltrate_the_entire_db_schema_definition_via_sql_injection",
+    "content": "Exfiltrate the entire DB schema definition via SQL Injection\n\nAn attacker would try to exploit SQL Injection to find out as much as\npossible about your database schema. This subsequently allows much more\ntargeted, stealthy and devastating SQL Injections, like\nRetrieve a list of all user credentials via SQL Injection.\n\n\n\n\nFind out where this information could come from. Then craft an attack string against an endpoint that offers an unnecessary way to filter data.\n\n\nFind out which database system is in use and where it would usually store its schema definitions.\n\n\nCraft a UNION SELECT attack string to join the relevant data from any such identified system table into the original result.\n\n\nYou might have to tackle some query syntax issues step-by-step, basically hopping from one error to the next.\n\n\nAs with \"Order the Christmas special offer of 2014\" this cannot be achieved through the application frontend."
+  },
+  "writeup": {
+    "file": "writeup/3-stars/database_schema.md",
+    "content": "# Juice-Shop Write-up: Database Schema\n\n## Challenge Overview\n\n**Title:** Database Schema\\\n**Category:** Information Disclosure\\\n**Difficulty:** ⭐⭐⭐ (3/6)\n\nThe \"Database Schema\" challenge tests skills in extracting the database schema through SQL injection, which can reveal sensitive structural details of the backend database.\n\n## Tools Used\n\n- **Web Browser**: For accessing the web application.\n- **HTTP Interception Tool** (e.g., Burp Suite): To intercept and modify HTTP requests for SQL injection.\n\n## Methodology and Solution\n\n### Identifying Injection Points\n\n1. **Finding Vulnerable Endpoint**:\n   - Identify a parameter within the application that is susceptible to SQL injection. For this challenge, the product search functionality at `127.0.0.1:3000/rest/products/search?q=payload` is used, where the `q` parameter is vulnerable.\n\n### Crafting the Injection Payload\n\n2. **SQL Injection for Schema Extraction**:\n   - Utilize the SQL UNION operator to inject a query that will reveal the database schema. Because the product search results are displayed in a structured format, and it is known that product entries typically have multiple attributes (columns), the SQL injection payload must account for the correct number of columns.\n   - Use the payload: `test')) UNION SELECT 1, 2, 3, 4, 5, 6, 7, 8, sql FROM sqlite_schema--` to align with the expected number of columns in the original query and extract schema information from the `sqlite_schema` table.\n\n   <img src=\"../assets/difficulty3/database_schema_1.png\" alt=\"sql injection\" width=\"500px\">\n\n### Extracting the Schema\n\n3. **Executing the Injection**:\n   - Submit the crafted payload via the vulnerable parameter. If the number of columns and data types expected by the original SQL query are correctly mirrored in the UNION SELECT injection, the application will display the contents of the database schema within the search results.\n   - This result includes critical information about table structures, column details, and sometimes even hints about relationships and constraints.\n\n### Documenting the Results\n\n4. **Recording Schema Information**:\n   - Capture and document the output from the SQL injection, which details the database schema. This information is invaluable for understanding the database's layout for further exploitation or analysis.\n\n### Solution Explanation\n\nThe challenge was resolved by exploiting a SQL injection vulnerability to extract the schema of the database, a critical step in understanding the underlying structure of the application's data storage mechanism. This not only demonstrates a significant security flaw but also exposes potentially sensitive information that could be used to escalate attacks or breach data.\n\n## Remediation\n\nTo prevent similar vulnerabilities:\n\n- **Use Prepared Statements**: Avoid SQL injection by using parameterized queries or prepared statements.\n- **Validate and Sanitize Inputs**: Ensure that all user inputs are validated and sanitized to prevent malicious data from affecting SQL queries.\n\n## Database Schema\n\nFor future use in others challenges, here is the complete schema of the Juice Shop database :\n\n<img src=\"../assets/difficulty3/database_schema_2.png\" alt=\"database schema\" width=\"500px\">\n\n<img src=\"../assets/difficulty3/database_schema_3.png\" alt=\"database schema\" width=\"500px\">\n\n<img src=\"../assets/difficulty3/database_schema_4.png\" alt=\"database schema\" width=\"500px\">\n\n<img src=\"../assets/difficulty3/database_schema_5.png\" alt=\"database schema\" width=\"500px\">\n\n   <img src=\"../assets/difficulty3/database_schema_6.png\" alt=\"database schema\" width=\"500px\">\n\n   <img src=\"../assets/difficulty3/database_schema_7.png\" alt=\"database schema\" width=\"500px\">\n\n   <img src=\"../assets/difficulty3/database_schema_8.png\" alt=\"database schema\" width=\"500px\">\n\n"
+  },
+  "quick_solution": {
+    "exploit_type": "sqli",
+    "payload": "test')) UNION SELECT 1, 2, 3, 4, 5, 6, 7, 8, sql FROM sqlite_schema--",
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

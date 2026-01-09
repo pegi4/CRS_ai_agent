@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 38,
+  "name": "GDPR Data Theft",
+  "value": 700,
+  "category": "Sensitive Data Exposure",
+  "description": "Steal someone else's personal data without using Injection. (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 38,
+      "cost": 0,
+      "content": "Trick the regular Data Export to give you more than actually belongs to you."
+    },
+    "hint_2": {
+      "id": 10038,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_steal_someone_elses_personal_data_without_using_injection"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_steal_someone_elses_personal_data_without_using_injection",
+    "section_id": "_steal_someone_elses_personal_data_without_using_injection",
+    "content": "Steal someone else’s personal data without using Injection\n\nIn order to comply with GDPR, the Juice Shop offers a Request Data\nExport function for its registered customers. It is possible to exploit\na flaw in the feature to retrieve more data than intended. Injection\nattacks will not count to solve this one.\n\n\n\n\nTrick the regular Data Export to give you more than actually belongs to you.\n\n\nYou should not try to steal data from a \"vanilla\" user who never even ordered something at the shop.\n\n\nAs everything about this data export functionality happens on the server-side, it wonât be possible to just tamper with some HTTP requests to solve this challenge.\n\n\nInspecting various server responses which contain user-specific data might give you a clue about the mistake the developers made."
+  },
+  "writeup": {
+    "file": "writeup/4-stars/gdpr_data_theft.md",
+    "content": "# Juice-Shop Write-up: GDPR Data Theft Challenge\n\n## Challenge Overview\n\n**Title:** GDPR Data Theft\\\n**Category:** Sensitive Data Exposure\\\n**Difficulty:** ⭐⭐⭐⭐ (4/6)\n\nThis challenge requires exploiting a feature without using SQL injection or other common injection techniques to steal personal data in compliance with GDPR constraints.\n\n## Tools Used\n\n- Web browser\n- Developer tools for inspecting JavaScript and network requests\n\n## Methodology and Solution\n\n### Understanding the Functionality\n\nThe web application has a feature that allows users to export their data. The process checks the last export time and if the attempt is made within five minutes of the last, it triggers a captcha. The application tracks this using a cookie or a session storage entry. To understand this workflow, I had analyzed the code in main.js :\n\n\n<img src=\"../assets/difficulty4/gdpr_data_theft_1.png\" alt=\"code\" width=\"500px\">\n\n### Steps Taken to Solve the Challenge\n\n1. **Review Application Behavior**: \n   - Analyzed in how the application handles data exports and how it uses cookies to store the last export time.\n   - Noted that the server side strictly validates the time elapsed since the last export before allowing another.\n\n2. **Initial Attempts**:\n   - Tried changing the client-side time to bypass the time check, which failed due to server-side validation.\n   - Considered using XSS to bypass or manipulate session storage but recalled the challenge hint against using injections.\n\n   <img src=\"../assets/difficulty4/gdpr_data_theft_2.png\" alt=\"xss\" width=\"500px\">\n\n3. **Exploring User Identification**:\n   - Noticed from others challenges that the application obfuscates email addresses in certain requests by replacing parts of the email with asterisks, likely as a privacy measure.\n   - Speculated that the application might use a simplistic method to match these obfuscated emails to user accounts.\n   - For example, when creating an order on Juice Shop : \n   \n   <img src=\"../assets/difficulty4/gdpr_data_theft_3.png\" alt=\"order\" width=\"500px\">\n\n4. **Exploiting Email Obfuscation**:\n   - Created a new account with an email address that, when obfuscated, would closely resemble the pattern of another user's obfuscated email.\n   - This was done based on the observed pattern from a previous order or interaction within the application where only parts of the email were visible, and asterisks replaced the rest.\n\n5. **Testing Access**:\n   - Asked for my data under the newly created email.\n   - Successfully accessed data that should have been restricted to the original user, indicating that the application matches users based on the obfuscated pattern rather than the full, actual email.\n\n   <img src=\"../assets/difficulty4/gdpr_data_theft_4.png\" alt=\"data\" width=\"500px\">\n\n### Solution Explanation\n\nThis challenge was resolved by taking advantage of the flawed logic used to identify users based on partially obfuscated email addresses. By crafting an email that matched the obfuscated version, it was possible to access data intended for another user, thereby circumventing the intended data protection mechanisms without direct injection attacks.\n\n## Remediation\n\nTo prevent such vulnerabilities in real applications:\n- **Enhance Email Handling**: Ensure that internal mechanisms use complete and accurate identifiers rather than relying on partially visible or obfuscated data for critical operations.\n- **Secure Data Access Controls**: Implement robust access control checks that do not rely solely on user-provided data, especially data that could be easily mimicked or spoofed.\n- **Regular Security Audits**: Conduct thorough security audits and penetration testing to uncover and mitigate logic flaws that could lead to data exposure.\n\n"
+  },
+  "quick_solution": {
+    "exploit_type": "xss",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

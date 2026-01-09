@@ -1,0 +1,966 @@
+{
+  "total_challenges": 96,
+  "total_points": 55950,
+  "challenges": [
+    {
+      "id": 11,
+      "name": "Web3 Sandbox",
+      "value": 100,
+      "category": "Broken Access Control",
+      "file": "011_web3_sandbox.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": true
+    },
+    {
+      "id": 18,
+      "name": "Confidential Document",
+      "value": 100,
+      "category": "Sensitive Data Exposure",
+      "file": "018_confidential_document.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 19,
+      "name": "DOM XSS",
+      "value": 100,
+      "category": "XSS",
+      "file": "019_dom_xss.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 26,
+      "name": "Error Handling",
+      "value": 100,
+      "category": "Security Misconfiguration",
+      "file": "026_error_handling.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 58,
+      "name": "Outdated Allowlist",
+      "value": 100,
+      "category": "Unvalidated Redirects",
+      "file": "058_outdated_allowlist.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 62,
+      "name": "Privacy Policy",
+      "value": 100,
+      "category": "Miscellaneous",
+      "file": "062_privacy_policy.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 66,
+      "name": "Repetitive Registration",
+      "value": 100,
+      "category": "Improper Input Validation",
+      "file": "066_repetitive_registration.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 74,
+      "name": "Score Board",
+      "value": 100,
+      "category": "Miscellaneous",
+      "file": "074_score_board.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 92,
+      "name": "Zero Stars",
+      "value": 100,
+      "category": "Improper Input Validation",
+      "file": "092_zero_stars.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 93,
+      "name": "Missing Encoding",
+      "value": 100,
+      "category": "Improper Input Validation",
+      "file": "093_missing_encoding.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 95,
+      "name": "Exposed Metrics",
+      "value": 100,
+      "category": "Sensitive Data Exposure",
+      "file": "095_exposed_metrics.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 98,
+      "name": "Bonus Payload",
+      "value": 100,
+      "category": "XSS",
+      "file": "098_bonus_payload.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 104,
+      "name": "Bully Chatbot",
+      "value": 100,
+      "category": "Miscellaneous",
+      "file": "104_bully_chatbot.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 106,
+      "name": "Mass Dispel",
+      "value": 100,
+      "category": "Miscellaneous",
+      "file": "106_mass_dispel.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 4,
+      "name": "Admin Section",
+      "value": 250,
+      "category": "Broken Access Control",
+      "file": "004_admin_section.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 8,
+      "name": "NFT Takeover",
+      "value": 250,
+      "category": "Sensitive Data Exposure",
+      "file": "008_nft_takeover.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 21,
+      "name": "Deprecated Interface",
+      "value": 250,
+      "category": "Security Misconfiguration",
+      "file": "021_deprecated_interface.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 24,
+      "name": "Empty User Registration",
+      "value": 250,
+      "category": "Improper Input Validation",
+      "file": "024_empty_user_registration.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 29,
+      "name": "Five-Star Feedback",
+      "value": 250,
+      "category": "Broken Access Control",
+      "file": "029_five_star_feedback.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 44,
+      "name": "Login Admin",
+      "value": 250,
+      "category": "Injection",
+      "file": "044_login_admin.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": true
+    },
+    {
+      "id": 49,
+      "name": "Login MC SafeSearch",
+      "value": 250,
+      "category": "Sensitive Data Exposure",
+      "file": "049_login_mc_safesearch.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 59,
+      "name": "Password Strength",
+      "value": 250,
+      "category": "Broken Authentication",
+      "file": "059_password_strength.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 65,
+      "name": "Reflected XSS",
+      "value": 250,
+      "category": "XSS",
+      "file": "065_reflected_xss.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 75,
+      "name": "Security Policy",
+      "value": 250,
+      "category": "Miscellaneous",
+      "file": "075_security_policy.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 86,
+      "name": "View Basket",
+      "value": 250,
+      "category": "Broken Access Control",
+      "file": "086_view_basket.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 88,
+      "name": "Weird Crypto",
+      "value": 250,
+      "category": "Cryptographic Issues",
+      "file": "088_weird_crypto.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 100,
+      "name": "Meta Geo Stalking",
+      "value": 250,
+      "category": "Sensitive Data Exposure",
+      "file": "100_meta_geo_stalking.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 101,
+      "name": "Visual Geo Stalking",
+      "value": 250,
+      "category": "Sensitive Data Exposure",
+      "file": "101_visual_geo_stalking.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 1,
+      "name": "API-only XSS",
+      "value": 450,
+      "category": "XSS",
+      "file": "001_api_only_xss.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 3,
+      "name": "Admin Registration",
+      "value": 450,
+      "category": "Improper Input Validation",
+      "file": "003_admin_registration.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 6,
+      "name": "Bjoern's Favorite Pet",
+      "value": 450,
+      "category": "Broken Authentication",
+      "file": "006_bjoerns_favorite_pet.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 9,
+      "name": "Mint the Honey Pot",
+      "value": 450,
+      "category": "Improper Input Validation",
+      "file": "009_mint_the_honey_pot.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 13,
+      "name": "CAPTCHA Bypass",
+      "value": 450,
+      "category": "Broken Anti Automation",
+      "file": "013_captcha_bypass.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 17,
+      "name": "Client-side XSS Protection",
+      "value": 450,
+      "category": "XSS",
+      "file": "017_client_side_xss_protection.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 20,
+      "name": "Database Schema",
+      "value": 450,
+      "category": "Injection",
+      "file": "020_database_schema.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 31,
+      "name": "Forged Feedback",
+      "value": 450,
+      "category": "Broken Access Control",
+      "file": "031_forged_feedback.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 32,
+      "name": "Forged Review",
+      "value": 450,
+      "category": "Broken Access Control",
+      "file": "032_forged_review.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 37,
+      "name": "GDPR Data Erasure",
+      "value": 450,
+      "category": "Broken Authentication",
+      "file": "037_gdpr_data_erasure.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 45,
+      "name": "Login Amy",
+      "value": 450,
+      "category": "Sensitive Data Exposure",
+      "file": "045_login_amy.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 46,
+      "name": "Login Bender",
+      "value": 450,
+      "category": "Injection",
+      "file": "046_login_bender.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 48,
+      "name": "Login Jim",
+      "value": 450,
+      "category": "Injection",
+      "file": "048_login_jim.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 51,
+      "name": "Manipulate Basket",
+      "value": 450,
+      "category": "Broken Access Control",
+      "file": "051_manipulate_basket.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 60,
+      "name": "Payback Time",
+      "value": 450,
+      "category": "Improper Input Validation",
+      "file": "060_payback_time.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 63,
+      "name": "Privacy Policy Inspection",
+      "value": 450,
+      "category": "Security through Obscurity",
+      "file": "063_privacy_policy_inspection.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 64,
+      "name": "Product Tampering",
+      "value": 450,
+      "category": "Broken Access Control",
+      "file": "064_product_tampering.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 69,
+      "name": "Reset Jim's Password",
+      "value": 450,
+      "category": "Broken Authentication",
+      "file": "069_reset_jims_password.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 82,
+      "name": "Upload Size",
+      "value": 450,
+      "category": "Improper Input Validation",
+      "file": "082_upload_size.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 83,
+      "name": "Upload Type",
+      "value": 450,
+      "category": "Improper Input Validation",
+      "file": "083_upload_type.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 90,
+      "name": "XXE Data Access",
+      "value": 450,
+      "category": "XXE",
+      "file": "090_xxe_data_access.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 96,
+      "name": "Deluxe Fraud",
+      "value": 450,
+      "category": "Improper Input Validation",
+      "file": "096_deluxe_fraud.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 97,
+      "name": "CSRF",
+      "value": 450,
+      "category": "Broken Access Control",
+      "file": "097_csrf.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 107,
+      "name": "Security Advisory",
+      "value": 450,
+      "category": "Miscellaneous",
+      "file": "107_security_advisory.json",
+      "has_writeup": false,
+      "has_pwning_section": false,
+      "solved": false
+    },
+    {
+      "id": 2,
+      "name": "Access Log",
+      "value": 700,
+      "category": "Sensitive Data Exposure",
+      "file": "002_access_log.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 15,
+      "name": "Christmas Special",
+      "value": 700,
+      "category": "Injection",
+      "file": "015_christmas_special.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 16,
+      "name": "CSP Bypass",
+      "value": 700,
+      "category": "XSS",
+      "file": "016_csp_bypass.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 22,
+      "name": "Easter Egg",
+      "value": 700,
+      "category": "Broken Access Control",
+      "file": "022_easter_egg.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 25,
+      "name": "Ephemeral Accountant",
+      "value": 700,
+      "category": "Injection",
+      "file": "025_ephemeral_accountant.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 27,
+      "name": "Expired Coupon",
+      "value": 700,
+      "category": "Improper Input Validation",
+      "file": "027_expired_coupon.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 34,
+      "name": "Forgotten Developer Backup",
+      "value": 700,
+      "category": "Sensitive Data Exposure",
+      "file": "034_forgotten_developer_backup.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 35,
+      "name": "Forgotten Sales Backup",
+      "value": 700,
+      "category": "Sensitive Data Exposure",
+      "file": "035_forgotten_sales_backup.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 38,
+      "name": "GDPR Data Theft",
+      "value": 700,
+      "category": "Sensitive Data Exposure",
+      "file": "038_gdpr_data_theft.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 39,
+      "name": "HTTP-Header XSS",
+      "value": 700,
+      "category": "XSS",
+      "file": "039_http_header_xss.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 42,
+      "name": "Leaked Unsafe Product",
+      "value": 700,
+      "category": "Sensitive Data Exposure",
+      "file": "042_leaked_unsafe_product.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 47,
+      "name": "Login Bjoern",
+      "value": 700,
+      "category": "Broken Authentication",
+      "file": "047_login_bjoern.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 52,
+      "name": "Misplaced Signature File",
+      "value": 700,
+      "category": "Sensitive Data Exposure",
+      "file": "052_misplaced_signature_file.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 54,
+      "name": "Nested Easter Egg",
+      "value": 700,
+      "category": "Cryptographic Issues",
+      "file": "054_nested_easter_egg.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 55,
+      "name": "NoSQL DoS",
+      "value": 700,
+      "category": "Injection",
+      "file": "055_nosql_dos.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 57,
+      "name": "NoSQL Manipulation",
+      "value": 700,
+      "category": "Injection",
+      "file": "057_nosql_manipulation.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 67,
+      "name": "Reset Bender's Password",
+      "value": 700,
+      "category": "Broken Authentication",
+      "file": "067_reset_benders_password.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 76,
+      "name": "Server-side XSS Protection",
+      "value": 700,
+      "category": "XSS",
+      "file": "076_server_side_xss_protection.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 77,
+      "name": "Steganography",
+      "value": 700,
+      "category": "Security through Obscurity",
+      "file": "077_steganography.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 84,
+      "name": "User Credentials",
+      "value": 700,
+      "category": "Injection",
+      "file": "084_user_credentials.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 89,
+      "name": "Allowlist Bypass",
+      "value": 700,
+      "category": "Unvalidated Redirects",
+      "file": "089_allowlist_bypass.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 99,
+      "name": "Reset Uvogin's Password",
+      "value": 700,
+      "category": "Sensitive Data Exposure",
+      "file": "099_reset_uvogins_password.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 103,
+      "name": "Poison Null Byte",
+      "value": 700,
+      "category": "Improper Input Validation",
+      "file": "103_poison_null_byte.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 7,
+      "name": "Blockchain Hype",
+      "value": 1000,
+      "category": "Security through Obscurity",
+      "file": "007_blockchain_hype.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 14,
+      "name": "Change Bender's Password",
+      "value": 1000,
+      "category": "Broken Authentication",
+      "file": "014_change_benders_password.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 23,
+      "name": "Email Leak",
+      "value": 1000,
+      "category": "Sensitive Data Exposure",
+      "file": "023_email_leak.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 28,
+      "name": "Extra Language",
+      "value": 1000,
+      "category": "Broken Anti Automation",
+      "file": "028_extra_language.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 41,
+      "name": "Leaked Access Logs",
+      "value": 1000,
+      "category": "Sensitive Data Exposure",
+      "file": "041_leaked_access_logs.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 56,
+      "name": "NoSQL Exfiltration",
+      "value": 1000,
+      "category": "Injection",
+      "file": "056_nosql_exfiltration.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 68,
+      "name": "Reset Bjoern's Password",
+      "value": 1000,
+      "category": "Broken Authentication",
+      "file": "068_reset_bjoerns_password.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 70,
+      "name": "Reset Morty's Password",
+      "value": 1000,
+      "category": "Broken Anti Automation",
+      "file": "070_reset_mortys_password.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 71,
+      "name": "Retrieve Blueprint",
+      "value": 1000,
+      "category": "Sensitive Data Exposure",
+      "file": "071_retrieve_blueprint.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 80,
+      "name": "Two Factor Authentication",
+      "value": 1000,
+      "category": "Broken Authentication",
+      "file": "080_two_factor_authentication.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 91,
+      "name": "XXE DoS",
+      "value": 1000,
+      "category": "XXE",
+      "file": "091_xxe_dos.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 94,
+      "name": "Cross-Site Imaging",
+      "value": 1000,
+      "category": "Security Misconfiguration",
+      "file": "094_cross_site_imaging.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 10,
+      "name": "Wallet Depletion",
+      "value": 1350,
+      "category": "Miscellaneous",
+      "file": "010_wallet_depletion.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 30,
+      "name": "Forged Coupon",
+      "value": 1350,
+      "category": "Cryptographic Issues",
+      "file": "030_forged_coupon.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 40,
+      "name": "Imaginary Challenge",
+      "value": 1350,
+      "category": "Cryptographic Issues",
+      "file": "040_imaginary_challenge.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 50,
+      "name": "Login Support Team",
+      "value": 1350,
+      "category": "Security Misconfiguration",
+      "file": "050_login_support_team.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 53,
+      "name": "Multiple Likes",
+      "value": 1350,
+      "category": "Broken Anti Automation",
+      "file": "053_multiple_likes.json",
+      "has_writeup": false,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 61,
+      "name": "Premium Paywall",
+      "value": 1350,
+      "category": "Cryptographic Issues",
+      "file": "061_premium_paywall.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 72,
+      "name": "SSRF",
+      "value": 1350,
+      "category": "Broken Access Control",
+      "file": "072_ssrf.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 73,
+      "name": "SSTi",
+      "value": 1350,
+      "category": "Injection",
+      "file": "073_ssti.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    },
+    {
+      "id": 85,
+      "name": "Video XSS",
+      "value": 1350,
+      "category": "XSS",
+      "file": "085_video_xss.json",
+      "has_writeup": true,
+      "has_pwning_section": true,
+      "solved": false
+    }
+  ]
+}

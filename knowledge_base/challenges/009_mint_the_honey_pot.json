@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 9,
+  "name": "Mint the Honey Pot",
+  "value": 450,
+  "category": "Improper Input Validation",
+  "description": "Mint the Honey Pot NFT by gathering BEEs from the bee haven. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 9,
+      "cost": 0,
+      "content": "Discover NFT wonders among the captivating visual memories."
+    },
+    "hint_2": {
+      "id": 10009,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_mint_the_honey_pot_nft_by_gathering_bees_from_the_bee_haven"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_mint_the_honey_pot_nft_by_gathering_bees_from_the_bee_haven",
+    "section_id": "_mint_the_honey_pot_nft_by_gathering_bees_from_the_bee_haven",
+    "content": "Mint the Honey Pot NFT by gathering BEEs from the bee haven\n\nDiscover NFT wonders among the captivating visual memories."
+  },
+  "writeup": {
+    "file": "writeup/3-stars/mint_the_honey_pot.md",
+    "content": "# Juice-Shop Write-up: Mint the Honey Pot\n\n## Challenge Overview\n\n**Title:** Mint the Honey Pot  \n**Category:** Improper Input Validation  \n**Difficulty:** ⭐⭐⭐ (3/6)\n\nThis challenge involves accumulating a digital currency known as BEEs from the \"Bee Haven\" in the OWASP Juice Shop to mint a Honey Pot NFT.\n\n## Tools Used\n\n- **MetaMask**: A browser extension used to manage Ethereum wallet, necessary for handling blockchain transactions.\n- **Web Browser**: Used to access and interact with the OWASP Juice Shop application.\n\n## Methodology and Solution\n\n### Step 1: Accessing the \"Bee Haven\"\n\n1. **Navigate to the Bee Haven**:\n   - Find the page path by searching \"bee\" in main.js :\n\n   <img src=\"../assets/difficulty3/mint_the_honey_pot_1.png\" alt=\"path\" width=\"500px\">\n\n   - Access the Bee Haven within the OWASP Juice Shop by navigating to the `/bee-haven` path as discovered in the main.js routing setup.\n\n   <img src=\"../assets/difficulty3/mint_the_honey_pot_2.png\" alt=\"bee haven page\" width=\"500px\">\n\n### Step 2: Gathering BEES\n\n2. **Claim BEES**:\n   - Initially, attempt to claim 1000 BEES by clicking the claim button on the Bee Haven page.\n   - The application prompts for depositing ETH from a testnet faucet to claim BEES, indicating the requirement of blockchain interaction.\n\n   <img src=\"../assets/difficulty3/mint_the_honey_pot_4.png\" alt=\"error bee\" width=\"500px\">\n\n### Step 3: Overcoming Faucet Challenges\n\n3. **Obtaining Test ETH**:\n   - Since traditional faucets require prior wallet activity, I struggle to find a website that allow to get faucet ETH.\n   - I finally find a website that allows obtaining test ETH without prerequisites.\n\n   <img src=\"../assets/difficulty3/mint_the_honey_pot_5.png\" alt=\"faucet\" width=\"500px\">\n\n   - Execute transactions using the obtained test ETH to activate the ability to claim BEES.\n\n   <img src=\"../assets/difficulty3/mint_the_honey_pot_6.png\" alt=\"obtained bee\" width=\"500px\">\n\n### Step 4: Minting the Honey Pot NFT\n\n4. **Minting the NFT**:\n   - After accumulating 1000 BEES through the Bee Haven functionality and interacting with the blockchain, click on the Mint button to create the Honey Pot NFT.\n\n   <img src=\"../assets/difficulty3/mint_the_honey_pot_7.png\" alt=\"mint the pot\" width=\"500px\">\n   \n   - Verify that the NFT has been successfully minted and added to your blockchain assets.\n\n\n\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 95,
+  "name": "Exposed Metrics",
+  "value": 100,
+  "category": "Sensitive Data Exposure",
+  "description": "Find the endpoint that serves usage data to be scraped by a <a href=\"https://github.com/prometheus/prometheus\">popular monitoring system</a>. (Difficulty Level: 1)",
+  "solved_by_me": false,
+  "solves": 3,
+  "hints": {
+    "hint_1": {
+      "id": 95,
+      "cost": 0,
+      "content": "Try to guess what URL the endpoint might have."
+    },
+    "hint_2": {
+      "id": 10095,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_find_the_endpoint_that_serves_usage_data_to_be_scraped_by_a_popular_monitoring_system"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_find_the_endpoint_that_serves_usage_data_to_be_scraped_by_a_popular_monitoring_system",
+    "section_id": "_find_the_endpoint_that_serves_usage_data_to_be_scraped_by_a_popular_monitoring_system",
+    "content": "Section '_find_the_endpoint_that_serves_usage_data_to_be_scraped_by_a_popular_monitoring_system' not found"
+  },
+  "writeup": {
+    "file": "writeup/1-star/exposed_metrics.md",
+    "content": "# Juice-Shop Write-up: Exposed Metrics Challenge\n\n## Challenge Overview\n\n**Title:** Exposed Metrics\\\n**Category:** Sensitive Data Exposure\\\n**Difficulty:** ⭐ (1/6)\n\nThe challenge involves discovering an exposed metrics endpoint in a web application. \n\n## Tools Used\n\n- Web browser\n- Knowledge of Prometheus monitoring\n\n## Methodology and Solution\n\nTo complete the Exposed Metrics challenge, follow these steps:\n\n1. **Review Application Documentation**: We know that Juice Shop use Prometheus for his metrics. Examined the official documentation of Prometheus to understand its default configurations. It was found that Prometheus typically exposes metrics at the `/metrics` endpoint.\n\n2. **Access the Endpoint**: Visited `http://127.0.0.1:3000/metrics` in the browser, anticipating to find the metrics endpoint as per the default configuration of Prometheus.\n\n3. **Analyze Exposed Data**: Upon accessing the URL, metrics data was displayed. This included:\n   - Startup times for various services.\n   - CPU and memory usage statistics.\n   - Detailed runtime and system health data.\n   - Information about file uploads, including types and success/failure counts.\n\n   <img src=\"../assets/difficulty1/exposed_metrics_1.png\" alt=\"metrics\" width=\"500px\">\n\n## Solution Explanation\n\nBy navigating to the Prometheus default metrics endpoint, valuable operational data was uncovered. This poses a significant security risk as sensitive system internals are exposed, potentially aiding malicious entities in crafting attacks.\n\n## Remediation\n\n### Immediate Actions\n- **Restrict Access**: Implement access controls to limit the `/metrics` endpoint visibility only to authenticated users with administrative privileges.\n  \n### Long-term Strategies\n- **Network Configuration**: Ensure that metrics endpoints are not accessible through the public internet. If needed, they should be accessible only via internal networks or through a VPN.\n- **Enhance Authentication**: Utilize strong authentication methods to protect endpoints like these. Consider implementing additional security measures such as two-factor authentication for administrative access.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 103,
+  "name": "Poison Null Byte",
+  "value": 700,
+  "category": "Improper Input Validation",
+  "description": "Bypass a security control with a <a href=\"https://hakipedia.com/index.php/Poison_Null_Byte\">Poison Null Byte</a> to access a file not meant for your eyes. (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 4,
+  "hints": {
+    "hint_1": {
+      "id": 103,
+      "cost": 0,
+      "content": "Take a look at the details in the photo to determine the location of where it was taken."
+    },
+    "hint_2": {
+      "id": 10103,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_bypass_a_security_control_with_a_poison_null_byte"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_bypass_a_security_control_with_a_poison_null_byte",
+    "section_id": "_bypass_a_security_control_with_a_poison_null_byte",
+    "content": "Bypass a security control with a Poison Null Byte\n\nBy embedding NULL Bytes/characters into applications that do not\nhandle postfix NULL terminators properly, an attacker can exploit a\nsystem using techniques such as Local File Inclusion. The Poison Null\nByte exploit takes advantage strings with a known length that can\ncontain null bytes, and whether or not the API being attacked uses\nnull terminated strings. By placing a NULL byte in the string at a\ncertain byte, the string will terminate at that point, nulling the\nrest of the string, such as a file extension.[2]\n\n\n\n\n\n\nAnalyze and tamper with links in the application until you get to an unprotected directory listing.\n\n\nSome files in there are not directly accessible because a security mechanism prevents access.\n\n\nThe Poison Null Byte can trick the security mechanism into thinking that the file you want has a valid file type.\n\n\nDepending on the files you try to retrieve you will probably solve \"Access a developerâs forgotten backup file\", \"Access a salesmanâs forgotten backup file\", \"Access a misplaced SIEM signature file, or \"Find the hidden easter egg\" along the way."
+  },
+  "writeup": {
+    "file": "writeup/4-stars/poison_null_bytes.md",
+    "content": "# Juice-Shop: Poison Null Byte Challenge\n\n## Challenge Overview\n\n**Title:** Poison Null Byte\\\n**Category:** Improper Input Validation\\\n**Difficulty:** ⭐⭐⭐⭐ (4/6)\n\nThe Poison Null Byte challenge involves exploiting a classic web vulnerability where a null byte (`\\0` or `%00` in URL encoding) is used to bypass security controls that improperly handle input validation. This challenge tests the participant's understanding of low-level programming bugs and how they can impact web applications.\n\n## Tools Used\n\n- Web browser with the capability to modify URLs\n- Burp Suite to intercept requests\n\n## Methodology and Solution\n\n### Background\n\nThe poison null byte attack exploits a vulnerability where the application’s input validation or file handling interprets a null byte as a string terminator. In many programming environments, particularly those derived from C, the null byte marks the end of a string. This can be abused to truncate strings in file paths or scripts, allowing an attacker to access files or execute code that should be restricted.\n\n### Steps Taken to Solve the Challenge\n\n1. **Identify the Vulnerable Service**: Recognize a file serving function on the application server that might not correctly handle URLs containing encoded null bytes. This happened in previous challenges where we had download file from ftp at the url : 127.0.0.1:3000/ftp\n\n2. **Construct the Attack Vector**: Formulate a URL that requests a sensitive file, append a null byte character followed by unauthorized extensions or paths that the server might otherwise restrict.\n\n3. **Execute the Attack**:\n   - Use a browser or tool like Burp Suite to send the request to the server.\n   - Encode the null byte in the URL using `%00`.\n   - Example: To access `coupons_2013.md.bak` which is restricted, the URL could be structured as `http://127.0.0.1:3000/ftp/coupons_2013.md.bak%00.txt`.\n\n4. **Observe the Outcome**: If the server is vulnerable, it processes the request up to the null byte, ignoring anything after it. The server then serves the `coupons_2013.md.bak` file instead of `coupons_2013.md.bak.md`, which might be allowed.\n\n### Solution Explanation\n\nIn this challenge, using the poison null byte allowed bypassing the server's security mechanism designed to restrict access to certain file types or directories. By injecting a `%00`, the path is effectively truncated at the point of injection, potentially bypassing checks on file extensions or paths.\n\n## Remediation\n\nTo prevent poison null byte attacks, consider the following recommendations:\n\n- **Properly Handle Strings and Inputs**: Ensure all parts of the web application, especially those in languages like PHP or server configurations that interact with the underlying file system, handle null bytes appropriately.\n- **Sanitize and Validate Inputs**: All inputs should be sanitized and validated to reject any null bytes before processing. Functions that strip out or handle null bytes should be applied to inputs that will interact with the file system.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

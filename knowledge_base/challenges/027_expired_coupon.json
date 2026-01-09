@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 27,
+  "name": "Expired Coupon",
+  "value": 700,
+  "category": "Improper Input Validation",
+  "description": "Successfully redeem an expired campaign coupon code. (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 27,
+      "cost": 0,
+      "content": "Try to identify past special event or holiday campaigns of the shop first."
+    },
+    "hint_2": {
+      "id": 10027,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_successfully_redeem_an_expired_campaign_coupon_code"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_successfully_redeem_an_expired_campaign_coupon_code",
+    "section_id": "_successfully_redeem_an_expired_campaign_coupon_code",
+    "content": "Successfully redeem an expired campaign coupon code\n\nApart from the monthly coupon codes found on Twitter the Juice Shop also\noffered some seasonal special campaign at least once.\n\n\n\n\nTry to identify past special event or holiday campaigns of the shop first.\n\n\nLook for clues about the past campaign or holiday event somewhere in the application.\n\n\nSolving this challenge does not require actual time traveling."
+  },
+  "writeup": {
+    "file": "writeup/4-stars/expired_coupon.md",
+    "content": "# Juice-Shop Write-up: Expired Coupon\n\n## Challenge Overview\n\n**Title:** Expired Coupon  \n**Category:** Improper Input Validation  \n**Difficulty:** ⭐⭐⭐⭐ (4/6)\n\nThis challenge required successfully applying an expired coupon code by manipulating client-side parameters to bypass time validation.\n\n## Tools Used\n\n- **Browser Developer Tools**: For inspecting network requests and JavaScript code.\n- **Text Editor**: For writing and analyzing JavaScript code.\n\n## Methodology and Solution\n\n### Step 1: Identifying the Mechanism for Coupon Application\n\n1. **Code Inspection**:\n   - Initially, searching \"coupon\" into the JavaScript code of main.js revealed the function responsible for applying coupons. This function checks the coupon's validity against a client-side timestamp and a hardcoded list of valid campaigns.\n\n   <img src=\"../assets/difficulty4/expired_coupon_1.png\" alt=\"coupon code\" width=\"500px\">\n\n### Step 2: Understanding Coupon Validity\n\n2. **Coupon Details Analysis**:\n   - The function fetched the coupon code from the user input and verified it against a list of campaign codes stored within the application. Each campaign had an associated timestamp (`validOn`) and discount percentage.\n\n### Step 3: Extracting Campaign Data\n\n3. **Extracting Campaign Information**:\n   - Found the list of campaigns by using CTRL+F in the JavaScript code, with their respective expiration timestamps and discounts.\n\n   <img src=\"../assets/difficulty4/expired_coupon_2.png\" alt=\"campaigns\" width=\"500px\">\n\n### Step 4: Bypassing Time Validation\n\n4. **Manipulating System Time**:\n   - We can select a valid coupon randomly from the list that we get, and then, we use an online converter to convert the value of the timestamp, which is in miliseconds, in a valid date :\n\n   <img src=\"../assets/difficulty4/expired_coupon_4.png\" alt=\"conversion\" width=\"500px\">\n\n   - Adjusted the computer's system time to match the timestamp of a chosen expired coupon (for instance, `WMNSDY2019`) that originally expired on a specific date converted from its `validOn` timestamp.\n\n### Step 5: Applying the Coupon\n\n5. **Coupon Application**:\n   - The system accepted the coupon as valid because the client-side JavaScript used the manipulated system time to validate the coupon's expiration.\n\n## Solution Explanation\n\nThe key to solving this challenge was understanding that the coupon application mechanism was vulnerable to client-side time manipulation. By adjusting the system's clock to a date valid for the coupon, it bypassed the expiry check implemented in JavaScript, which only validated the coupon against the client's current date and time.\n\n### Security Recommendations\n\n- **Server-side Validation**: Always validate coupon codes server-side against the expiration date to prevent client-side tampering.\n- **Secure Campaign Storage**: Do not store sensitive campaign details, such as expiration times and discount rates, directly within client-accessible scripts.\n- **Robust Time Synchronization**: Ensure that critical time-dependent operations are validated against a reliable server-side timestamp.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 54,
+  "name": "Nested Easter Egg",
+  "value": 700,
+  "category": "Cryptographic Issues",
+  "description": "Apply some advanced cryptanalysis to find <i>the real</i> easter egg. (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 54,
+      "cost": 0,
+      "content": "You might have to peel through several layers of tough-as-nails encryption for this challenge."
+    },
+    "hint_2": {
+      "id": 10054,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/cryptographic-issues.html#_apply_some_advanced_cryptanalysis_to_find_the_real_easter_egg"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/cryptographic-issues.html#_apply_some_advanced_cryptanalysis_to_find_the_real_easter_egg",
+    "section_id": "_apply_some_advanced_cryptanalysis_to_find_the_real_easter_egg",
+    "content": "Apply some advanced cryptanalysis to find the real easter egg\n\nSolving the\nFind the hidden easter egg\nchallenge was probably no as satisfying as you had hoped. Now it is time\nto tackle the taunt of the developers and hunt down the real easter\negg. This follow-up challenge is basically about finding a secret URL\nthat - when accessed - will reward you with an easter egg that deserves\nthe name.\n\n\n\n\nYou might have to peel through several layers of tough-as-nails encryption for this challenge.\n\n\nMake sure you solve Find the hidden easter egg first.\n\n\nYou might have to peel through several layers of tough-as-nails encryption for this challenge."
+  },
+  "writeup": {
+    "file": "writeup/4-stars/nested_easter_egg.md",
+    "content": "# Juice-Shop Write-up: Nested Easter Egg\n\n## Challenge Overview\n\n**Title:** Nested Easter Egg  \n**Category:** Cryptographic Issues  \n**Difficulty:** ⭐⭐⭐⭐ (4/6)\n\nThis challenge ask us to decrypt a hidden message located within another Easter egg, emphasizing advanced cryptographic analysis to uncover the real Easter egg within the application.\n\n## Tools Used\n\n- **Base64 Decoder**: Used to decode encoded strings.\n- **ROT13 Cipher Tool**: Employed to decrypt messages encoded with the ROT13 substitution cipher.\n\n## Methodology and Solution\n\n### Step 1: Decoding Base64\n\n1. **Initial Decoding**:\n   - The Easter Egg challenge provided a Base64 encoded string `L2d1ci9xcmlmL25lci9mYi9zaGFhbC9ndXJsL3V2cS9uYS9ybmZncmUvcnR0L2p2Z3V2YS9ndXIvcm5mZ3JlL3J0dA==`.\n   - Decode this string using a Base64 decoder to reveal another obscured message: `/gur/qrif/ner/fb/shaal/gurl/uvq/na/rnfgre/rtt/jvguva/gur/rnfgre/rtt`.\n\n### Step 2: Applying ROT13 Cipher\n\n2. **ROT13 Decryption**:\n   - Recognize that the decoded message appears to be gibberish, suggesting the use of a simple cipher.\n   - Apply the most common cipher, ROT13 cipher, which shifts letters by 13 positions in the alphabet, to the decoded message.\n   - The resulting plaintext reads: `/the/devs/are/so/funny/they/hid/an/easter/egg/within/the/easter/egg`.\n\n### Step 3: Accessing the Nested Easter Egg\n\n3. **Finding the Nested Easter Egg**:\n   - Use the decrypted path to navigate to `127.0.0.1:3000/the/devs/are/so/funny/they/hid/an/easter/egg/within/the/easter/egg` in a web browser.\n\n   <img src=\"../assets/difficulty4/nested_easter_egg_1.png\" alt=\"nested easter egg\" width=\"500px\">\n\n   - Successfully access the true nested Easter egg, fulfilling the challenge’s objective.\n\n## Solution Explanation\n\nThe Nested Easter Egg challenge was an exercise in decryption that required both technical and creative thinking. Starting with a Base64 encoded string, we first had to decode it to a seemingly nonsensical message, which then needed further decryption using the ROT13 cipher, a simple but common text transformation.\n\nThis challenge exemplifies the use of multi-layered security measures where information is obscured through more than one method, increasing the difficulty of unauthorized access. \n\n## Remediation\n\nTo protect against unauthorized data decryption:\n- **Multi-factor Encryption**: Use multiple encryption layers with different keys or methods to enhance security.\n- **Encryption Best Practices**: Regularly update encryption methods and use strong, non-standard algorithms where possible.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

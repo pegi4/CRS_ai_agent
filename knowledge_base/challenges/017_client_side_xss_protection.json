@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 17,
+  "name": "Client-side XSS Protection",
+  "value": 450,
+  "category": "XSS",
+  "description": "Perform a <i>persisted</i> XSS attack with <code>&lt;iframe src=\"javascript:alert(&#x60;xss&#x60;)\"&gt;</code> bypassing a <i>client-side</i> security mechanism. <em>(This challenge is <strong>potentially harmful</strong> on Heroku!)</em> (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 17,
+      "cost": 0,
+      "content": "Only some input fields validate their input. Even less of these are persisted in a way where their content is shown on another screen."
+    },
+    "hint_2": {
+      "id": 10017,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/xss.html#_perform_a_persisted_xss_attack_bypassing_a_client_side_security_mechanism"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/xss.html#_perform_a_persisted_xss_attack_bypassing_a_client_side_security_mechanism",
+    "section_id": "_perform_a_persisted_xss_attack_bypassing_a_client_side_security_mechanism",
+    "content": "Perform a persisted XSS attack bypassing a client-side security mechanism\n\nThis challenge is founded on a very common security flaw of web\napplications, where the developers ignored the following golden rule of\ninput validation:\n\n\n\n\nBe aware that any JavaScript input validation performed on the client\ncan be bypassed by an attacker that disables JavaScript or uses a Web\nProxy. Ensure that any input validation performed on the client is\nalso performed on the server.[3]\n\n\n\n\n\n\nThere are only some input fields in the Juice Shop forms that validate their input.\n\n\nEven less of these fields are persisted in a way where their content is shown on another screen.\n\n\nBypassing client-side security can typically be done by either disabling it on the client (i.e. in the browser by manipulating the DOM tree) or by ignoring it completely and interacting with the backend instead."
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

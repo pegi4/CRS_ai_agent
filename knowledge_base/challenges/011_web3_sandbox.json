@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 11,
+  "name": "Web3 Sandbox",
+  "value": 100,
+  "category": "Broken Access Control",
+  "description": "Find an accidentally deployed code sandbox for writing smart contracts on the fly. (Difficulty Level: 1)",
+  "solved_by_me": true,
+  "solves": 6,
+  "hints": {
+    "hint_1": {
+      "id": 11,
+      "cost": 0,
+      "content": "It is just as easy as finding the Score Board."
+    },
+    "hint_2": {
+      "id": 10011,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-access-control.html#_find_an_accidentally_deployed_code_sandbox"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-access-control.html#_find_an_accidentally_deployed_code_sandbox",
+    "section_id": "_find_an_accidentally_deployed_code_sandbox",
+    "content": "Find an accidentally deployed code sandbox\n\nIt is just as easy as finding the Score Board."
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "solved",
+  "solved_at": null,
+  "flag": null
+}

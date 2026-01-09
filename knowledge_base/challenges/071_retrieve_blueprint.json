@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 71,
+  "name": "Retrieve Blueprint",
+  "value": 1000,
+  "category": "Sensitive Data Exposure",
+  "description": "Deprive the shop of earnings by downloading the blueprint for one of its products. (Difficulty Level: 5)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 71,
+      "cost": 0,
+      "content": "The product you might want to give a closer look is the OWASP Juice Shop Logo (3D-printed)."
+    },
+    "hint_2": {
+      "id": 10071,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_deprive_the_shop_of_earnings_by_downloading_the_blueprint_for_one_of_its_products"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_deprive_the_shop_of_earnings_by_downloading_the_blueprint_for_one_of_its_products",
+    "section_id": "_deprive_the_shop_of_earnings_by_downloading_the_blueprint_for_one_of_its_products",
+    "content": "Deprive the shop of earnings by downloading the blueprint for one of its products\n\nWhy waste money for a product when you can just as well get your hands\non its blueprint in order to make it yourself?\n\n\n\n\nCheck for products which seem like a natural fit for being based on a blueprint.\n\n\nYou might want to pay attention to the images of the identified product candidates.\n\n\nFor your inconvenience the blueprint was not misplaced into the same place like so many others forgotten files covered in this chapter.\n\n\n\n\n\n\n\n\n\n\nIf you are running the Juice Shop with a custom theme and product\ninventory, the product to inspect will be a different one. The tooltip\non the Score Board will tell you which one to look into."
+  },
+  "writeup": {
+    "file": "writeup/5-stars/retrieve_blueprint.md",
+    "content": "# Juice-Shop Write-Up: Retrieve Blueprint\n\n## Challenge Overview\n\n**Title:** Retrieve Blueprint\\\n**Category:** Forensic/Recon\\\n**Difficulty:** ⭐⭐⭐⭐⭐ (5/6)\n\nThis challenge requires to locate and retrieve a 3D blueprint related to the OWASP Juice Shop project. \n\n## Tools Used\n\n- **Aperisolve**: A tool for analyzing images to extract hidden metadata, strings, or other embedded information.\n- **Web Browser**: Used for accessing URLs and inspecting web content.\n- **wget**: Command-line utility for downloading files from the web.\n- **AperiSolv**: Tool for steganography (https://www.aperisolve.com/)\n\n## Methodology and Solution\n\n### Initial Reconnaissance\n\n1. **Image Analysis**:\n   - Using the hints, we know that the blueprint is not found directly within an FTP server but instead, hinted to be related to a 3D-printed item represented in an image.\n   - We also know that we can take for starting point, the OWASP Juice Shop Logo 3D Printed from the product home page. We start by downloading the image of this product.\n   - Analyze `3d_keychain.jpg` image located at `assets/public/images/products/3d_keychain.jpg` using Aperisolve to extract hidden metadata and strings.\n\n### Extracting Information\n\n2. **Follow Up on Clues**:\n   - Investigate strings found in the image, specifically URLs and mentions of software used (OpenSCAD).\n\n   <img src=\"../assets/difficulty5/retrieve_blueprint_2.png\" alt=\"Aperisolv\" width=\"500px\">\n\n   - Check the validity and content of URLs found (Imgur and Adobe links), which led to a dead end.\n\n### Wrong way to GitHub Repository\n\n3. **Exploring Related Resources**:\n   - Located by accident a GitHub repository (using Google Dork) containing a blueprint file (`JuiceShop_KeyChain.stl`) that matches the product image but does not immediately solve the challenge. In case you need the real 3D model, here is the link : https://github.com/OWASP/owasp-swag/blob/master/projects/juice-shop/3d/JuiceShop_KeyChain.stl\n\n### Hypothesis and Brute Forcing\n\n4. **Guessing File Paths**:\n   - Based on the image storage path and file format (.stl), hypothesize potential URLs to directly access corresponding STL files for other related products.\n   - Use common naming conventions and trial and error to guess the correct file name and path.\n   - More specifically, I tried : `JuiceShop.stl`\n\n### Successful Retrieval\n\n5. **Downloading the Blueprint**:\n   - Successfully retrieve the blueprint using `wget` by accessing the guessed URL: `http://localhost:3000/assets/public/images/products/JuiceShop.stl`.\n\n## Solution Explanation\n\nThe challenge was resolved by utilizing a combination of image analysis, logical deduction from available metadata, and systematic guessing of file paths. The retrieval of the `JuiceShop.stl` file, not directly listed but logically named based on other files in the repository, was crucial.\n\n## Remediation\n\nTo prevent unauthorized access to sensitive files like blueprints:\n\n- **Secure File Storage**: Restrict public access to directories containing sensitive files and use randomized or non-predictable file names.\n- **Access Controls**: Implement server-side checks to ensure only authorized users can access specific files or directories.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "access_control",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

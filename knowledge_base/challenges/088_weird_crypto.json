@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 88,
+  "name": "Weird Crypto",
+  "value": 250,
+  "category": "Cryptographic Issues",
+  "description": "<a href=\"/#/contact\">Inform the shop</a> about an algorithm or library it should definitely not use the way it does. (Difficulty Level: 2)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 88,
+      "cost": 0,
+      "content": "Report one of four possible answers via the \"Customer Feedback\" form."
+    },
+    "hint_2": {
+      "id": 10088,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/cryptographic-issues.html#_inform_the_shop_about_an_algorithm_or_library_it_should_definitely_not_use_the_way_it_does"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/cryptographic-issues.html#_inform_the_shop_about_an_algorithm_or_library_it_should_definitely_not_use_the_way_it_does",
+    "section_id": "_inform_the_shop_about_an_algorithm_or_library_it_should_definitely_not_use_the_way_it_does",
+    "content": "Inform the shop about an algorithm or library it should definitely not use the way it does\n\nTo fulfil this challenge you must identify a cryptographic algorithm (or\ncrypto library) that either\n\n\n\n\nshould not be used at all\n\n\nor is a bad choice for a given requirement\n\n\nor is used in an insecure way.\n\n\n\n\n\n\nInitially confined to the realms of academia and the military,\ncryptography has become ubiquitous thanks to the Internet. Common\nevery day uses of cryptography include mobile phones, passwords, SSL,\nsmart cards, and DVDs. Cryptography has permeated everyday life, and\nis heavily used by many web applications.\n\n\nCryptography (or crypto) is one of the more advanced topics of\ninformation security, and one whose understanding requires the most\nschooling and experience. It is difficult to get right because there\nare many approaches to encryption, each with advantages and\ndisadvantages that need to be thoroughly understood by web solution\narchitects and developers. In addition, serious cryptography research\nis typically based in advanced mathematics and number theory,\nproviding a serious barrier to entry.\n\n\nThe proper and accurate implementation of cryptography is extremely\ncritical to its efficacy. A small mistake in configuration or coding\nwill result in removing a large degree of the protection it affords\nand rending the crypto implementation useless against serious attacks.\n\n\nA good understanding of crypto is required to be able to discern\nbetween solid products and snake oil. The inherent complexity of\ncrypto makes it easy to fall for fantastic claims from vendors about\ntheir product. Typically, these are “a breakthrough in cryptography”\nor “unbreakable” or provide \"military grade\" security. If a vendor\nsays \"trust us, we have had experts look at this,`\" chances are they\nweren’t experts![1]\n\n\n\n\n\n\nReport one of five possible answers via the \"Customer Feedback\" form.\n\n\nCryptographic functions only used in the \"Apply some advanced cryptanalysis to find the real easter egg\" challenge do not count as they are only a developerâs prank and not a serious security problem."
+  },
+  "writeup": {
+    "file": "writeup/2-stars/weird_crypto.md",
+    "content": "# Juice-Shop Write-up: Weird Crypto\n\n## Challenge Overview\n\n**Title:** Weird Crypto\\\n**Category:** Cryptographic Issues\\\n**Difficulty:** ⭐⭐ (2/6)\n\nThis challenge, \"Weird Crypto,\" tests ability to identify and report the use of deprecated cryptographic methods within the application. Specifically, it focuses on the insecure implementation of password hashing.\n\n## Tools Used\n\n- **Web Browser**: To inspect the authentication token and submit the vulnerability report.\n- **Base64 Decoder**: To decode authentication tokens that are encoded in Base64.\n\n## Methodology and Solution\n\n### Analyzing the Authentication Token\n\n1. **Token Inspection**:\n   - Extracted the JWT (JSON Web Token) from the browser's cookie storage.\n   - Noticed that the JWT payload is encoded in Base64. Used a Base64 decoder to reveal the contents. \n\n   <img src=\"../assets/difficulty2/weird_crypto_1.png\" alt=\"base64 decode\" width=\"500px\">\n\n   Note : a more simple approach maybe a simple copy paste in jwt.io\n\n### Identifying the Cryptographic Flaw\n\n2. **Decoding the JWT Payload**:\n   - Decoded the Base64 string to find the payload in clear text, revealing various user attributes including the hashed password.\n   - The hashed password appeared as `\"password\":\"0192023a7bbd73250516f069df18b500\"`.\n\n3. **Hash Analysis**:\n   - Recognized the hash pattern and length as indicative of an MD5 hash. Given MD5's known vulnerabilities and its deprecation in security best practices, this was identified as the target for reporting.\n\n### Reporting the Issue\n\n4. **Using the Contact Form**:\n   - Used the application's contact form to report the insecure use of MD5 for hashing passwords.\n\n### Solution Explanation\n\nThe challenge was completed by identifying the use of an insecure and outdated cryptographic method (MD5) for password hashing. By decoding the JWT and analyzing the hash, the method was confirmed. The issue was then reported through the appropriate channel within the application, fulfilling the challenge's requirements.\n\n## Remediation\n\nTo mitigate the risk associated with deprecated cryptographic functions:\n\n- **Upgrade Hashing Algorithms**: Replace MD5 with stronger hashing algorithms such as SHA-256 or bcrypt, which provide greater resistance to brute force attacks and do not suffer from quick hash computation and vulnerabilities like collision attacks.\n- **Add Salt**: Use a unique salt for each password hash to prevent the use of precomputed rainbow tables and increase the complexity of cracking efforts.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

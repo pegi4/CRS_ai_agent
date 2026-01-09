@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 76,
+  "name": "Server-side XSS Protection",
+  "value": 700,
+  "category": "XSS",
+  "description": "Perform a <i>persisted</i> XSS attack with <code>&lt;iframe src=\"javascript:alert(&#x60;xss&#x60;)\"&gt;</code> bypassing a <i>server-side</i> security mechanism. <em>(This challenge is <strong>potentially harmful</strong> on Heroku!)</em> (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 76,
+      "cost": 0,
+      "content": "The \"Comment\" field in the \"Customer Feedback\" screen is where you want to put your focus on."
+    },
+    "hint_2": {
+      "id": 10076,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/xss.html#_perform_a_persisted_xss_attack_bypassing_a_server_side_security_mechanism"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/xss.html#_perform_a_persisted_xss_attack_bypassing_a_server_side_security_mechanism",
+    "section_id": "_perform_a_persisted_xss_attack_bypassing_a_server_side_security_mechanism",
+    "content": "Perform a persisted XSS attack bypassing a server-side security mechanism\n\nThis is one of the hardest XSS challenges, as it cannot be solved by\njust fiddling with the client-side JavaScript or bypassing the client\nentirely. Whenever there is a server-side validation or input processing\ninvolved, you should investigate how it works. Finding out\nimplementation details e.g. used libraries, modules or algorithms -\nshould be your priority. If the application does not leak this kind of\ndetails, you can still go for a blind approach by testing lots and\nlots of different attack payloads and check the reaction of the\napplication.\n\n\n\n\n\n\n\n\nWhen you actually understand a security mechanism you have a lot higher\nchance to beat or trick it somehow, than by using a trial and error\napproach.\n\n\n\n\n\n\n\nThe \"Comment\" field in the \"Customer Feedback\" screen is where you want to put your focus on.\n\n\nThe Comment field in the Contact Us screen is where you want to put your focus on.\n\n\nThe attack payload <iframe src=\"javascript:alert(xss)\"> will not be rejected by any validator but stripped from the comment before persisting it.\n\n\nLook for possible dependencies related to input processing in the package.json.bak you harvested earlier.\n\n\nIf an XSS alert shows up but the challenge does not appear as solved on the Score Board, you might not have managed to put the exact attack string <iframe src=\"javascript:alert(xss)\"> into the database?"
+  },
+  "writeup": {
+    "file": "writeup/4-stars/server_side_xss_protection.md",
+    "content": "# Juice-Shop Write-up: Server-side XSS Protection\n\n## Challenge Overview\n**Title:** Server-side XSS Protection  \n**Category:** Cross-Site Scripting (XSS)  \n**Difficulty:** ⭐⭐⭐⭐ (4/6)  \n\nThe objective of this challenge is to perform a persisted XSS attack with `<iframe src=\"javascript:alert('xss')\">` by bypassing a server-side security mechanism.\n\n## Tools Used\n- **Web Browser:** For navigating the Juice Shop application and accessing developer tools.\n- **Burp Suite:** For intercepting and modifying HTTP requests to test for injection points.\n- **Text Editor:** For crafting and testing payloads.\n\n## Methodology and Solution\n\n### Step 1: Identifying the Vulnerable Input\nThe challenge involves finding an input field that reflects user input on the server-side. The complaint page is a good candidate for this test:\n1. **Navigate to Contact Page:** Go to `http://localhost:3000/#/complaints`.\n2. **Submit a Test Message:** Enter a test message and intercept the request using Burp Suite to analyze the parameters.\n\n### Step 2: Understanding Server-side Sanitization\nThe `package.json` file on the server, accessible at `http://localhost:3000/ftp/package.json`, reveals the use of the \"sanitize-html\" library version 1.4.2.\n\n### Step 3: Identifying Vulnerability in \"sanitize-html\"\nResearching the \"sanitize-html\" library, we found a vulnerability in issue #29 on GitHub (https://github.com/apostrophecms/sanitize-html/issues/29):\n- **Vulnerability Description:** Sanitization is not applied recursively, allowing certain masking attacks to bypass the sanitization process.\n- **Example from Issue:** \n  ```html\n  I am not harmless: <<img src=\"csrf-attack\"/>img src=\"csrf-attack\"/> \n  ```\n  is sanitized to:\n  ```html\n  I am not harmless: <img src=\"csrf-attack\"/>\n  ```\n\n### Step 4: Crafting the XSS Payload\nTo exploit this vulnerability, we need to construct a payload that leverages the incomplete sanitization:\n- **Payload:**\n  ```html\n  <<script>Foo</script>iframe src=\"javascript:alert('xss')\">\n  ```\n\n### Step 5: Injecting the Payload\n1. **Input Field:** Use the complaint form's message field to inject the payload.\n3. **Submit Payload:** Ensure the payload is submitted successfully.\n\n### Step 6: Verifying the XSS Execution\n1. **Navigate to Reflected Input:** Visit the page where the input is reflected (e.g., admin view of contact messages).\n2. **Observe Execution:** Verify if the alert box with `xss` appears, confirming the successful XSS attack.\n\n## Solution Explanation\nThe challenge was solved by exploiting a vulnerability in the \"sanitize-html\" library, which does not sanitize HTML recursively. By crafting a payload that takes advantage of this, we bypassed the sanitization and executed a persisted XSS attack.\n\n## Remediation\n- **Update Library:** Use an updated version of \"sanitize-html\" that addresses recursive sanitization.\n- **Input Validation and Sanitization:** Implement additional layers of input validation and sanitization to ensure all inputs are clean.\n- **Output Encoding:** Always encode user inputs when rendering them on the page to prevent XSS.\n\n"
+  },
+  "quick_solution": {
+    "exploit_type": "xss",
+    "payload": "<iframe src=\"javascript:alert('xss')\">",
+    "target_url": "/#/complaints",
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

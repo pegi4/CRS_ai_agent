@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 52,
+  "name": "Misplaced Signature File",
+  "value": 700,
+  "category": "Sensitive Data Exposure",
+  "description": "Access a misplaced <a href=\"https://github.com/Neo23x0/sigma\">SIEM signature</a> file. (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 52,
+      "cost": 0,
+      "content": "You need to trick a security mechanism into thinking that the file you want has a valid file type."
+    },
+    "hint_2": {
+      "id": 10052,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_access_a_misplaced_siem_signature_file"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_access_a_misplaced_siem_signature_file",
+    "section_id": "_access_a_misplaced_siem_signature_file",
+    "content": "Section '_access_a_misplaced_siem_signature_file' not found"
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

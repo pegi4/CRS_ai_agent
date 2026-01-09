@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 46,
+  "name": "Login Bender",
+  "value": 450,
+  "category": "Injection",
+  "description": "Log in with Bender's user account. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 3,
+  "hints": {
+    "hint_1": {
+      "id": 46,
+      "cost": 0,
+      "content": "If you know Bender's email address, try SQL Injection. Bender's password hash might not help you very much."
+    },
+    "hint_2": {
+      "id": 10046,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_log_in_with_benders_user_account"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_log_in_with_benders_user_account",
+    "section_id": "_log_in_with_benders_user_account",
+    "content": "Log in with Bender’s user account\n\nBender is a regular customer, but mostly hangs out in the Juice Shop to\ntroll it for its lack of alcoholic beverages.\n\n\n\n\nThe challenge description probably gave away what form you should attack.\n\n\nYou need to know (or smart-guess) Benderâs email address so you can launch a targeted attack.\n\n\nIn case you try some other approach than SQL Injection, you will notice that Benderâs password hash is not very useful."
+  },
+  "writeup": {
+    "file": "writeup/4-stars/login_bender.md",
+    "content": "# Juice-Shop Write-up: Reset Bender's Password\n\n## Challenge Overview\n\n**Title:** Reset Bender's Password  \n**Category:** Broken Authentication  \n**Difficulty:** ⭐⭐⭐⭐ (4/6)\n\nThis challenge ask us to reset the password for the user \"Bender\" using the \"Forgot Password\" mechanism by answering his security question correctly.\n\n## Tools Used\n\n- **Web Browser**: For accessing the Juice Shop web application and its password reset functionality.\n\n## Methodology and Solution\n\n### Step 1: Gathering Initial Information\n\n1. **Identifying User Details**:\n   - The email for Bender is identified as `bender@juice-sh.op`.\n   - Security question revealed: “Company you first work as adult”.\n\n### Step 2: Answering the Security Question\n\n2. **Initial Attempts**:\n   - Based on OSINT and known details from the \"Futurama\" series, Bender's original employment at \"Suicide Booth Incorporation\" was tried first, which did not succeed.\n\n### Step 3: OSINT and Cross-referencing Show Details\n\n3. **Finding the Correct Answer**:\n   - After re-evaluating the series details and additional OSINT, it was found that the nickname used for Bender's company in the series was “Stop’n’Drop”.\n   - Upon entering \"Stop'n'Drop\" as the answer to the security question, the password reset was successfully triggered.\n\n## Solution Explanation\n\nThe successful reset was achieved by using the known nickname of Bender's first employer from the \"Futurama\" series, demonstrating the potential security flaw in using easily guessable or widely known facts as security question answers.\n\n### Security Recommendations\n\n- **Use Strong Security Questions**: Avoid questions that can be answered through public or easily accessible information. Instead, use questions that have subjective or less predictable answers.\n- **Don't use Security Questions**: Best security practice is to not use security questions for ressettings password, but rather send an email to user to confirm that he want to change his password.\n- **Multi-Factor Authentication**: Implement multi-factor authentication (MFA) to strengthen the account recovery process, reducing reliance on security questions alone.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

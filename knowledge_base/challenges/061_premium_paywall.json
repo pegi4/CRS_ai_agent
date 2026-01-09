@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 61,
+  "name": "Premium Paywall",
+  "value": 1350,
+  "category": "Cryptographic Issues",
+  "description": "<i class=\"far fa-gem\"></i><i class=\"far fa-gem\"></i><i class=\"far fa-gem\"></i><i class=\"far fa-gem\"></i><i class=\"far fa-gem\"></i><!--IvLuRfBJYlmStf9XfL6ckJFngyd9LfV1JaaN/KRTPQPidTuJ7FR+D/nkWJUF+0xUF07CeCeqYfxq+OJVVa0gNbqgYkUNvn//UbE7e95C+6e+7GtdpqJ8mqm4WcPvUGIUxmGLTTAC2+G9UuFCD1DUjg==--> <a href=\"https://blockchain.info/address/1AbKfgvw9psQ41NbLi8kufDQTezwG8DRZm\" target=\"_blank\"><i class=\"fab fa-btc fa-sm\"></i> Unlock Premium Challenge</a> to access exclusive content. (Difficulty Level: 6)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 61,
+      "cost": 0,
+      "content": "You do not have to pay anything to unlock this challenge! Nonetheless, donations are very much appreciated."
+    },
+    "hint_2": {
+      "id": 10061,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/cryptographic-issues.html#_unlock_premium_challenge_to_access_exclusive_content"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/cryptographic-issues.html#_unlock_premium_challenge_to_access_exclusive_content",
+    "section_id": "_unlock_premium_challenge_to_access_exclusive_content",
+    "content": "Unlock Premium Challenge to access exclusive content\n\nThese days a lot of seemingly free software comes with hidden or\nfollow-up costs to use it to its full potential. For example: In\ncomputer games, letting players pay for Downloadable Content (DLC)\nafter they purchased a full-price game, has become the norm. Often this\nis okay, because the developers actually added something worth the\ncosts to their game. But just as often gamers are supposed to pay for\njust unlocking features that were already part of the original\nrelease.\n\n\nThis hacking challenge represents the latter kind of \"premium\" feature.\nIt only exists to rip you hackers off! Of course you should never\ntolerate such a business policy, let alone support it with your precious\nBitcoins!\n\n\nThat is why the actual challenge here is to unlock and solve the\n\"premium\" challenge bypassing the paywall in front of it.\n\n\n\n\nYou do not have to pay anything to unlock this challenge! Nonetheless, donations are very much appreciated.\n\n\nThere is no inappropriate, self-written or misconfigured cryptographic library to be exploited here.\n\n\nHow much protection does a sturdy top-quality door lock add to your house if you put the key under the door mat? Or hide the key in the nearby plant pot? Or tape the key to the underside of the mailbox?\n\n\nOnce more: You do not have to pay anything to unlock this challenge!\n\n\n\n\n\n\nSide note: The Bitcoin address behind the taunting Unlock button is\nactually a valid address of the author. So, if you’d like to donate a\nsmall amount for the ongoing maintenance and development of OWASP\nJuice Shop â feel free to actually use it! More on\ndonations in part 3 of this book."
+  },
+  "writeup": {
+    "file": "writeup/6-stars/premium_paywall.md",
+    "content": "# Juice-Shop Write-up: Unlock Premium Challenge\n\n## Challenge Overview\n\n**Title:** Unlock Premium Challenge  \n**Category:** Cryptographic Issues  \n**Difficulty:** ⭐⭐⭐⭐⭐⭐ (6/6)\n\nThis challenge requires finding and using a key to access a locked section of the OWASP Juice Shop that simulates a \"premium content\" paywall typically found in applications and games. The goal is to unlock this section without making any actual payments.\n\n## Tools Used\n\n- **Web Browser**: Used to navigate the Juice Shop and download files.\n- **Encryption Key Directory**: Accessed to retrieve the necessary decryption key.\n- **OpenSSL**: Used for decryption of encrypted strings.\n\n## Methodology and Solution\n\n### Step 1: Finding the Encryption Key\n\nAs already mentionned in previous challenge, by analyzing the site with goBustery, I located an encryption keys directory:\n```\nhttp://127.0.0.1:3000/encryptionkeys\n```\nThis directory listed a file named `premium.key`, which was promptly downloaded.\n\n<img src=\"../assets/difficulty6/premium_paywall_2.png\" alt=\"key folder\" width=\"500px\">\n\n### Step 2: Analyzing the Key\n\nScreenshot of the inside of the file : \n\n<img src=\"../assets/difficulty6/premium_paywall_3.png\" alt=\"key file\" width=\"500px\">\n\nThe content of `premium.key` seemed to be a hexadecimal string, likely used as an encryption key:\n\n```\n1337133713371337.EA99A61D92D2955B1E9285B55BF2AD42\n```\n\nThis suggested its use in an AES-128 encryption scheme.\n\n**Note:** You can retrieve this file from the files folder inside this github repository to save you some time.\n\n### Step 3: Discovering the Encrypted Data\n\nThe challenge hinted at bypassing a payment mechanism, which led me to search for hidden comments or scripts in the application that might contain encrypted data that I can decrypt with the key that we juste obtained. Initially, \n\n### Step 4: Manual Search and OWASP Guide Check\n\nI failed to find any encrypted strings directly in the site’s accessible source code. Upon reviewing the OWASP Juice Shop guide for solutions, I learned about an encrypted comment that was supposed to exist in the source code but didn't appear at the time when I've done this challenge.:\n```\n<!--IvLuRfBJYlmStf9XfL6ckJFngyd9LfV1JaaN/KRTPQPidTuJ7FR+D/nkWJUF+0xUF07CeCeqYfxq+OJVVa0gNbqgYkUNvn//UbE7e95C+6e+7GtdpqJ8mqm4WcPvUGIUxmGLTTAC2+G9UuFCD1DUjg==-->\n```\n\n### Step 5: Decrypting the Hidden URL\n\nUsing the AES key from `premium.key` and OpenSSL, I decrypted the above base64-encoded string:\n```bash\necho \"IvLuRfBJYlmStf9XfL6ckJFngyd9LfV1JaaN/KRTPQPidTuJ7FR+D/nkWJUF+0xUF07CeCeqYfxq+OJVVa0gNbqgYkUNvn//UbE7e95C+6e+7GtdpqJ8mqm4WcPvUGIUxmGLTTAC2+G9UuFCD1DUjg==\" | openssl enc -d -aes-256-cbc -K EA99A61D92D2955B1E9285B55BF2AD42 –iv 337133713371337 -a –A\n```\nThis revealed a URL hidden behind the paywall:\n```\nhttp://localhost:3000/this/page/is/hidden/behind/an/incredibly/high/paywall/that/could/only/be/unlocked/by/sending/1btc/to/us\n```\n\n### Step 6: Accessing the Hidden Content\n\nNavigating to the decrypted URL granted access to the premium content section of the Juice Shop, bypassing the payment mechanism entirely and solving the challenge.\n\n## Solution Explanation\n\nThe challenge was addressed by decrypting an encrypted URL using a key found in the server's exposed file directory. This method circumvented the simulated paywall, illustrating the risk of leaving sensitive keys accessible and the importance of securing payment-related features.\n\n## Remediation\n\n- **Secure Key Storage**: Never store encryption keys openly accessible directories or embed them within client-side code.\n- **Access Control**: Implement strict access control measures to prevent unauthorized access to sensitive directories and files.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "access_control",
+    "payload": ", which was promptly downloaded.\n\n<img src=\"../assets/difficulty6/premium_paywall_2.png\" alt=\"key folder\" width=\"500px\">\n\n### Step 2: Analyzing the Key\n\nScreenshot of the inside of the file : \n\n<img src=\"../assets/difficulty6/premium_paywall_3.png\" alt=\"key file\" width=\"500px\">\n\nThe content of ",
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

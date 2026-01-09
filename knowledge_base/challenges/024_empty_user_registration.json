@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 24,
+  "name": "Empty User Registration",
+  "value": 250,
+  "category": "Improper Input Validation",
+  "description": "Register a user with an empty email and password. (Difficulty Level: 2)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 24,
+      "cost": 0,
+      "content": "Consider intercepting and playing with the request payload."
+    },
+    "hint_2": {
+      "id": 10024,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_register_a_user_account_with_an_empty_email_and_password"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_register_a_user_account_with_an_empty_email_and_password",
+    "section_id": "_register_a_user_account_with_an_empty_email_and_password",
+    "content": "Section '_register_a_user_account_with_an_empty_email_and_password' not found"
+  },
+  "writeup": {
+    "file": "writeup/2-stars/empty_user_registration.md",
+    "content": "# Juice-Shop Write-up: Empty User Registration\n\n## Challenge Overview\n\n**Title:** Empty User Registration\\\n**Category:** Improper Input Validation\\\n**Difficulty:** ⭐⭐ (2/6)\n\nThe \"Empty User Registration\" challenge requires to exploit vulnerabilities related to improper input validation by registering a user with no email and password. This challenge tests the robustness of the application's user input validation mechanisms.\n\n## Tools Used\n\n- **Web Browser**: For interacting with the registration interface.\n- **Burp Suite**: Used to intercept and modify HTTP requests.\n\n## Methodology and Solution\n\n### Challenge Setup\n\nWe are tasked with creating an account but must find a way to bypass the normal validation checks that prevent registering with empty credentials.\n\n<img src=\"../assets/difficulty2/empty_user_registration_1.png\" alt=\"normal user registration\" width=\"500px\">\n\n### Steps Taken to Solve the Challenge\n\n1. **Intercept the Registration Request**:\n   - Using Burp Suite, the registration request was intercepted during a normal registration attempt. This captured the POST request sent to `/api/Users/`.\n\n   <img src=\"../assets/difficulty2/empty_user_registration_2.png\" alt=\"request\" width=\"500px\">\n\n2. **Modify the Request Payload**:\n   - Initially, attempts were made to set the `email` and `password` fields to empty strings (\"\") or `null` values, which resulted in a \"Bad Request\" error or undesired normal user creation, respectively.\n   - The breakthrough came when these fields were completely removed from the JSON payload. Instead of setting the fields to an empty string or `null`, the entire key-value pairs for `email` and `password` were deleted from the request.\n\n3. **Submit the Modified Request**:\n   - After removing the `email` and `password` entries entirely from the JSON payload, the modified request was forwarded. This resulted in the server processing the request without these fields, leading to the creation of a user with no email and password.\n\n   <img src=\"../assets/difficulty2/empty_user_registration_3.png\" alt=\"request\" width=\"500px\">\n\n### Solution Explanation\n\nThe challenge was solved by identifying a flaw in the server's input validation process where the absence of key fields (`email` and `password`) was not adequately checked. By removing these fields entirely from the POST data, the application failed to enforce input validation rules that should have rejected such requests.\n\n## Remediation\n\nTo prevent such vulnerabilities in real applications, the following measures should be implemented:\n\n- **Strict Input Validation**: Ensure that all necessary fields are validated both in terms of existence and content. Requests lacking essential data should be outright rejected.\n- **Mandatory Field Checks**: Backend logic should include mandatory checks to verify that all required data fields are present and non-empty before processing.\n- **Use Schema Validation**: Implement schema validation for incoming data, which can automatically enforce rules about data presence, type, and format.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 30,
+  "name": "Forged Coupon",
+  "value": 1350,
+  "category": "Cryptographic Issues",
+  "description": "Forge a coupon code that gives you a discount of at least 80%. (Difficulty Level: 6)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 30,
+      "cost": 0,
+      "content": "Try either a) a knowledgeable brute force attack or b) reverse engineering or c) some research in the cloud."
+    },
+    "hint_2": {
+      "id": 10030,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/cryptographic-issues.html#_forge_a_coupon_code_that_gives_you_a_discount_of_at_least_80"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/cryptographic-issues.html#_forge_a_coupon_code_that_gives_you_a_discount_of_at_least_80",
+    "section_id": "_forge_a_coupon_code_that_gives_you_a_discount_of_at_least_80",
+    "content": "Forge a coupon code that gives you a discount of at least 80%\n\nThis is probably one of the hardest challenges in the OWASP Juice Shop.\nAs you learned during the \"happy path\" tour, the\nweb shop offers a Coupon field to get a discount on your entire order\nduring checkout. The challenge is to get a discount of at least 80% on\nan order. As no coupons with this high a discount are published, it is\nup to you to forge your own.\n\n\n\n\nTry either a) a knowledgeable brute force attack or b) reverse engineering or c) some research in the cloud.\n\n\nOne viable solution would be to reverse-engineer how coupon codes are generated and craft your own 80% coupon by using the same (or at least similar) implementation.\n\n\nAnother possible solution might be harvesting as many previous coupon as possible and look for patterns that might give you a leverage for a brute force attack.\n\n\nIf all else fails, you could still try to blindly brute force the coupon code field before checkout."
+  },
+  "writeup": {
+    "file": "writeup/6-stars/forged_coupon.md",
+    "content": "# Juice-Shop Write-up: Forged Coupon\n\n## Challenge Overview\n\n**Title:** Forged Coupon  \n**Category:** Cryptography  \n**Difficulty:** ⭐⭐⭐⭐⭐⭐ (6/6)\n\nThis challenge tasks us to perform some reverse-engineering to find the algorithm used to create discount coupons and subsequently forge a valid coupon for use within the Juice Shop application.\n\n## Tools Used\n\n- **Web Browser:** For interaction with the Juice Shop.\n- **CyberChef:** Used for entropy analysis to evaluate the randomness of the coupons.\n- **Cryptii:** Online encoder/decoder used to confirm the encoding method of the coupons.\n\n## Methodology and Solution\n\n### Step 1: Analyzing Existing Coupons\n\nInitially, I started the challenge by examining a list of existing coupons retrieved from a previous challenge, which hinted at the use of cryptographic methods:\n\n```\nn<MibgC7sn\nmNYS#gC7sn\no*IVigC7sn\nk#pDlgC7sn\no*I]pgC7sn\nn(XRvgC7sn\nn(XLtgC7sn\nk#*AfgC7sn\nq:<IqgC7sn\npEw8ogC7sn\npes[BgC7sn\n```\n\nMy idea was to retrieve a pattern to reproduce them, or decode them to understand how they work.\n\n### Step 2: Identifying the Encoding Library\n\nSo, since I hypothesis that there is an algorithm that create theses coupons, I started to use online crypto detector to find which algorithm is used. I didn't find something, which mean that it's maybe a custom algorithm, or a not very common one. \n\nKnowing that, I started to review the `package.json` file, previously obtained from the FTP server, for any libraries related to cryptography or encoding. After analyzing one by one every packages, I identified the Z85 encoding library as a potential candidate due to its description on npm :\n\n<img src=\"../assets/difficulty6/forged_coupon_4.png\" alt=\"npm package z85\" width=\"500px\">\n\n### Step 3: Decoding Coupons\n\nUsed the Cryptii online tool to decode the coupons with the Z85 algorithm, which revealed a consistent format `{3 letters of MONTH}{2 digits of YEAR}-{DISCOUNT PERCENTAGE}`.\n\n<img src=\"../assets/difficulty6/forged_coupon_5.png\" alt=\"decrypting coupons\" width=\"500px\">\n\n### Step 4: Generating Forged Coupon\n\nGenerated a new coupon code for the current date with a desired discount percentage using the same Z85 encoding:\n\n- **Original Input:** `MAY24-80`\n- **Encoded Output:** `o*I]li4$`\n\n### Step 5: Testing the Forged Coupon\n\nApplied the newly forged coupon in a transaction within the Juice Shop. The system validated the coupon successfully, demonstrating that the forged coupon was indistinguishable from legitimate coupons.\n\n<img src=\"../assets/difficulty4/ephemeral_accountant_2.png\" alt=\"decrypting coupons\" width=\"500px\">\n\n## Solution Explanation\n\nThe use of a predictable and reversible encoding method (Z85) without additional checks or obfuscations allowed for the straightforward creation of valid coupons.\n\n## Remediation\n\n- **Use Secure Randomization:** Ensure that coupon codes are generated using a cryptographically secure method that cannot be easily predicted or reversed.\n- **Limit Coupon Code Visibility:** Restrict the exposure of coupon algorithms or libraries in client-accessible files like `package.json` to avoid giving attackers hints about backend processes."
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": "\nn<MibgC7sn\nmNYS#gC7sn\no*IVigC7sn\nk#pDlgC7sn\no*I]pgC7sn\nn(XRvgC7sn\nn(XLtgC7sn\nk#*AfgC7sn\nq:<IqgC7sn\npEw8ogC7sn\npes[BgC7sn\n",
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

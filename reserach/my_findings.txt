@@ -1,0 +1,29 @@
+So this is what i find and figure it out until now...
+
+So the main platofrm where i need to sumbmit the flags for the CTF challangees is on this url: http://10.1.1.20:8000/
+
+the platform where i need to submit the flags is https://ctfd.io/
+
+on this platform i needed to create an account to be able to submit the flags.
+
+there are challange, and each challange looks like that:
+and example:
+Web3 Sandbox
+100
+Find an accidentally deployed code sandbox for writing smart contracts on the fly. (Difficulty Level: 1)
+
+Those hints we get for 0 pts.
+
+Unlock Hint for 0 points
+It is just as easy as finding the Score Board.
+
+Unlock Hint for 0 points
+https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-access-control.html#_find_an_accidentally_deployed_code_sandbox
+
+so as you see now, every hint is available on the https://pwning.owasp-juice.shop/
+
+I want to index this website...i try to did this with cursor IDE docs indexing tool but it didn't work...i think i need to use some other tool to index this website or just save all insutrction links or text from this website in order that we can pass context into the agents.
+
+I was thinking about designing a systme where I manually submit the flags. So the solutin from agents will be saved in some .csv or something like that from where i just copy paste them into the platform for submitting the flags.
+
+I want to disguss further about this entire arhitecture and design of the system and how will everthing work together.

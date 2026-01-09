@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 82,
+  "name": "Upload Size",
+  "value": 450,
+  "category": "Improper Input Validation",
+  "description": "Upload a file larger than 100 kB. (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 82,
+      "cost": 0,
+      "content": "You can attach a small file to the \"Complaint\" form. Investigate how this upload actually works."
+    },
+    "hint_2": {
+      "id": 10082,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_upload_a_file_larger_than_100_kb"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_upload_a_file_larger_than_100_kb",
+    "section_id": "_upload_a_file_larger_than_100_kb",
+    "content": "Upload a file larger than 100 kB\n\nThe Juice Shop offers its customers the chance to complain about an\norder that left them unsatisfied. One of the juice bottles might have\nleaked during transport or maybe the shipment was just two weeks late.\nTo prove their claim, customers are supposed to attach their order\nconfirmation document to the online complaint. To prevent abuse of this\nfunctionality, the application only allows file uploads of 100 kB or\nless.\n\n\n\n\nYou can attach a small file to the \"Complaint\" form. Investigate how this upload actually works.\n\n\nFirst you should try to understand how the file upload is actually handled on the client and server side.\n\n\nWith this understanding you need to find a \"weak spot\" in the right place and have to craft an exploit for it."
+  },
+  "writeup": {
+    "file": "writeup/3-stars/upload_size.md",
+    "content": "# Juice-Shop Write-up: Upload Size\n\n## Challenge Overview\n\n**Title:** Upload Size\\\n**Category:** Improper Input Validation\\\n**Difficulty:** ⭐⭐⭐ (3/6)\n\nThe \"Upload Size\" challenge requires uploading a file larger than 100 KB, which is beyond the size limit enforced by the application's client-side validation.\n\n## Tools Used\n\n- **Web Browser**: For navigating the web application and manipulating file uploads.\n- **Burp Suite**: To intercept, modify, and resend HTTP requests to bypass client-side restrictions.\n\n## Methodology and Solution\n\n### Initial Attempt\n\n1. **Testing File Upload**:\n   - Attempt to upload a file larger than 100 KB directly through the profile image upload functionality.\n\n   <img src=\"../assets/difficulty3/upload_size_1.png\" alt=\"large file\" width=\"500px\">\n\n   - Encounter an error: `MulterError: File too large`, indicating server-side enforcement of the file size limit.\n\n   <img src=\"../assets/difficulty3/upload_size_2.png\" alt=\"error file too large\" width=\"500px\">\n\n### Analyzing the Application\n\n2. **Exploring Alternative Upload Points**:\n   - Redirect focus to the complaint page as hinted, where file uploads are also supported.\n   - Discover that this page only superficially restricts file sizes through client-side JavaScript, making it a potential vector for bypassing the restriction.\n\n### Crafting the Payload\n\n3. **Creating an Edge Case File**:\n   - Generate a file just under the 100 KB limit using the linux command: `base64 /dev/urandom | head -c 99900 > random.pdf`.\n\n### Exploiting the Server-Side Check\n\n4. **Modifying the Request**:\n   - Upload the `random.pdf` and intercept the HTTP request using Burp Suite.\n\n   <img src=\"../assets/difficulty3/upload_size_3.png\" alt=\"request of upload\" width=\"500px\">\n\n   - Modify the intercepted request by duplicating the content within the file payload to push the size over 100 KB.\n\n   <img src=\"../assets/difficulty3/upload_size_4.png\" alt=\"modified request of upload\" width=\"500px\">\n\n### Bypassing the Size Limit\n\n5. **Resend the Modified Request**:\n   - Send the modified request with the now larger file size.\n   - Successfully bypass the server-side file size check, as indicated by the successful upload response from the server.\n\n### Solution Explanation\n\nThe challenge was resolved by exploiting a weakness in the server's file size checking mechanism, where only initial file sizes are validated client-side, and server-side checks can be bypassed through request modification. This highlights a common security oversight where server-side validations do not robustly re-check parameters that could be tampered with after client-side checks.\n\n## Remediation\n\nTo prevent such vulnerabilities in real-world applications:\n\n- **Implement Robust Server-Side Validation**: Ensure that all input validations, including file sizes, are re-checked on the server after being submitted.\n- **Limit Input Modification**: Use multipart/form-data parsing libraries that strictly enforce total payload sizes, rather than relying on client-side enforcement.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

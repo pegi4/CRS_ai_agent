@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 90,
+  "name": "XXE Data Access",
+  "value": 450,
+  "category": "XXE",
+  "description": "Retrieve the content of <code>C:\\Windows\\system.ini</code> or <code>/etc/passwd</code> from the server. <em>(This challenge is <strong>potentially harmful</strong> on Heroku!)</em> (Difficulty Level: 3)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 90,
+      "cost": 0,
+      "content": "The leverage point for this challenge is the deprecated B2B interface."
+    },
+    "hint_2": {
+      "id": 10090,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/xxe.html#_retrieve_the_content_of_cwindowssystemini_or_etcpasswd_from_the_server"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/xxe.html#_retrieve_the_content_of_cwindowssystemini_or_etcpasswd_from_the_server",
+    "section_id": "_retrieve_the_content_of_cwindowssystemini_or_etcpasswd_from_the_server",
+    "content": "Section '_retrieve_the_content_of_cwindowssystemini_or_etcpasswd_from_the_server' not found"
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

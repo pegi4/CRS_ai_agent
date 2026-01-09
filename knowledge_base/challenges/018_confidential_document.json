@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 18,
+  "name": "Confidential Document",
+  "value": 100,
+  "category": "Sensitive Data Exposure",
+  "description": "Access a confidential document. (Difficulty Level: 1)",
+  "solved_by_me": false,
+  "solves": 3,
+  "hints": {
+    "hint_1": {
+      "id": 18,
+      "cost": 0,
+      "content": "Analyze and tamper with links in the application that deliver a file directly."
+    },
+    "hint_2": {
+      "id": 10018,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_access_a_confidential_document"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_access_a_confidential_document",
+    "section_id": "_access_a_confidential_document",
+    "content": "Access a confidential document\n\nSomewhere in the application you can find a file that contains sensitive\ninformation about some - potentially hostile - takeovers the Juice Shop\ntop management has planned.\n\n\n\n\nAnalyze and tamper with links in the application that deliver a file directly.\n\n\nThe file you are looking for is not protected in any way. Once you found it you can also access it."
+  },
+  "writeup": {
+    "file": "writeup/1-star/confidential_document.md",
+    "content": "# Juice-Shop Write-up: Confidential Document Challenge\n\n## Challenge Overview\n\n**Title:** Confidential Document\\\n**Category:** Sensitive Data Exposure\\\n**Difficulty:** ⭐ (1/6)\n\nThe challenge involves accessing and retrieving a confidential document named `acquisition.md` from an FTP server. This challenge highlights issues related to sensitive data exposure due to improper access control configurations.\n\n## Tools Used\n\n- Web browser\n\n## Methodology and Solution\n\nTo complete the challenge, the following steps were taken:\n\n1. **Access the FTP Server**: Navigated to the FTP server hosted at `127.0.0.1:3000/ftp` using a web browser.\n2. **Identify the Target File**: Located the file `acquisition.md` among the list of files on the server. This file was identified based on its name suggesting it might contain information about company acquisitions, typically a confidential topic.\n3. **Download and Review the File**: Downloaded the `acquisition.md` file from the server and opened it to confirm it contains confidential information about planned acquisitions of other companies.\n4. **Analyze the Content**: The document explicitly stated it was confidential and should not be distributed, containing strategic business plans that could impact stock market performance.\n\n<img src=\"../assets/difficulty1/confidential_document_1.png\" alt=\"confidential\" width=\"500px\">\n\n## Solution Explanation\n\nThe retrieval of the `acquisition.md` file demonstrates a failure to secure sensitive documents adequately. The file was stored on a publicly accessible FTP server without proper restrictions, leading to unauthorized access.\n\n## Remediation\n\nThe challenge hints at a remediation strategy that would prevent similar leaks in a real-world scenario. Recommendations include:\n\n- **Restrict Access**: Implement strict access controls on directories containing sensitive information. Use authentication mechanisms to ensure only authorized users can access such directories.\n- **Remove Sensitive Files from Public Access**: Audit the server to ensure no sensitive files are stored in publicly accessible locations.\n- **Server Configuration**: Modify the server's configuration to prevent the serving of files outside intended public content. The suggested code modification:\n  ```javascript\n  app.use('/ftp', serveIndexMiddleware, serveIndex('ftp', { icons: true })),\n  app.use('/ftp(?!/quarantine)/:file', fileServer()),\n  app.use('/ftp/quarantine/:file', quarantineServer())\n  ```\n  The intention here is to serve only static content that does not include sensitive business documents.\n- **Regular Audits and Monitoring**: Regularly audit server contents and access logs to detect and respond to unauthorized access attempts.\n\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

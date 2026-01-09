@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 100,
+  "name": "Meta Geo Stalking",
+  "value": 250,
+  "category": "Sensitive Data Exposure",
+  "description": "Determine the answer to John's security question by looking at an upload of him to the Photo Wall and use it to reset his password via the <a href=\"/#/forgot-password\">Forgot Password</a> mechanism. (Difficulty Level: 2)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 100,
+      "cost": 0,
+      "content": "Take a look at the meta data of the corresponding photo."
+    },
+    "hint_2": {
+      "id": 10100,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_determine_the_answer_to_johns_security_question"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_determine_the_answer_to_johns_security_question",
+    "section_id": "_determine_the_answer_to_johns_security_question",
+    "content": "Determine the answer to John’s security question\n\nWho would have guessed that a simple walk in the park could lead to an\naccount compromise. People these days are not careful with what they\npost online and are not aware of the possible consequences it can have\nwhen people exploit that.\n\n\n\n\nTake a look at the meta data of the corresponding photo.\n\n\nMake use of tools that can inspect the metadata of images.\n\n\nUse this information to answer the security question of the John, who enjoys hiking in the park."
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

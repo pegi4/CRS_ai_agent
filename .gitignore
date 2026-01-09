@@ -1,0 +1,32 @@
+.venv/
+.env
+.env.*
+.vscode/
+.idea/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+knowledge_base/pwning_cache/
+# Editor backup files
+*~
+# System generated files
+.sass-cache/
+npm-debug.log*
+node_modules/
+dist/
+build/
+coverage/
+.eggs/
+.mypy_cache/
+.tox/
+# VSCode workspace files
+*.code-workspace

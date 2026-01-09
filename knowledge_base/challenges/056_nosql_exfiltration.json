@@ -1,0 +1,34 @@
+{
+  "ctfd_id": 56,
+  "name": "NoSQL Exfiltration",
+  "value": 1000,
+  "category": "Injection",
+  "description": "All your orders are belong to us! Even the ones which don't. <em>(This challenge is <strong>potentially harmful</strong> on Heroku!)</em> (Difficulty Level: 5)",
+  "solved_by_me": false,
+  "solves": 1,
+  "hints": {
+    "hint_1": {
+      "id": 56,
+      "cost": 0,
+      "content": "Take a close look on how the $where query operator works in MongoDB."
+    },
+    "hint_2": {
+      "id": 10056,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_all_your_orders_are_belong_to_us"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/injection.html#_all_your_orders_are_belong_to_us",
+    "section_id": "_all_your_orders_are_belong_to_us",
+    "content": "All your orders are belong to us\n\nThis challenge is about retrieving all user’s order data from the NoSQL\nDB in a single data extraction using an Injection attack.\n\n\n\n\nTake a close look on how the $where query operator works in MongoDB.\n\n\nThis challenge requires a classic Injection attack.\n\n\nFind an API endpoint with the intent of delivering a single order to the user and work with that.\n\n\nReading up on how MongoDB queries work is really helpful here."
+  },
+  "writeup": {
+    "file": null,
+    "content": ""
+  },
+  "quick_solution": {},
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

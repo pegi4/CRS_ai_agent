@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 2,
+  "name": "Access Log",
+  "value": 700,
+  "category": "Sensitive Data Exposure",
+  "description": "Gain access to any access log file of the server. (Difficulty Level: 4)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 2,
+      "cost": 0,
+      "content": "Who would want a server access log to be accessible through a web application?"
+    },
+    "hint_2": {
+      "id": 10002,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_gain_access_to_any_access_log_file_of_the_server"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/sensitive-data-exposure.html#_gain_access_to_any_access_log_file_of_the_server",
+    "section_id": "_gain_access_to_any_access_log_file_of_the_server",
+    "content": "Section '_gain_access_to_any_access_log_file_of_the_server' not found"
+  },
+  "writeup": {
+    "file": "writeup/4-stars/access_log.md",
+    "content": "# Juice-Shop Write-up: Access Log\n\n## Challenge Overview\n\n**Title:** Access Log\\\n**Category:** Sensitive Data Exposure\\\n**Difficulty:** ⭐⭐⭐⭐ (4/6)\n\nThis challenge tasked us with gaining access to any of the server's access log files.\n\n## Tools Used\n\n- **Browser**: Used to navigate the Juice-Shop application and attempt various URLs to find the logs.\n- **Text Editor**: For analyzing URLs and formulating strategies to access hidden files.\n\n## Methodology and Solution\n\n### Step 1: Initial Exploration\n\n1. **Initial Attempts**:\n   - Began by trying to locate the log files through commonly known SIEM endpoints and directory traversal methods. Initial efforts included trying to access well-known SIEM tool endpoints (such as Splunk's standard paths) directly through the browser but were met with HTTP errors or blank pages.\n\n   <img src=\"../assets/difficulty4/access_log_1.png\" alt=\"error in path\" width=\"500px\">\n\n### Step 2: Understanding Application Structure\n\n2. **Exploration Through Application**:\n   - Investigated various parts of the application to understand its structure better and hypothesized that sensitive data like access logs might be exposed through less secure or overlooked parts of the application.\n\n### Step 3: Gaining Elevated Access\n\n3. **Utilizing Elevated Access**:\n   - After gaining access to a support user account through a previous 6-stars level challenge (Login Support), re-evaluated available options for access paths that might be relevant to a support user.\n\n### Step 4: Finding the Log Access Path\n\n4. **Discovery of Log Access**:\n   - Accessed the URL `127.0.0.1:3000/support/logs` directly from the browser, which was a new path deduced based on the role and possible needs of a support user within the application. This method of guessing the url was highly encourage by hints of the challenge.\n\n### Step 5: Accessing and Downloading Logs\n\n5. **Downloading Logs**:\n   - Found and downloaded the logs listed on the `/support/logs` page. This confirmed that the correct log files were exposed and accessible, validating the challenge.\n\n   <img src=\"../assets/difficulty4/access_log_2.png\" alt=\"log page\" width=\"500px\">\n\n## Solution Explanation\n\nThe specific URL to the logs was not directly linked or indicated from the main user interface and required speculative access based on our new role capabilities.\n\n### Security Recommendations\n\n- **Restrict Sensitive Directory Access**: Ensure that directories containing sensitive information like logs are not accessible via simple URL changes or without appropriate authentication and authorization checks.\n- **Role-Based Access Controls**: Implement robust access control mechanisms that restrict access to sensitive functionalities based on user roles.\n"
+  },
+  "quick_solution": {
+    "exploit_type": "access_control",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

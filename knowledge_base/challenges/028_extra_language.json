@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 28,
+  "name": "Extra Language",
+  "value": 1000,
+  "category": "Broken Anti Automation",
+  "description": "Retrieve the language file that never made it into production. (Difficulty Level: 5)",
+  "solved_by_me": false,
+  "solves": 0,
+  "hints": {
+    "hint_1": {
+      "id": 28,
+      "cost": 0,
+      "content": "Brute force is not the only option for this challenge, but a perfectly viable one."
+    },
+    "hint_2": {
+      "id": 10028,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-anti-automation.html#_retrieve_the_language_file_that_never_made_it_into_production"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/broken-anti-automation.html#_retrieve_the_language_file_that_never_made_it_into_production",
+    "section_id": "_retrieve_the_language_file_that_never_made_it_into_production",
+    "content": "Retrieve the language file that never made it into production\n\nA project is internationalized when all of the project’s materials and\ndeliverables are consumable by an international audience. This can\ninvolve translation of materials into different languages, and the\ndistribution of project deliverables into different countries.[3]\n\n\n\n\nFollowing this requirement OWASP sets for all its projects, the Juice\nShop’s user interface is available in different languages. One extra\nlanguage is actually available that you will not find in the selection\nmenu.\n\n\n\n\n\n\n\n\n\nFirst you should find out how the languages are technically changed in the user interface.\n\n\nGuessing will most definitely not work in this challenge.\n\n\nBrute force is not the only option for this challenge, but a perfectly viable one.\n\n\nInvestigate online what languages are actually available.\n\n\n\n\n\n\nA brute force attack can manifest itself in many different ways, but\nprimarily consists in an attacker configuring predetermined values,\nmaking requests to a server using those values, and then analyzing the\nresponse. For the sake of efficiency, an attacker may use a dictionary\nattack (with or without mutations) or a traditional brute-force attack\n(with given classes of characters e.g.: alphanumerical, special, case\n(in)sensitive). Considering a given method, number of tries,\nefficiency of the system which conducts the attack, and estimated\nefficiency of the system which is attacked the attacker is able to\ncalculate approximately how long it will take to submit all chosen\npredetermined values.[4]"
+  },
+  "writeup": {
+    "file": "writeup/5-stars/extra_language.md",
+    "content": "# Juice-Shop Write-up: Extra Languages\n\n## Challenge Overview\n\n**Title:** Extra Languages  \n**Category:** Localization  \n**Difficulty:** ⭐⭐⭐⭐⭐ (5/6)\n\nThis challenge involves exploiting the language selection feature to access a hidden or unsupported language setting in the Juice Shop application.\n\n## Tools Used\n\n- **Web Browser:** Used to interact with the language selection feature and send HTTP requests.\n- **Burp Suite:** To intercept network requests and analyze responses.\n\n## Methodology and Solution\n\n### Step 1: Analyzing the Language Change Request\n\n- Upon changing the language through the user interface, a network request is captured indicating that the application retrieves language files based on two components:\n\n1. **Language Code (ISO 639-1):** A two-letter code representing the language (e.g., `fr` for French, `en` for English).\n2. **Country Code (ISO 3166-1 alpha-2):** A two-letter code representing the country (e.g., `FR` for France, `US` for the United States).\n\n- The URL format observed was:\n```\n/assets/i18n/{language_code}_{COUNTRY_CODE}.json\n```\n\n- Here is the network request : \n\n<img src=\"../assets/difficulty5/extra_language_1.png\" alt=\"request when changing languages\" width=\"500px\">\n\n### Step 2: Exploring Available Languages\n\n- I used the official page of the project to search section related to langages development, as suggested in the hint. I find this particular section into the companion guide : \n\n<img src=\"../assets/difficulty5/extra_language_2.png\" alt=\"screenshot from companion guide that give us the link of Crowdin project\" width=\"500px\">\n\n- We can see that everyone is able to contribute via a Crowdin project.\n\n### Step 3: Hypothesis and Research\n\nWith a hypothesis that there might be easter eggs or hidden languages, research was directed towards unusual or fictitious languages that could be included by developers for fun or testing. To avoid to have to check every langages, I filtered Crowdin page by langs that are at the most earlier stage of development.\n\n### Step 4: Discovery in Documentation\n\nI made the discovery of \"Klingon,\" a fictional language from the \"Star Trek\" universe, coded as `tlh_AA`.\n\n<img src=\"../assets/difficulty5/extra_language_3.png\" alt=\"fictional language\" width=\"500px\">\n\n### Step 5: Successful Injection of the Language Code\n\nUsing the discovered language code:\n```\ntlh_AA\n```\nThe application responded positively by loading a new language file, which was not listed or supported officially within the user interface. This confirmed the successful exploitation of the language handling feature to access a hidden setting.\n\n## Solution Explanation\n\nThe key to solving this challenge was understanding how the application constructs the path for language files and then leveraging documentation and additional resources to hypothesize about possible hidden features. By correctly guessing and injecting the fictitious language code, the hidden language was successfully activated.\n\n\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": "\n\n- Here is the network request : \n\n<img src=\"../assets/difficulty5/extra_language_1.png\" alt=\"request when changing languages\" width=\"500px\">\n\n### Step 2: Exploring Available Languages\n\n- I used the official page of the project to search section related to langages development, as suggested in the hint. I find this particular section into the companion guide : \n\n<img src=\"../assets/difficulty5/extra_language_2.png\" alt=\"screenshot from companion guide that give us the link of Crowdin project\" width=\"500px\">\n\n- We can see that everyone is able to contribute via a Crowdin project.\n\n### Step 3: Hypothesis and Research\n\nWith a hypothesis that there might be easter eggs or hidden languages, research was directed towards unusual or fictitious languages that could be included by developers for fun or testing. To avoid to have to check every langages, I filtered Crowdin page by langs that are at the most earlier stage of development.\n\n### Step 4: Discovery in Documentation\n\nI made the discovery of \"Klingon,\" a fictional language from the \"Star Trek\" universe, coded as ",
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}

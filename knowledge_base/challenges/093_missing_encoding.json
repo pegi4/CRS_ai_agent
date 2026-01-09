@@ -1,0 +1,39 @@
+{
+  "ctfd_id": 93,
+  "name": "Missing Encoding",
+  "value": 100,
+  "category": "Improper Input Validation",
+  "description": "Retrieve the photo of Bjoern's cat in \"melee combat-mode\". (Difficulty Level: 1)",
+  "solved_by_me": false,
+  "solves": 1,
+  "hints": {
+    "hint_1": {
+      "id": 93,
+      "cost": 0,
+      "content": "Check the Photo Wall for an image that could not be loaded correctly."
+    },
+    "hint_2": {
+      "id": 10093,
+      "cost": 0,
+      "content": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_retrieve_the_photo_of_bjoerns_cat_in_melee_combat_mode"
+    }
+  },
+  "pwning_section": {
+    "url": "https://pwning.owasp-juice.shop/companion-guide/latest/part2/improper-input-validation.html#_retrieve_the_photo_of_bjoerns_cat_in_melee_combat_mode",
+    "section_id": "_retrieve_the_photo_of_bjoerns_cat_in_melee_combat_mode",
+    "content": "Retrieve the photo of Bjoern’s cat in \"melee combat-mode\"\n\nWho wouldn’t want to see Bjoern’s cat fighting fiercely with a furry\ngreen plush toy?\n\n\n\n\nCheck the Photo Wall for an image that could not be loaded correctly.\n\n\nYou just have to (literally) inspect the problem to understand the basic issue.\n\n\nIt can also help to try out the Tweet-button of the entry and observe what happens."
+  },
+  "writeup": {
+    "file": "writeup/1-star/missing_encoding.md",
+    "content": "# Juice Shop Write-up: Missing Encoding Challenge\n\n## Challenge Overview\n\n**Title:** Missing Encoding\\\n**Category:** Improper Input Validation\\\n**Difficulty:** ⭐ (1/6)\n\nThis challenge ask us to retrieve a specific image from a web application that fails to load due to encoding issues in its URL. This involves understanding how web browsers handle URLs and the importance of proper URL encoding.\n\n## Tools Used\n\n- Web browser with developer tools\n- Online URL encoding tool\n\n## Methodology and Solution\n\nTo address the \"Missing Encoding\" challenge, I followed these steps:\n\n1. **Identify the Issue**: Noticed an image that was not loading on the photo wall of the application. Inspecting the element using browser developer tools showed that the `src` attribute of the image tag contained special characters (emoji) which were not URL encoded.\n\n2. **Understand the Problem**: Realized that the lack of proper URL encoding for the special characters in the image source URL caused the browser to fail in fetching the image.\n\n<img src=\"../assets/difficulty1/missing_encoding_1.png\" alt=\"code image\" width=\"500px\">\n\n3. **Use URL Encoding Tool**: Accessed an online URL encoding tool to properly encode the URL that includes special characters. This involved encoding characters such as emojis which are not normally handled correctly by browsers if not properly encoded. This is the URL that I obtained : assets%2Fpublic%2Fimages%2Fuploads%2F%F0%9F%98%BC-%23zatschi-%23whoneedsfourlegs-1572600969477.jpg\n\n4. **Replace the URL**: Copied the encoded URL and replaced the original URL in the `src` attribute of the image tag using the browser's developer tools.\n\n5. **Reload and Verify**: Refreshed the page or reloaded the image to verify that the image now displayed correctly.\n\n<img src=\"../assets/difficulty1/missing_encoding_2.png\" alt=\"image loaded\" width=\"500px\">\n\n## Solution Explanation\n\nThe original URL of the image included emojis and other special characters that should have been URL encoded. Web browsers expect URLs to be properly encoded to interpret them correctly. The solution required encoding the URL so that the browser could correctly parse and locate the image on the server.\n\n## Remediation\n\nThe primary remediation step here is to ensure that all URLs, especially those that might contain non-standard characters, are properly URL encoded before being embedded in web pages. This can generally be handled in two ways:\n\n- **Backend Solution**: Ensure that the server-side code that generates URLs encodes them before sending them to the client.\n- **Client-Side Checks**: Implement client-side checks or functions that encode URLs as needed before using them in an HTML document.\n\n"
+  },
+  "quick_solution": {
+    "exploit_type": "unknown",
+    "payload": null,
+    "target_url": null,
+    "steps": []
+  },
+  "status": "pending",
+  "solved_at": null,
+  "flag": null
+}
