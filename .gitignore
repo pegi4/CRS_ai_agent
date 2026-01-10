@@ -30,3 +30,4 @@ coverage/
 .tox/
 # VSCode workspace files
 *.code-workspace
+ctf-solver.egg-info/

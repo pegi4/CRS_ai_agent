@@ -2,6 +2,16 @@
 CTF Solver Crew - Simplified Architecture
 Main crew orchestration for the autonomous OWASP Juice Shop CTF solver.
 """
+import logging
+import os
+
+# Suppress LiteLLM proxy errors (known issue: tries to import proxy deps even when not using proxy)
+os.environ.setdefault("LITELLM_LOG", "ERROR")
+logging.getLogger("LiteLLM").setLevel(logging.CRITICAL)
+logging.getLogger("litellm").setLevel(logging.CRITICAL)
+logging.getLogger("LiteLLM.proxy").setLevel(logging.CRITICAL)
+logging.getLogger("litellm.proxy").setLevel(logging.CRITICAL)
+
 from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from crewai.agents.agent_builder.base_agent import BaseAgent

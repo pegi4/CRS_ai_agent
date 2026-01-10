@@ -14,17 +14,71 @@ Usage:
 """
 import os
 import sys
+import logging
 import argparse
 import json
 import requests
 import time
+import warnings
 from pathlib import Path
 from dotenv import load_dotenv
+
+# CRITICAL: Suppress LiteLLM proxy errors BEFORE any imports
+# LiteLLM 1.75.3+ tries to import proxy dependencies even when not using proxy
+# This causes ERROR logs that are harmless but very noisy
+os.environ["LITELLM_LOG"] = "ERROR"  # Only show actual errors
+os.environ["LITELLM_SUPPRESS_LOGGING"] = "1"  # Additional suppression flag
+
+# Suppress LiteLLM loggers at Python logging level
+# Must be done BEFORE any litellm imports
+logging.getLogger("LiteLLM").setLevel(logging.CRITICAL)
+logging.getLogger("litellm").setLevel(logging.CRITICAL)
+logging.getLogger("LiteLLM.proxy").setLevel(logging.CRITICAL)
+logging.getLogger("litellm.proxy").setLevel(logging.CRITICAL)
+logging.getLogger("litellm.litellm_core_utils.litellm_logging").setLevel(logging.CRITICAL)
+
+# Also suppress warnings
+warnings.filterwarnings("ignore", message=".*proxy.*")
+warnings.filterwarnings("ignore", message=".*cold_storage.*")
+warnings.filterwarnings("ignore", message=".*apscheduler.*")
+warnings.filterwarnings("ignore", message=".*fastapi.*")
 
 # Add parent to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
+# Monkey-patch LiteLLM's problematic logging function to suppress proxy errors
+# This is a known issue: LiteLLM 1.75.3+ tries to import proxy deps even when not using proxy
+def _suppress_litellm_proxy_errors():
+    """Suppress LiteLLM proxy-related import errors in logging."""
+    try:
+        # This will be called after litellm is imported by CrewAI
+        import litellm.litellm_core_utils.litellm_logging as litellm_logging
+        
+        # Save original function
+        if hasattr(litellm_logging, 'get_standard_logging_object_payload'):
+            original_func = litellm_logging.get_standard_logging_object_payload
+            
+            # Wrap it to catch ImportError silently
+            def safe_get_standard_logging_object_payload(*args, **kwargs):
+                try:
+                    return original_func(*args, **kwargs)
+                except (ImportError, ModuleNotFoundError) as e:
+                    # Silently ignore proxy-related import errors
+                    if any(x in str(e).lower() for x in ['proxy', 'apscheduler', 'fastapi']):
+                        return None
+                    raise
+            
+            # Replace the function
+            litellm_logging.get_standard_logging_object_payload = safe_get_standard_logging_object_payload
+    except Exception:
+        # If patching fails, just continue - it's not critical
+        pass
+
+# Import CrewAI (which imports LiteLLM)
 from src.ctf_solver.crew import CTFSolverCrew
+
+# Apply the patch after imports
+_suppress_litellm_proxy_errors()
 
 
 def load_environment():
